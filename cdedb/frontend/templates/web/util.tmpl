@@ -255,12 +255,12 @@
   #}
 {% macro breadcrumb_link(ref, label, icon=none, active=False, readonly=False) %}
     {%- if active or readonly -%} {#- TODO use actual bootstrap readonly anchor -#}
-        <li{% if active %} class="active" aria-current="location"{% endif %}>
+        <li class="breadcrumb-item{% if active %} active{% endif %}"{% if active %} aria-current="location"{% endif %}>
             {{ make_icon(icon) if icon }}
             {{ label -}}
         </li>
     {%- else -%}
-        <li><a href="{{ ref }}">
+        <li class="breadcrumb-item"><a href="{{ ref }}">
             {{ make_icon(icon) if icon }}
             {{ label -}}
         </a></li>
