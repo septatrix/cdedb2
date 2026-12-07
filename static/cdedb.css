@@ -149,9 +149,6 @@ ul.slim {
 .list-group.nosp {
     margin-bottom: 5px;
 }
-.list-group-item {
-    padding: 7px 8px;
-}
 .list-group-item-muted {
     color: #777;
     background-color: #eee;
@@ -462,11 +459,6 @@ ul.spaced li:last-child {
 }
 
 /* Title header and breadcrumb bar */
-h1.title {
-}
-.breadcrumb {
-    font-size: 0.9em;
-}
 @media (min-width: 992px) {
     .breadcrumb-hanging {
         margin-top: -10px;
