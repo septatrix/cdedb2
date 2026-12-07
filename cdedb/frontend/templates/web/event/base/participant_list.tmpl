@@ -70,12 +70,14 @@
     {% if list_consent and ambience['event']['parts']|length > 1 %}
         <nav>
             <ul class="nav nav-tabs mosp">
-                <li role="presentation" {% if part_id is none %}class="active" aria-current="page" {% endif %}>
-                    {{ util.href(cdedblink('event/participant_list', {'part_id': None}), gettext("Overview")) }}
+                <li class="nav-item">
+                    {{ util.href(cdedblink('event/participant_list', {'part_id': None}), gettext("Overview"),
+                                 aclass="nav-link", active=(part_id is none)) }}
                 </li>
                 {% for p in ambience['event']['parts'].values()|sort %}
-                    <li role="presentation" {% if p.id == part_id %}class="active" aria-current="page" {% endif %}>
-                        {{ util.href(cdedblink('event/participant_list', {'part_id': p.id}), p['title']) }}
+                    <li class="nav-item">
+                        {{ util.href(cdedblink('event/participant_list', {'part_id': p.id}), p['title'],
+                                     aclass="nav-link", active=(p.id == part_id)) }}
                     </li>
                 {% endfor %}
             </ul>

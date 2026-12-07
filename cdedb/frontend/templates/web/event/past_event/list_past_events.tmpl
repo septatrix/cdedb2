@@ -20,12 +20,14 @@
 
     <nav>
         <ul class="nav nav-tabs mosp" id="navigation">
-            <li role="presentation" {% if 'institution' not in values or not values['institution'] %}class="active" aria-current="page" {% endif %}>
-                {{ util.href(cdedblink('event/list_past_events', {'institution': None}), gettext("Overview")) }}
+            <li class="nav-item">
+                {{ util.href(cdedblink('event/list_past_events', {'institution': None}), gettext("Overview"),
+                             aclass="nav-link", active=('institution' not in values or not values['institution'])) }}
             </li>
             {% for i in used_institutions|sort %}
-                <li role="presentation" {% if i|string == values['institution'] %}class="active" aria-current="page" {% endif %}>
-                    {{ util.href(cdedblink('event/list_past_events', {'institution': i}), i.shortname) }}
+                <li class="nav-item">
+                    {{ util.href(cdedblink('event/list_past_events', {'institution': i}), i.shortname,
+                                 aclass="nav-link", active=(i|string == values['institution'])) }}
                 </li>
             {% endfor %}
         </ul>

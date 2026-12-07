@@ -224,14 +224,14 @@
 
     {# Tab controls to switch to javascript preferential voting form #}
     <ul class="nav nav-tabs mosp softhide" role="tablist" id="tablist-formselect">
-        <li role="presentation" class="active">
-            <a href="#tab-textform" aria-controls="tab-textform" role="tab" data-toggle="tab"
+        <li class="nav-item" role="presentation">
+            <a href="#tab-textform" class="nav-link active" aria-controls="tab-textform" role="tab" data-toggle="tab"
                id="tablink-textform">
                 {{ util.make_icon('terminal') }} {% trans %}Text-based Voting{% endtrans %}
             </a>
         </li>
-        <li role="presentation">
-            <a href="#tab-jsform" aria-controls="tab-jsform" role="tab" data-toggle="tab"
+        <li class="nav-item" role="presentation">
+            <a href="#tab-jsform" class="nav-link" aria-controls="tab-jsform" role="tab" data-toggle="tab"
                     id="tablink-jsform">
                 {{ util.make_icon('magic') }} {% trans %}Interactive Voting{% endtrans %}
             </a>
@@ -272,7 +272,7 @@
             </div>
             <script nonce="{{ csp_nonce }}">
                 /* Show tabs */
-                $('#tablist-formselect').show();
+                $('#tablist-formselect').removeClass('softhide');
                 /* Initialize JS Fancy form */
                 $('#prefvote_container').cdedbPrefVote(
                     {{ ambience['ballot']['candidates']|keydictsort(EntitySorter.candidates)|tojson }},

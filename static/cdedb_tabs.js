@@ -10,7 +10,8 @@
             || active_tab_input.val();
 
         // Show navbar and activate first tab.
-        let nav_tabs = $(this).find('.nav-tabs').show().find('a');
+        // Do not use .show(), as it would override the flex layout of the nav.
+        let nav_tabs = $(this).find('.nav-tabs').removeClass('softhide').find('a');
         nav_tabs.first().tab('show');
         nav_tabs
             // Activate the specified tab.
