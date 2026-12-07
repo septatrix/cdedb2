@@ -15,18 +15,20 @@
         // Without JS all panes are active. Bootstrap 4 only deactivates the first active pane
         // when showing a tab, so we deactivate all of them first.
         $(this).find('.tab-content').first().children('.tab-pane').removeClass('active');
-        nav_tabs.first().tab('show');
+        if (nav_tabs.length) {
+            bootstrap.Tab.getOrCreateInstance(nav_tabs.get(0)).show();
+        }
         nav_tabs
             // Activate the specified tab.
             .each(function() {
-                if (active_tab === $(this).data('target')) {
-                    $(this).tab('show');
+                if (active_tab === $(this).data('bs-target')) {
+                    bootstrap.Tab.getOrCreateInstance(this).show();
                     return false;
                 }
             })
             .each(function() {
                 let nav_tab = $(this);
-                $($(this).data('target')).on("has-error-change", function () {
+                $($(this).data('bs-target')).on("has-error-change", function () {
                     let error = nav_tab.find(".nav-tab-error");
                     if ($(this).find(".has-error").length > 0) {
                         error.show();
@@ -37,7 +39,7 @@
             })
             // Update current URL with new target.
             .on('shown.bs.tab', function (event) {
-                let target = $(event.target).data('target');
+                let target = $(event.target).data('bs-target');
                 history.replaceState(null, "", target);
                 active_tab_input.val(target);
             });

@@ -125,13 +125,13 @@
                 <!-- Tabs to chose between NonJS- and JS-form -->
                 <ul class="nav nav-tabs softhide" role="tablist" id="qf_tablist">
                     <li class="nav-item" role="presentation">
-                        <a href="#tab_qf_nojs" class="nav-link active" data-toggle="tab" aria-controls="tab_qf_nojs"
+                        <a href="#tab_qf_nojs" class="nav-link active" data-bs-toggle="tab" aria-controls="tab_qf_nojs"
                            role="tab" id="tab_link_qf_nojs">
                             {{ util.make_icon('list') }} {% trans %}Tabular{% endtrans %}
                         </a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab_qf_js" class="nav-link" data-toggle="tab" aria-controls="tab_qf_js" role="tab"
+                        <a href="#tab_qf_js" class="nav-link" data-bs-toggle="tab" aria-controls="tab_qf_js" role="tab"
                            id="tab_link_qf_js">
                             {{ util.make_icon('magic') }} {% trans %}Magic{% endtrans %}
                         </a>
@@ -365,7 +365,7 @@
                                 function(){createCookie('queryform_nojs','true',10*365);});
                         /* Show the tab */
                         if (!readCookie('queryform_nojs')) {
-                            $('#tab_link_qf_js').tab('show');
+                            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab_link_qf_js')).show();
                         }
                     }
                 </script>
@@ -695,7 +695,7 @@
 
 {% macro nav_tab(target, label, icon=none, anid="") %}
     <li class="nav-item" role="presentation">
-        <a class="nav-link" data-toggle="tab" role="tab" data-target="{{ target }}" id="{{ anid }}">
+        <a class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="{{ target }}" id="{{ anid }}">
             {{ util.make_icon(icon) if icon }}{{ nbsp if icon and label -}}
             {{ label }}
             <span class="nav-tab-error">

@@ -308,7 +308,7 @@
                 <h4 class="modal-title" id="cdedb-modal-title">
                     ${ translations["title"] }
                 </h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -319,7 +319,7 @@
                     ${ translations["note"] }
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-light" id="cdedb-modal-close" data-dismiss="modal">
+                <button type="button" class="btn btn-light" id="cdedb-modal-close" data-bs-dismiss="modal">
                     ${ translations["close"] }
                 </button>
             </div>
@@ -335,7 +335,7 @@
             $("#cdedb-modal-content-note").text(translations["note"]);
             $("#cdedb-modal-close").text(translations["close"]);
         }
-        $("#cdedb-modal").modal("show");
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("cdedb-modal")).show();
     }
 
     /**

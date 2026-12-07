@@ -225,13 +225,13 @@
     {# Tab controls to switch to javascript preferential voting form #}
     <ul class="nav nav-tabs mosp softhide" role="tablist" id="tablist-formselect">
         <li class="nav-item" role="presentation">
-            <a href="#tab-textform" class="nav-link active" aria-controls="tab-textform" role="tab" data-toggle="tab"
+            <a href="#tab-textform" class="nav-link active" aria-controls="tab-textform" role="tab" data-bs-toggle="tab"
                id="tablink-textform">
                 {{ util.make_icon('terminal') }} {% trans %}Text-based Voting{% endtrans %}
             </a>
         </li>
         <li class="nav-item" role="presentation">
-            <a href="#tab-jsform" class="nav-link" aria-controls="tab-jsform" role="tab" data-toggle="tab"
+            <a href="#tab-jsform" class="nav-link" aria-controls="tab-jsform" role="tab" data-bs-toggle="tab"
                     id="tablink-jsform">
                 {{ util.make_icon('magic') }} {% trans %}Interactive Voting{% endtrans %}
             </a>
@@ -301,7 +301,7 @@
                         function(){createCookie('prefvote_nojs','true',10*365);});
                 /* Show the tab */
                 if (!readCookie('prefvote_nojs')) {
-                    $('#tablink-jsform').tab('show');
+                    bootstrap.Tab.getOrCreateInstance(document.getElementById('tablink-jsform')).show();
                 }
                 $('#button-jsvote').click(function(){
                     $('#prefvote_container').data('cdedbPrefVote').writeBackPreferenceList();
