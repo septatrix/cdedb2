@@ -322,3 +322,8 @@ table th[class*="col-"] {
   pointer-events: none;
   opacity: var(--bs-btn-disabled-opacity);
 }
+
+// Read-only inputs were grayed out like disabled ones in Bootstrap 3 and 4.
+.form-control[readonly] {
+  background-color: $input-disabled-bg;  // var(--bs-secondary-bg), i.e. $gray-200
+}
