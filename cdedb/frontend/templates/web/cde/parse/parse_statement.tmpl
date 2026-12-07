@@ -157,14 +157,14 @@
         </div>
         {% if t_id in params["jump_order"] %}
             {% if params["jump_order"][t_id] %}
-                <a class="btn btn-default btn-sm" href="#transaction-container{{ params["jump_order"][t_id] }}">
+                <a class="btn btn-light btn-sm" href="#transaction-container{{ params["jump_order"][t_id] }}">
                     {{ util.make_icon('arrow-down') }}
                     {% trans %}
                         Go to next Error / Warning.
                     {% endtrans %}
                 </a>
             {% else %}
-                <a class="btn btn-default btn-sm" href="#submit-container">
+                <a class="btn btn-light btn-sm" href="#submit-container">
                     {{ util.make_icon('arrow-down') }}
                     {% trans %}
                         Go to submit buttons.
@@ -210,14 +210,14 @@
             </div>
             <div class="p button-par">
             {% if None in params["jump_order"] %}
-                <a class="btn btn-default btn-sm" href="#transaction-container{{ params["jump_order"][None] }}">
+                <a class="btn btn-light btn-sm" href="#transaction-container{{ params["jump_order"][None] }}">
                     {{ util.make_icon('arrow-down') }}
                     {% trans %}
                         Go to first Error / Warning.
                     {% endtrans %}
                 </a>
             {% endif %}
-            <a class="btn btn-default btn-sm" href="#submit-container">
+            <a class="btn btn-light btn-sm" href="#submit-container">
                 {{ util.make_icon('arrow-down') }}
                 {% trans %}
                     Go to submit buttons.
@@ -233,9 +233,9 @@
             {% if not params["has_error"] %}
                 {% for account in enums["Accounts"] if account in params["accounts"] %}
                     {{ util.input_submit(label=(gettext("Excel Download") + " " + account.display_str()),
-                                         aclass="btn btn-default", value=account, name="excel", icon='download') }}
+                                         aclass="btn btn-light", value=account, name="excel", icon='download') }}
                 {% endfor %}
-                {{ util.input_submit(label=gettext("Download DB-Import"), aclass="btn btn-default",
+                {{ util.input_submit(label=gettext("Download DB-Import"), aclass="btn btn-light",
                                      value="db_import", name="db_import", icon="download") }}
             {% endif %}
             </div>

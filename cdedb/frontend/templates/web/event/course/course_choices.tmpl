@@ -64,7 +64,7 @@
                     {% set select1 = gettext("in Track {}")|e|format(util.input_select(
                         name="track_id", nulloption=gettext("— any —"),
                         entries=ambience['event']['tracks']|entries('id', 'title'),
-                        aclass="form-control input-slim input-sm", arialabel=gettext("Filter: Coursetrack"))) %}
+                        aclass="form-control input-slim form-control-sm", arialabel=gettext("Filter: Coursetrack"))) %}
                 {% else %}
                     {% set select1 = "" %}
                     {{ util.input_hidden(name="track_id", value=(ambience['event']['tracks']|list)[0]) }}
@@ -72,17 +72,17 @@
 
                 {% trans select1=select1,
                         select2=util.input_select(name="course_id", entries=course_entries,
-                                nulloption=gettext("— no Course —"), aclass="form-control input-slim input-sm",
+                                nulloption=gettext("— no Course —"), aclass="form-control input-slim form-control-sm",
                                 arialabel=gettext("Filter: Course")),
                         select3=util.input_select(name="position", entries=filter_entries,
-                                aclass="form-control input-slim input-sm", nulloption=gettext("— no Filter —"),
+                                aclass="form-control input-slim form-control-sm", nulloption=gettext("— no Filter —"),
                                 arialabel=gettext("Filter: Course Operator"), sort=True)
                         -%}
                     Show only participants who {{ select3 }} the course {{ select2 }} {{ select1 }}
                 {% endtrans %}
             </div>
             <div class="p">
-                {% trans select4=util.input_text(name='ids', aclass="form-control input-slim input-sm",
+                {% trans select4=util.input_text(name='ids', aclass="form-control input-slim form-control-sm",
                                    arialabel=gettext("Filter: Registration IDs")),
                          checkbox=util.input_checkbox('include_active', gettext("Show pending registrations")) -%}
                     Only include these IDs: {{ select4 }}, but {{ checkbox }}.
@@ -91,7 +91,7 @@
             <p class="nosp">
                 {{ util.input_submit(label=gettext("Go!"), icon="search") }}
                 {{ util.href(cdedblink("event/course_choices",{}), gettext("Show all participants"), icon="times-circle",
-                             aclass="btn btn-default") }}
+                             aclass="btn btn-light") }}
             </p>
         </form>
     {% endcall %}
@@ -144,21 +144,21 @@
             </div>
         {% endcall %}
 
-        <div class="pull-right">
+        <div class="float-right">
             {{ util.href(cdedblink('event/registration_query', corresponding_query.serialize_to_url()),
-                         gettext("View in Registrations"), icon='list', aclass='btn btn-sm btn-default') }}
+                         gettext("View in Registrations"), icon='list', aclass='btn btn-sm btn-light') }}
         </div>
         <div class="p softhide" id="js-button-group">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Select All{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select All{% endtrans %}"
                         id="btn-select-all">
                     {{ util.make_icon('check-square') }} <span class="hidden-xs">{% trans %}All{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Select None{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select None{% endtrans %}"
                         id="btn-select-none">
                     {{ util.make_icon('square') }} <span class="hidden-xs">{% trans %}None{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Invert Selection{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Invert Selection{% endtrans %}"
                         id="btn-select-swap">
                     {{ util.make_icon('caret-square-right') }} <span class="hidden-xs">{% trans %}Invert{% endtrans %}</span>
                 </button>
@@ -166,7 +166,7 @@
         </div>
 
         <div class="table-container">
-        <table class="table table-condensed table-hover ls-list course-colored" id="course_choice_table">
+        <table class="table table-sm table-hover ls-list course-colored" id="course_choice_table">
             <thead>
                 {% if ambience['event']['tracks']|length > 1 %}
                     <tr>

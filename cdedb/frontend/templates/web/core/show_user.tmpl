@@ -85,7 +85,7 @@
                                              title=gettext("Logout Everywhere"), icon="power-off",
                                              aclass="btn btn-danger btn-sm") }}
                     </form>
-                    {{ util.href(docurl('Realm_Core_Privacy'), gettext("Who can see my data?"),aclass="btn btn-info btn-sm pull-right", icon="question-circle") }}
+                    {{ util.href(docurl('Realm_Core_Privacy'), gettext("Who can see my data?"),aclass="btn btn-info btn-sm float-right", icon="question-circle") }}
                 {% endif %}
             {% elif not ambience['persona']['is_purged'] %}
                 {{ util.href(cdedblink('core/dearchive_persona_form'), gettext("Restore Account"),
@@ -158,7 +158,7 @@
                 <div id="vcard">
                     {% set confirm_id = encode_parameter("core/qr_vcard", "confirm_id", ambience['persona']['id'],
                                                          persona_id=user.persona_id, timeout=None) %}
-                    <a id="show-vcard-qr" class="btn btn-default mosp"
+                    <a id="show-vcard-qr" class="btn btn-light mosp"
                        href="{{ cdedblink('core/qr_vcard',
                                           {'persona_id': ambience['persona']['id'], 'confirm_id': confirm_id}) }}">
                         {{ util.make_icon('qrcode') }}
@@ -172,7 +172,7 @@
                     </script>
                     {% set confirm_id = encode_parameter("core/download_vcard", "confirm_id", ambience['persona']['id'],
                                                          persona_id=user.persona_id, timeout=None) %}
-                    <a class="btn btn-default mosp"
+                    <a class="btn btn-light mosp"
                        href="{{ cdedblink("core/download_vcard",
                                           {'persona_id': ambience['persona']['id'], 'confirm_id': confirm_id}) }}">
                         {{ util.make_icon('download') }}

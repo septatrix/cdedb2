@@ -50,7 +50,7 @@
                         <div class="col-sm-8 {% if 'persona_ids' in errors %}has-error{% endif %}">
                             {% call util.output_errors('persona_ids') %}
                                 {{ util.input_text(type="search", name="persona_ids", placeholder="DB-XXXX-X,DB-XXXX-X,…",
-                                                   anid='input-add-participant', aclass='form-control input-sm',
+                                                   anid='input-add-participant', aclass='form-control form-control-sm',
                                                    arialabel=gettext("ID of the new Participant")) }}
                                 <script nonce="{{ csp_nonce }}">
                                     $('#input-add-participant').cdedbSearchPerson(
@@ -61,7 +61,7 @@
                             {% endcall %}
                         </div>
                         <div class="col-sm-2">
-                                {{ util.input_select(name="instructor_status", aclass="form-control select-action input-sm",
+                                {{ util.input_select(name="instructor_status", aclass="form-control select-action form-control-sm",
                                                      entries=enums['PastInstructorKind']|enum_entries(processing=gettext)) }}
                         </div>
                         <div class="col-sm-2">

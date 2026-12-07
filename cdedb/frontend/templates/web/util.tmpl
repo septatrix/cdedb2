@@ -270,7 +270,7 @@
 {# Helper macro to create a large, right-floated 'Help' button, linking to the off-page documentation as referenced by
    docurl(). #}
 {% macro doclink_(topic, anchor=none) %}
-    <a href="{{ docurl(topic, anchor) }}" class="btn btn-info pull-right" target="_blank">
+    <a href="{{ docurl(topic, anchor) }}" class="btn btn-info float-right" target="_blank">
         {{ make_icon('question-circle') }}
         {% trans %}Help{% endtrans %}
         <span class="sr-only">{% trans %}for this site{% endtrans %}</span>
@@ -294,7 +294,7 @@
     {%- endif %}
 {%- endmacro %}
 
-{% macro output_info(info, link=none, aclass="help-block no-color") %}
+{% macro output_info(info, link=none, aclass="form-text no-color") %}
     {%- if info or caller %}
         <p class="{{ aclass }}">
             {{ make_icon('info-circle') }} {{ info }}
@@ -318,7 +318,7 @@
         {# TODO sort #}
         {%- if caller %}{{- caller() }}{% endif %}
         {%- for error in errors.get(name, []) if error and error.args %}
-            <div class="help-block">
+            <div class="form-text">
                 {{ make_icon('exclamation-circle') }}
                 {{ format_error(error) }}
             </div>
@@ -359,7 +359,7 @@
 {% endmacro %}
 
 {% macro markdown_preview(infotext=_("Supports Markdown.")) %}
-    <p class="help-block no-color">
+    <p class="form-text no-color">
         {{ make_icon('fab fa-markdown') }} {{ gettext(infotext) }}
         <span class="mdjs" style="display: none;">
             <a title="{% trans %}Open Markdown Preview{% endtrans %}"
@@ -420,7 +420,7 @@
             <label{{ dict(
                 id=labelid,
                 for=anid,
-                class=(("col-sm-2" if small else "col-sm-4") if horizontal else "") + " control-label",
+                class=(("col-sm-2" if small else "col-sm-4") if horizontal else "") + " col-form-label",
             )|xmlattr }}>
                 {{ label -}}
                 {%- if name in mandatory_fields -%}
@@ -432,7 +432,7 @@
         {%- if horizontal %}
             <div class="
                 {{ "col-sm-6" if (small and not wide) else "col-sm-8" }}
-                {{ ("col-sm-offset-2" if small else "col-sm-offset-4") if not label }}
+                {{ ("offset-sm-2" if small else "offset-sm-4") if not label }}
             ">
         {%- endif %}
         {% if addon %}<div class="input-group">{% endif %}
@@ -643,7 +643,7 @@
         {{ ("has-warning" if is_warning(errorname) else "has-error") if errorname in errors }}
     ">
         <div{% if horizontal %} class="
-            {{ "col-sm-6 col-sm-offset-2" if small else "col-sm-8 col-sm-offset-4" }}
+            {{ "col-sm-6 offset-sm-2" if small else "col-sm-8 offset-sm-4" }}
         "{% endif %}>
             <div class="checkbox{% if readonly or actualreadonly %} disabled{% endif %}">
                 {{ input_checkbox(name, label, value, defaultvalue, readonly, actualreadonly, anid,
@@ -815,14 +815,14 @@
 {%- endmacro%}
 
 {% macro input_static(value, anid=none) %}
-    <div class="form-control-static"{% if anid %} id="{{ anid }}"{% endif %}>{{ value }}</div>
+    <div class="form-control-plaintext"{% if anid %} id="{{ anid }}"{% endif %}>{{ value }}</div>
 {%- endmacro %}
 
 {% macro form_input_static(label="", info='', value='', anid=none, small=False, horizontal=True, aclass=none, icon=none,
         name=none, outerclass='', displayerrors=False, errorname=none) %}
     {%- if caller %}{% set value=caller() %}{% endif %}
     {%- call form_input_general(name, label, none, small, info, displayerrors, horizontal, aclass=outerclass, errorname=errorname) %}
-        <div {% if name %}name="{{ name }}" {% endif %}class="form-control-static {{ aclass }}"{% if anid %} id="{{ anid }}"{% endif %}>
+        <div {% if name %}name="{{ name }}" {% endif %}class="form-control-plaintext {{ aclass }}"{% if anid %} id="{{ anid }}"{% endif %}>
             {{ make_icon(icon) if icon }}{{ nbsp if icon }}
             {{- value -}}
         </div>
@@ -868,7 +868,7 @@
     {% endif %}
     <div class="form-group mosp {{ outerclass }}">
         <div{% if horizontal %} class="
-            {{ "col-sm-offset-2 col-sm-10" if small else "col-sm-offset-4 col-sm-8" }}
+            {{ "offset-sm-2 col-sm-10" if small else "offset-sm-4 col-sm-8" }}
         "{% endif %}>
             {%- if info -%}
                 <p class="text-info">
@@ -878,7 +878,7 @@
             {%- endif %}
             {{- input_submit(label, value, name, anid, aclass, icon, readonly, title, display_ignore_warnings=False, formaction=formaction) }}
             {%- for cancellink, cancelvalue, cancelicon in (cancellinks or []) + [(cancellink, cancelvalue, "times")] if cancellink %}
-                &emsp;{{ href(cancellink, gettext(cancelvalue), icon=cancelicon, aclass="btn btn-default cancel") }}
+                &emsp;{{ href(cancellink, gettext(cancelvalue), icon=cancelicon, aclass="btn btn-light cancel") }}
             {%- endfor %}
         </div>
     </div>
@@ -892,7 +892,7 @@
 {% macro form_input_from_to(name1, name2, label='', info='', type='number', small=False, displayerrors=True,
         horizontal=True, attributes='', outerclass='') %}
     <div class="form-group {{ outerclass }} {{ " has-error" if name1 in errors or name2 in errors }}">
-        <label class="control-label{% if horizontal %} {{ "col-sm-2" if small else "col-sm-4" }}{% endif %}">
+        <label class="col-form-label{% if horizontal %} {{ "col-sm-2" if small else "col-sm-4" }}{% endif %}">
             {{- label -}}
         </label>
         <div{% if horizontal %} class="{{ "col-sm-6" if small else "col-sm-8" }}"{% endif %}>
@@ -1283,12 +1283,12 @@ mailto:
         {% endif %}
         {% if msg.CC %}
             <div class="row">
-                <div class="col-xs-1 fw-bold">
+                <div class="col-1 fw-bold">
                     {% trans %}
                         CC
                     {% endtrans %}
                 </div>
-                <div class="col-xs-11">
+                <div class="col-11">
                     {{ msg.CC }}
                 </div>
             </div>

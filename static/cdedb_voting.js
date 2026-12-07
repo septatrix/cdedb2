@@ -180,11 +180,11 @@ if (!String.prototype.format) {
             var $new_spacer = createSpacer();
             if ($spacer.hasClass('positive')) {
                 $new_stage.addClass('positive');
-                $new_stage.append($('<div></div>', {'class': 'label'}).text(labels['accepted']));
+                $new_stage.append($('<div></div>', {'class': 'badge'}).text(labels['accepted']));
                 $new_spacer.addClass('positive');
             } else if ($spacer.hasClass('negative')) {
                 $new_stage.addClass('negative');
-                $new_stage.append($('<div></div>', {'class': 'label'}).text(labels['rejected']));
+                $new_stage.append($('<div></div>', {'class': 'badge'}).text(labels['rejected']));
                 $new_spacer.addClass('negative');
             }
             
@@ -358,16 +358,16 @@ if (!String.prototype.format) {
                         above_bar = false;
                         is_neutral = true;
                         $stage.addClass('neutral');
-                        $stage.append($('<div></div>', {'class': 'label'}).text(labels['bar_name']));
+                        $stage.append($('<div></div>', {'class': 'badge'}).text(labels['bar_name']));
                     }
                 }
                 if (bar_shortname && !is_neutral) {
                     if (above_bar) {
                         $stage.addClass('positive');
-                        $stage.append($('<div></div>', {'class': 'label'}).text(labels['accepted']));
+                        $stage.append($('<div></div>', {'class': 'badge'}).text(labels['accepted']));
                     } else {
                         $stage.addClass('negative');
-                        $stage.append($('<div></div>', {'class': 'label'}).text(labels['rejected']));
+                        $stage.append($('<div></div>', {'class': 'badge'}).text(labels['rejected']));
                     }
                 }
                 
@@ -402,7 +402,7 @@ if (!String.prototype.format) {
                     var $sp = createSpacer().appendTo($container);
                     if (bar_shortname) {
                         $stage.addClass('neutral');
-                        $stage.append($('<div></div>', {'class': 'label'}).text(labels['bar_name']));
+                        $stage.append($('<div></div>', {'class': 'badge'}).text(labels['bar_name']));
                         $sp.addClass('negative');
                     }
                 }

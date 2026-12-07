@@ -37,7 +37,7 @@
         {{ util.href(cdedblink('event/manage_attendees_form'), gettext("Manage Attendees"), readonly=not is_privileged_for("manage_attendees"),
                      aclass="btn btn-sm btn-warning", icon="users") }}
         {{ util.href(util.mailto(address="", to=";".join(instructor_emails)), gettext("Email to course instructors"),
-                            icon="envelope", aclass="btn btn-sm btn-default", readonly=not instructor_emails,
+                            icon="envelope", aclass="btn btn-sm btn-light", readonly=not instructor_emails,
                             title=(gettext("Send Mail to all course instructors.")
                                    if instructor_emails else
                                    gettext("No course instructors / email addresses available."))) }}
@@ -93,7 +93,7 @@
             <div class="col-md-4">
                 <div class="panel panel-info panel-condensed" id="track{{ track.id }}-attendees">
                     <div class="panel-heading">
-                        <div class="pull-right">{{ involved_attendees.num_learners }}&nbsp;+&nbsp;{{ involved_attendees.num_instructors }}</div>
+                        <div class="float-right">{{ involved_attendees.num_learners }}&nbsp;+&nbsp;{{ involved_attendees.num_instructors }}</div>
                         <h3 class="panel-title">
                             {% if ambience['event']['tracks']|length > 1 %}
                                 {{ track['title'] }}

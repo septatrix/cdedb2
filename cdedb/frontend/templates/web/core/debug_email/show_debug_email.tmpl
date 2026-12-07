@@ -24,7 +24,7 @@
     <div clasS="message-details">
         {{ util.show_email_headers(email.important_headers) }}
         <details>
-            <summary class="btn btn-default mosp">
+            <summary class="btn btn-light mosp">
                 {% trans %}
                     Other Headers
                 {% endtrans %}
@@ -44,6 +44,6 @@
     </div>
     <hr />
     <div class="p button-par">
-        {{ util.href(cdedblink("core/list_debug_emails"), gettext("Show All E-Mails"), icon="arrow-left", aclass="btn btn-default") }}
+        {{ util.href(cdedblink("core/list_debug_emails"), gettext("Show All E-Mails"), icon="arrow-left", aclass="btn btn-light") }}
     </div>
 {% endblock %}

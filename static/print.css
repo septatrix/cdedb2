@@ -40,7 +40,7 @@ button[type=button]{
 #default_queries_container{
     display: none;
 }
-th.hidden-print td.hidden-print{
+th.d-print-none td.d-print-none{
     display: none !important;
 }
 div.queryform-add {

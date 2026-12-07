@@ -112,7 +112,7 @@
                             <form action="{{ cdedblink('ml/handle_request') }}"
                                   method="POST"
                                   id="handlerequestform{{ request }}"
-                                  class="hide-hover display-inline pull-right">
+                                  class="hide-hover display-inline float-right">
                                     {{ util.anti_csrf_token('ml/handle_request') }}
                                     {{ util.input_hidden(name="persona_id", value=request) }}
                                 <div class="btn-group">

@@ -93,7 +93,7 @@
                                 aclass="drow-prototype"
                             ) }}
                         <p>
-                            <button type="button" class="btn btn-success softhide pull-right" id="drow-addbutton-{{ kind.name }}">
+                            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton-{{ kind.name }}">
                                 {{ util.make_icon("plus") }} {% trans %}Add Part{% endtrans %}
                             </button>
                         </p>
@@ -111,7 +111,7 @@
                                 "true": "{{ gettext("true") }}",
                                 "false": "{{ gettext("false") }}",
                             };
-                            let duplicate_field_error = '<div class="help-block">{{ util.make_icon('exclamation-circle') }} {{ gettext("Must not duplicate field: '{field_name}'") }}</div>';
+                            let duplicate_field_error = '<div class="form-text">{{ util.make_icon('exclamation-circle') }} {{ gettext("Must not duplicate field: '{field_name}'") }}</div>';
                             $("#drow-container-{{ kind.name }}")
                                 .cdedbDynamicRow({
                                     addButton: $("#drow-addbutton-{{ kind.name }}"),

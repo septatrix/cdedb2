@@ -409,7 +409,7 @@
     <div class="panel panel-default {{ aclass }} {{ entry.entry_get_drow_html_classes()|join(" ") if entry }}"
          data-drow-id="{{ part_id }}">
         <div class="panel-heading">
-            <div class="pull-right">
+            <div class="float-right">
                 <span class="drow-hide">
                     {% if not entry %}
                         {{ util.input_checkbox(
@@ -555,7 +555,7 @@
             <div class="panel-footer">
                 <div class="text-info">
                     {% for text, params in footer_texts %}
-                        {{ util.output_info(gettext(text)|format(**params), aclass="help-block") }}
+                        {{ util.output_info(gettext(text)|format(**params), aclass="form-text") }}
                     {% endfor %}
                 </div>
             </div>
@@ -933,7 +933,7 @@
     Skip fee kinds that sum to zero, unless `show_all=True`.
 #}
 {% macro fee_breakdown_by_kind(complex_fee, show_all=False) -%}
-    <table id="fee-breakdown" class="table-slim table-condensed bg-info" style="color: #333">
+    <table id="fee-breakdown" class="table-slim table-sm bg-info-subtle" style="color: #333">
         <tbody>
             {# Already sorted automatically. #}
             {% for kind, amount in complex_fee if amount or show_all %}
@@ -968,7 +968,7 @@
         {% do params.update(registration_id=registration_id) %}
     {% endif %}
     {{ util.href(cdedblink('event/registration_fee_qr', params), label=gettext("QR"),
-                 icon='qrcode', aclass="btn btn-xs btn-default pull-right", anid="show-registration-fee-qr",
+                 icon='qrcode', aclass="btn btn-xs btn-light float-right", anid="show-registration-fee-qr",
                  title=gettext("Bank transfer data as QR code")) }}
     <script nonce="{{ csp_nonce }}">
         $("#show-registration-fee-qr").cdedbQRCodeModal(
@@ -984,7 +984,7 @@
     {% if is_privileged_for("change_free_text") %}
         {{ util.href(
             cdedblink("event/show_free_texts", {'edit': key}), label=label, icon="pen", anid=key + '-edit',
-            aclass="btn btn-warning" + (" btn-xs" if small else " btn-sm") + (" pull-right" if pull_right else ""),
+            aclass="btn btn-warning" + (" btn-xs" if small else " btn-sm") + (" float-right" if pull_right else ""),
             attributes=('style="color: #fff;' + ('' if display else 'display: none;') + '"')|s) }}
     {% endif %}
 {% endmacro %}

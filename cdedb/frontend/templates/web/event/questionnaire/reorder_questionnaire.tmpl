@@ -34,7 +34,7 @@
             <div class="orderrow-outer {{ entry.entry_get_drow_html_classes()|join(" ") }}" data-id="{{ loop.index0 }}" tabindex="0">
                 <div class="orderrow-inner clearfix" draggable="true">
                     <div class="orderrow-indicator">
-                        <span class="label label-primary">
+                        <span class="badge badge-primary">
                             {{ loop.index0 }}
                         </span>
                     </div>
@@ -63,7 +63,7 @@
                             {% endif %}
                             {% if FIELD.entries %}
                                 <div class="miniature-text">
-                                    {{ util.make_icon('angle-down', aclass='pull-right') }}
+                                    {{ util.make_icon('angle-down', aclass='float-right') }}
                                     {{ save_to(FIELD) }}
                                 </div>
                             {% else %}
@@ -126,7 +126,7 @@
                                     {{ gettext("{}. Choice")|format(i + 1) }}
                                 </div>
                                 <div class="miniature-text">
-                                    {{ util.make_icon('angle-down', aclass='pull-right') }}
+                                    {{ util.make_icon('angle-down', aclass='float-right') }}
                                     &lt;{% trans %}Course{% endtrans %}&gt;
                                 </div>
                             {% endfor %}
@@ -134,7 +134,7 @@
                                 {{ gettext("Instructed Course") }}
                             </div>
                             <div class="miniature-text">
-                                {{ util.make_icon('angle-down', aclass='pull-right') }}
+                                {{ util.make_icon('angle-down', aclass='float-right') }}
                                 &lt;{% trans %}Course{% endtrans %}&gt;
                             </div>
                         {% endfor %}
@@ -165,7 +165,7 @@
                             {% trans %}Mixed Lodging{% endtrans %}
                         </div>
                         <div class="miniature-text">
-                            {{ util.make_icon('angle-down', aclass='pull-right') }}
+                            {{ util.make_icon('angle-down', aclass='float-right') }}
                             {{ save_to(gettext("Mixed Lodging")) }}
                         </div>
                     {% elif entry.name == "FotoNotice" %}
@@ -292,6 +292,6 @@
         {% endcall %}
     </form>
     <script type="text/javascript" nonce="{{ csp_nonce }}">
-        $(".rowlist").cdedbOrderRow(".roworder").closest("form").find('.col-sm-offset-2').removeClass('col-sm-offset-2');
+        $(".rowlist").cdedbOrderRow(".roworder").closest("form").find('.offset-sm-2').removeClass('offset-sm-2');
     </script>
 {% endblock %}

@@ -88,7 +88,7 @@
         {% if registrations %}
         {% if part_id %}
             <div class="table-container">
-            <table class="table table-condensed">
+            <table class="table table-sm">
                 <thead>
                     <tr>
                         <th>{{ display_sorting_header(part_id, "given_names", gettext("Given Names")) }}</th>
@@ -135,7 +135,7 @@
         {# this makes an overview over all event parts #}
         {% else %}
             <div class="table-container">
-            <table class="table table-condensed">
+            <table class="table table-sm">
                 <thead>
                     <tr>
                         <th>{{ display_sorting_header(None, "given_names", gettext("Given Names")) }}</th>

@@ -67,7 +67,7 @@
         $element.find('.query_field').each(function() {
             var id = $(this).data('id');
             var input_select = $(this).find('.outputSelector');
-            var error_block = $(this).find('.help-block');
+            var error_block = $(this).find('.form-text');
 
             /* Reformat list of choices from [[v, t]] to [{'value': v, 'text': t}] */
             var choices = [];
@@ -192,7 +192,7 @@
             var f = fieldList[number];
 
             var $button = $('<button></button>', {
-                'class': "btn btn-sm btn-danger pull-right",
+                'class': "btn btn-sm btn-danger float-right",
                 'type': "button",
                 'title': settings.labels['del_filter'] || ''
             })
@@ -205,14 +205,14 @@
                 });
             var $fieldbox = $('<span></span>');
             var $opselector = $('<select></select>', {
-                'class': "form-control input-sm input-slim",
+                'class': "form-control form-control-sm input-slim",
                 'aria-label': settings.labels['filter_op'] || ''
             })
                 .append(f.input_filter_op.children('option').slice(1).clone())
                 .on("change", function() {
                     f.input_filter_op.val($(this).val());
                     f.error = null;
-                    $(this).siblings('.help-block').detach();
+                    $(this).siblings('.form-text').detach();
                     $(this).parent().removeClass('has-error');
                     obj.updateFilterValueInput(number,$(this).val(),$fieldbox);
                 });
@@ -234,7 +234,7 @@
                 .append($button);
             unique_counter += 1;
             if (f.error)
-                $item.append($('<div></div>',{'class': 'help-block'}).html(f.error));
+                $item.append($('<div></div>',{'class': 'form-text'}).html(f.error));
 
             $filterFieldList.append($item);
             if (focus) {
@@ -297,7 +297,7 @@
 
                 if (f.type == 'bool' || f.type == 'list') {
                     var $s = $('<select>',{
-                        'class' : "form-control input-sm input-slim",
+                        'class' : "form-control form-control-sm input-slim",
                         'aria-label': settings.labels['filter_val'] || ''
                     });
                     if (f.type == 'list') {
@@ -319,7 +319,7 @@
                     $s.on("change", changeFunction);
                 } else {
                     $i = $('<input>',{
-                        'class': "form-control input-sm input-slim",
+                        'class': "form-control form-control-sm input-slim",
                         'type': inputTypes[f.type] ?? 'text',
                         'aria-label': settings.labels['filter_val'] || ''
                     })
@@ -353,13 +353,13 @@
                     values=["",""];
 
                 var $i1 = $('<input>',{
-                    'class' : "form-control input-sm input-slim",
+                    'class' : "form-control form-control-sm input-slim",
                     'type': 'text',
                     'aria-label': settings.labels['filter_range_start'] || ''
                 })
                     .val(values[0]);
                 var $i2 = $('<input>',{
-                    'class' : "form-control input-sm input-slim",
+                    'class' : "form-control form-control-sm input-slim",
                     'type': 'text',
                     'aria-label': settings.labels['filter_range_end'] || ''
                 })
@@ -399,7 +399,7 @@
                     'float' : settings.labels['range_values']};
 
                 var $i = $('<input>',{
-                    'class' : "form-control input-sm input-slim",
+                    'class' : "form-control form-control-sm input-slim",
                     'type': 'text',
                     'placeholder': placeholders[f.type],
                     'aria-label': settings.labels['filter_vals'] || ''
@@ -475,7 +475,7 @@
             }[f.type] ?? ['0→9','9→0'];
 
             var $button = $('<button></button>', {
-                'class': "btn btn-sm btn-danger pull-right",
+                'class': "btn btn-sm btn-danger float-right",
                 'type': "button",
                 'title': settings.labels['del_sort'] || ''
             })
@@ -486,7 +486,7 @@
                     obj.refreshSortFieldSelect();
                 });
             var $sortselector = $('<select></select>', {
-                'class': "form-control input-sm input-slim order",
+                'class': "form-control form-control-sm input-slim order",
                 'aria-label': settings.labels['sort_order'] || ''
             })
                 .append(new Option(sort_labels[0], 'True'))
@@ -499,7 +499,7 @@
                           {'class': "list-group-item queryform-filterbox",
                            'data-id': number,
                            'id': 'qf-sort-row-' + unique_counter})
-                    .append($('<span></span>',{'class': 'num label label-default'})).append('&ensp;')
+                    .append($('<span></span>',{'class': 'num badge badge-secondary'})).append('&ensp;')
                     .append(f.name).append('&ensp;')
                     .append($sortselector).append('&ensp;')
                     .append($button);

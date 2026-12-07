@@ -1011,7 +1011,7 @@ class TestComplaintFrontend(FrontendTest):
             div="version4",
             regex=True,
         )
-        self.assertHasClass("#version4", "bg-danger")
+        self.assertHasClass("#version4", "bg-danger-subtle")
 
         f = self.response.forms["unmarkentryforpurgeform4"]
         self.submit(f)
@@ -1019,7 +1019,7 @@ class TestComplaintFrontend(FrontendTest):
         self.assertIn("Aufhalten der Löschung", text)
         self.assertIn('/case/1/history#version4', text)
         self.assertNonPresence("Löschung", div="version4")
-        self.assertNotHasClass("#version4", "bg-danger")
+        self.assertNotHasClass("#version4", "bg-danger-subtle")
 
         f = self.response.forms["markentryforpurgeform4"]
         self.submit(f)
@@ -1051,7 +1051,7 @@ class TestComplaintFrontend(FrontendTest):
             div="version4",
             regex=True,
         )
-        self.assertHasClass("#version4", "bg-danger")
+        self.assertHasClass("#version4", "bg-danger-subtle")
 
     @as_users("simon")
     def test_list_companions(self) -> None:

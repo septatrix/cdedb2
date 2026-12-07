@@ -319,7 +319,7 @@
                     ${ translations["note"] }
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" id="cdedb-modal-close" data-dismiss="modal">
+                <button type="button" class="btn btn-light" id="cdedb-modal-close" data-dismiss="modal">
                     ${ translations["close"] }
                 </button>
             </div>

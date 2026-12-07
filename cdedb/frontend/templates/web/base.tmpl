@@ -56,7 +56,7 @@
                     <a href={{ cdedblink("core/index") }} class="logo">
                         <img src="{{ staticurl("logo.svg") }}" alt="CdE-Datenbank" />
                     </a>
-                    <div class="pull-right text-right">
+                    <div class="float-right text-right">
                         {% if CDEDB_DEV %}
                             <span class="text-danger text-uppercase small">Development Mode</span>
                             <span class="hidden-md hidden-lg">|</span>
@@ -118,7 +118,7 @@
             <nav class="navbar navbar-default" aria-label="{% trans %}Main Menu{% endtrans %}">
                 <div class="navbar-header">
                     <p class="navbar-collapse-header">{% trans %}Main Menu{% endtrans %}</p>
-                    <button type="button" class="navbar-toggle collapsed hide" data-toggle="collapse"
+                    <button type="button" class="navbar-toggle collapsed d-none" data-toggle="collapse"
                             data-target="#navbar-collapse-1" aria-expanded="false" id="button-navbar-toggle">
                         <span class="sr-only">{% trans %}Display Main Menu{% endtrans %}</span>
                         <span class="icon-bar"></span>
@@ -127,7 +127,7 @@
                     </button>
                 </div>
 
-                <div class="collapse navbar-collapse in" id="navbar-collapse-1">
+                <div class="collapse navbar-collapse show" id="navbar-collapse-1">
                     <ul class="nav navbar-nav navbar-right">
                         <li>
                             {% if "persona" in user.roles %}
@@ -140,7 +140,7 @@
                                         </span>
                                     </p>
                                     <button type="submit" name="submitlogout" value="{% trans %}Logout{% endtrans %}"
-                                      class="btn navbar-button btn-default" title="{% trans %}Logout{% endtrans %}">
+                                      class="btn navbar-button btn-light" title="{% trans %}Logout{% endtrans %}">
                                         {{ util.make_icon("power-off") }}
                                         <span class="visible-xs-inline-block">{% trans %}Logout{% endtrans %}</span>
                                     </button>
@@ -150,7 +150,7 @@
                                            "core/index", "wants", original_request.url, user.persona_id,
                                            timeout=EXTENDED_PARAMETER_TIMEOUT) %}
                                 {{ util.href(cdedblink('core/index', {'wants': encoded_parameter}), gettext("Login"),
-                                             aclass='btn navbar-button btn-default', icon='power-off') }}
+                                             aclass='btn navbar-button btn-light', icon='power-off') }}
                             {% endif %}
                         </li>
                     </ul>
@@ -181,8 +181,8 @@
                 </div><!-- /.navbar-collapse -->
             </nav>
             <script nonce="{{ csp_nonce }}">
-                $('#navbar-collapse-1').removeClass('in');
-                $('#button-navbar-toggle').removeClass('hide');
+                $('#navbar-collapse-1').removeClass('show');
+                $('#button-navbar-toggle').removeClass('d-none');
             </script>
 
             <div class="row">

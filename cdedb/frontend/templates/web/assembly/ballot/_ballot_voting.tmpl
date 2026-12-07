@@ -42,7 +42,7 @@
 
     <div class="form-horizontal">
         <div class="form-group mosp">
-            <div class="col-sm-2 control-label">
+            <div class="col-sm-2 col-form-label">
                 <strong>{% trans %}Additional{% endtrans %}</strong>
             </div>
             <div class="col-sm-10">
@@ -68,7 +68,7 @@
                 {{ candidate['title'] }}
                 {# We show the candidates shortnames on purpose even before the vote starts, so mistakes have a better chance to be noticed #}
                 {% if attends %}
-                    <span class="label label-primary"><span class="sr-only">{% trans %}Short: {% endtrans %}</span>
+                    <span class="badge badge-primary"><span class="sr-only">{% trans %}Short: {% endtrans %}</span>
                         {{ candidate['shortname'] }}
                     </span>
                 {% endif %}
@@ -321,7 +321,7 @@
     <form action="{{ cdedblink('assembly/edit_candidates') }}" method="POST" id="candidatessummaryform" class="protect">
         {{ util.anti_csrf_token('assembly/edit_candidates') }}
 
-        <table class="table table-condensed" id="drow-table">
+        <table class="table table-sm" id="drow-table">
             <thead>
                 <tr>
                     <th class="required-col">{% trans %}Shortname{% endtrans %}</th>
@@ -360,7 +360,7 @@
         </table>
 
         <p>
-            <button type="button" class="btn btn-success softhide pull-right" id="drow-addbutton">
+            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton">
                 {{ util.make_icon('plus') }} {% trans %}Add Option{% endtrans %}
             </button>
         </p>

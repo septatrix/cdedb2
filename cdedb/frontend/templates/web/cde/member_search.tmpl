@@ -34,7 +34,7 @@
     {% if values['is_search'] %}
         {% if result %}
             <div class="p">
-                {{ util.href("#membersearchform", gettext("Go to Search."), aclass="btn btn-default btn-sm", icon="arrow-down") }}
+                {{ util.href("#membersearchform", gettext("Go to Search."), aclass="btn btn-light btn-sm", icon="arrow-down") }}
             </div>
             <h2 id="result-count">
                 {% trans %}Result{% endtrans %}
@@ -82,25 +82,25 @@
             <div class="panel-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        {{ util.form_input_text(type="search", name="qval_fulltext", label=gettext("Fulltext"), aclass="input-sm") }}
+                        {{ util.form_input_text(type="search", name="qval_fulltext", label=gettext("Fulltext"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name="qval_given_names,searchable_legal_given_names,nickname",
-                                label=gettext("Given Names"), aclass="input-sm") }}
+                                label=gettext("Given Names"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name="qval_family_name,birth_name", label=gettext("Family Name"),
-                                aclass="input-sm") }}
-                        {{ util.form_input_text(type="search", name="qval_username", label=gettext("E-Mail"), aclass="input-sm") }}
+                                aclass="form-control-sm") }}
+                        {{ util.form_input_text(type="search", name="qval_username", label=gettext("E-Mail"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="tel", name="phone", label=gettext("Phone"),
-                                                aclass="input-sm") }}
+                                                aclass="form-control-sm") }}
                         {{ util.form_input_text(
                                 type="search", name="qval_weblink,specialisation,affiliation,timeline,interests,free_form",
-                                label=gettext("Interests"), aclass="input-sm") }}
-                        {{ generic.past_course_select(small=False, select_class="input-sm", input_name_prefix="qval_") }}
+                                label=gettext("Interests"), aclass="form-control-sm") }}
+                        {{ generic.past_course_select(small=False, select_class="form-control-sm", input_name_prefix="qval_") }}
                     </div>
                     <div class="col-sm-6">
                         {{ util.form_input_from_to(name1='postal_lower', name2='postal_upper', label=gettext("ZIP"), type='number') }}
-                        {{ util.form_input_text(type="search", name="qval_location,location2", label=gettext("City"), aclass="input-sm") }}
+                        {{ util.form_input_text(type="search", name="qval_location,location2", label=gettext("City"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name='near_pc', label=gettext("Near ZIP")) }}
                         {{ util.form_input_select(name='near_radius', label=gettext("Radius"), entries=near_radius.items(),
-                                                  nulloption=nbsp, aclass="input-sm") }}
+                                                  nulloption=nbsp, aclass="form-control-sm") }}
                         {{ util.form_input_select(name="qval_country,country2", label=gettext("Country"),
                                                   entries=COUNTRY_CODES, nulloption=nbsp) }}
                     </div>

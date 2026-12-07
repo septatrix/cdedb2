@@ -29,7 +29,7 @@
         {{ util.href(cdedblink('core/change_case'), gettext("Edit"),
                      aclass="btn btn-sm btn-warning", icon="pen") }}
         {{ util.href(cdedblink('core/view_complaint_log', {'case_id': ambience['case'].id, 'case_id_include_empty': enums["IncludeEmpty"].no}),
-                     gettext("View Log"), aclass="btn btn-sm btn-default", icon="list") }}
+                     gettext("View Log"), aclass="btn btn-sm btn-light", icon="list") }}
     </div>
 
     <dl class="dl-horizontal">
@@ -262,7 +262,7 @@
                      aclass="btn btn-sm btn-success", icon="plus") }}
         {{ util.href(cdedblink('core/show_case', {'case_id': ambience['case'].id, 'show_log_entries': not show_log_entries})
                      + "#Events_[[in_a_complaint]]"|s,
-                     gettext("Show log entries"), aclass="btn btn-sm btn-default", icon="list-alt", active=show_log_entries) }}
+                     gettext("Show log entries"), aclass="btn btn-sm btn-light", icon="list-alt", active=show_log_entries) }}
         {{ util.href(cdedblink('core/case_history'), gettext("Show entry history"),
                      aclass="btn btn-sm btn-info", icon="clock", readonly=is_locked) }}
     </div>

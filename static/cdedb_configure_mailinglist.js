@@ -85,7 +85,7 @@
          */
 
         let subject_prefix_inp = $(this).find("[name='subject_prefix']");
-        let subject_prefix_preview = subject_prefix_inp.siblings("p.help-block").first();
+        let subject_prefix_preview = subject_prefix_inp.siblings("p.form-text").first();
         subject_prefix_preview.html(subject_prefix_preview_text);
 
 

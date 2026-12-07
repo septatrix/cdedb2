@@ -135,7 +135,7 @@
                                 Current membership fee is {{ amount }} per year. You can pay for multiple years in advance.
                             {% endtrans %}
                         </p>
-                        <table class="table table-condensed" id="payment-info">
+                        <table class="table table-sm" id="payment-info">
                             <tbody>
                                 <tr>
                                     <td>{% trans %}Account holder{% endtrans %}</td>
@@ -168,7 +168,7 @@
                         </p>
                     </div>
                     <div class="col-md-4">
-                        <img src="{{ cdedblink("cde/membership_qr") }}" alt="{{ persona.membership_fee_reference }}" width="80%" class="center-block">
+                        <img src="{{ cdedblink("cde/membership_qr") }}" alt="{{ persona.membership_fee_reference }}" width="80%" class="d-block mx-auto">
                     </div>
                 </div>
             {% endif %}

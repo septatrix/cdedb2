@@ -63,19 +63,19 @@
                         {% if field_preview_values %}
                             {% set new_time=field_preview_values[reg_id] %}
                             {% if not new_time %}
-                                <small class="bg-danger text-nowrap">
+                                <small class="bg-danger-subtle text-nowrap">
                                     {% trans %}
                                         new checkout: no entry
                                     {% endtrans %}
                                 </small>
                             {% elif periods and new_time <= periods[-1].checkin_time %}
-                                <small class="bg-danger text-nowrap">
+                                <small class="bg-danger-subtle text-nowrap">
                                     {% trans new_time=new_time|datetime(lang=lang) %}
                                         new checkout: {{ new_time }} (before checkin)
                                     {% endtrans %}
                                 </small>
                             {% else %}
-                                <small class="bg-success text-nowrap">
+                                <small class="bg-success-subtle text-nowrap">
                                     {% trans new_time=new_time|datetime(lang=lang) %}
                                         new checkout: {{ new_time }}
                                     {% endtrans %}
@@ -141,19 +141,19 @@
                             {% if field_preview_values %}
                                 {% set new_time=field_preview_values[reg_id] %}
                                 {% if not new_time %}
-                                    <small class="bg-danger text-nowrap">
+                                    <small class="bg-danger-subtle text-nowrap">
                                         {% trans %}
                                             new checkin: no entry
                                         {% endtrans %}
                                     </small>
                                 {% elif periods and new_time <= periods[-1].checkout_time %}
-                                    <small class="bg-danger text-nowrap">
+                                    <small class="bg-danger-subtle text-nowrap">
                                         {% trans new_time=new_time|datetime(lang=lang) %}
                                             new checkin: {{ new_time }} (before checkout)
                                         {% endtrans %}
                                     </small>
                                 {% else %}
-                                    <small class="bg-success text-nowrap">
+                                    <small class="bg-success-subtle text-nowrap">
                                         {% trans new_time=new_time|datetime(lang=lang) %}
                                             new checkin: {{ new_time }}
                                         {% endtrans %}

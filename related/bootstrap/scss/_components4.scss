@@ -1,1 +1,21 @@
 // Additional components which are not part of Bootstrap 4.
+
+// Subtle background colors as in Bootstrap 3 (`.bg-danger` et al.).
+// Named like their Bootstrap 5.3 counterparts, which provide them natively.
+@each $color in (primary, secondary, success, info, warning, danger, light, dark) {
+  .bg-#{$color}-subtle {
+    background-color: theme-color-level($color, $alert-bg-level) !important;
+  }
+}
+
+// Extra small buttons (`.btn-xs` was removed in Bootstrap 4).
+$btn-padding-y-xs: 1px !default;
+$btn-padding-x-xs: 5px !default;
+$btn-font-size-xs: $font-size-sm !default;
+$btn-line-height-xs: 1.5 !default;
+
+.btn-xs,
+.btn-group-xs > .btn {
+  @include button-size($btn-padding-y-xs, $btn-padding-x-xs, $btn-font-size-xs,
+                       $btn-line-height-xs, $btn-border-radius-sm);
+}

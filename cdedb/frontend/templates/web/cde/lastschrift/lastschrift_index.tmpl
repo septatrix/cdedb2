@@ -55,7 +55,7 @@
         {% endtrans %}
     </p>
 
-    <table class="table table-condensed" id="open-dd-authorization">
+    <table class="table table-sm" id="open-dd-authorization">
         <tbody>
         {% for lastschrift_id, lastschrift in active_lastschrifts.items() if lastschrift['open']%}
             <tr>
@@ -64,7 +64,7 @@
                     {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                  persona|persona_name) }}
                     {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                 gettext("Profile"), icon='user', aclass="btn btn-xs btn-default pull-right") }}
+                                 gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
                 </td>
                 <td>
                     <form action="{{ cdedblink('cde/lastschrift_generate_transactions') }}" method="POST"
@@ -117,15 +117,15 @@
 
         <div class="p softhide" id="js-button-group">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Select All{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select All{% endtrans %}"
                         id="btn-select-all">
                     {{ util.make_icon('check-square') }} <span class="hidden-xs">{% trans %}All{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Select None{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select None{% endtrans %}"
                         id="btn-select-none">
                     {{ util.make_icon('square') }} <span class="hidden-xs">{% trans %}None{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}Invert Selection{% endtrans %}"
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}Invert Selection{% endtrans %}"
                         id="btn-select-swap">
                     {{ util.make_icon('caret-square-right') }} <span class="hidden-xs">{% trans %}Invert{% endtrans %}</span>
                 </button>
@@ -134,7 +134,7 @@
 
         <form action="{{ cdedblink('cde/lastschrift_finalize_transactions') }}" method="POST" id="finalizationform">
             {{ util.anti_csrf_token('cde/lastschrift_finalize_transactions') }}
-            <table class="table table-condensed ls-list" id="open_lastschrift_table">
+            <table class="table table-sm ls-list" id="open_lastschrift_table">
                 <thead>
                     <tr>
                         <th><span class="softhide" id="js-select-num">(<span id="label-select-num">0</span>)</span></th>
@@ -182,7 +182,7 @@
                     (Selected: {{ num }}, Total: {{ total }})
                 {% endtrans -%}
             </span>:
-            {{ util.input_submit(label=gettext("SEPA-PAIN"), name='download', aclass="btn btn-default", icon="download",
+            {{ util.input_submit(label=gettext("SEPA-PAIN"), name='download', aclass="btn btn-light", icon="download",
                                  title=gettext("Create SEPA-PAIN-file"),
                                  anid="finalization-download",
                                  formaction=cdedblink("cde/lastschrift_download_sepapain"), formmethod="GET") }}
@@ -246,7 +246,7 @@
                             {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                          persona|persona_name) }}
                             {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-default pull-right") }}
+                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
                         </li>
                     {% endfor %}
                 </ul>
@@ -271,7 +271,7 @@
                             {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                          persona|persona_name) }}
                             {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-default pull-right") }}
+                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
                         </li>
                     {% endfor %}
                 </ul>

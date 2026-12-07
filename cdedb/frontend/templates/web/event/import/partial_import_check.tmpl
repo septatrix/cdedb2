@@ -30,7 +30,7 @@
             {% for key, (old, new) in diff.items() %}
                 <tr>
                     <td>{{ titles.get(key, key) }}</td>
-                    <td class="{% if old is not none %}bg-danger{% endif %}">
+                    <td class="{% if old is not none %}bg-danger-subtle{% endif %}">
                         {% if old is sequence and not old is string %}
                             [{% for o in old %}
                                 {{- choices.get(key, {}).get(o, o) }}
@@ -40,7 +40,7 @@
                             {{ choices.get(key, {}).get(old, old) }}
                         {% endif %}
                     </td>
-                    <td class="{% if new is not none %}bg-success{% endif %}">
+                    <td class="{% if new is not none %}bg-success-subtle{% endif %}">
                         {% if new is sequence and not new is string %}
                             [{% for n in new %}
                                 {{- choices.get(key, {}).get(n, n) }}
@@ -102,11 +102,11 @@
                                                  aclass='panel-info details-panel',
                                                  icon='user', anid='box-changed-registrations') %}
                         {% if summary['changed_registrations']|length > 3 %}
-                            <div class="form-group details-toggles hidden">
-                                <button type="button" class="btn btn-default" value="expand">
+                            <div class="form-group details-toggles d-none">
+                                <button type="button" class="btn btn-light" value="expand">
                                     {{ util.make_icon('chevron-down') }} {% trans %}Expand all{% endtrans %}
                                 </button>
-                                <button type="button" class="btn btn-default" value="collapse">
+                                <button type="button" class="btn btn-light" value="collapse">
                                     {{ util.make_icon('minus') }} {% trans %}Collapse all{% endtrans %}
                                 </button>
                             </div>
@@ -181,11 +181,11 @@
                     {% call util.bootstrap_panel(gettext("Changed courses"), aclass='panel-info details-panel',
                                                  icon='book', anid='box-changed-courses') %}
                         {% if summary['changed_courses']|length > 3 %}
-                            <div class="form-group details-toggles hidden">
-                                <button type="button" class="btn btn-default" value="expand">
+                            <div class="form-group details-toggles d-none">
+                                <button type="button" class="btn btn-light" value="expand">
                                     {{ util.make_icon('chevron-down') }} {% trans %}Expand all{% endtrans %}
                                 </button>
-                                <button type="button" class="btn btn-default" value="collapse">
+                                <button type="button" class="btn btn-light" value="collapse">
                                     {{ util.make_icon('minus') }} {% trans %}Collapse all{% endtrans %}
                                 </button>
                             </div>
@@ -266,11 +266,11 @@
                     {% call util.bootstrap_panel(gettext("Changed lodgements"), aclass='panel-info details-panel',
                                                  icon='home', anid='box-changed-lodgements') %}
                         {% if summary['changed_lodgements']|length > 3 %}
-                            <div class="form-group details-toggles hidden">
-                                <button type="button" class="btn btn-default" value="expand">
+                            <div class="form-group details-toggles d-none">
+                                <button type="button" class="btn btn-light" value="expand">
                                     {{ util.make_icon('chevron-down') }} {% trans %}Expand all{% endtrans %}
                                 </button>
-                                <button type="button" class="btn btn-default" value="collapse">
+                                <button type="button" class="btn btn-light" value="collapse">
                                     {{ util.make_icon('minus') }} {% trans %}Collapse all{% endtrans %}
                                 </button>
                             </div>
@@ -417,6 +417,6 @@
                 )
             }
         }
-        document.querySelectorAll('.details-toggles.hidden').forEach(element => element.classList.remove('hidden'))
+        document.querySelectorAll('.details-toggles.d-none').forEach(element => element.classList.remove('d-none'))
     </script>
 {% endblock %}

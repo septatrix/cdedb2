@@ -55,9 +55,9 @@ body{
 /* ********************** *
  * Bootstrap enhancements *
  * ********************** */
-.has-success .help-block.no-color,
-.has-warning .help-block.no-color,
-.has-error .help-block.no-color {
+.has-success .form-text.no-color,
+.has-warning .form-text.no-color,
+.has-error .form-text.no-color {
     color: #737373;
 }
 .input-group .form-control {
@@ -193,7 +193,7 @@ ul.slim {
 .list-group-hover .list-group-item:hover{
     background-color: #f5f5f5;
 }
-.form-group.bg-success {
+.form-group.bg-success-subtle {
     margin-left: -19px;
     border-left: solid 4px #3c763d;
     background-color: #a4eba4;
@@ -207,7 +207,7 @@ ul.slim {
     /* negative help-block margin */
     margin-bottom: -5px;
 }
-.help-block {
+.form-text {
     margin-bottom: 6px;
     color: inherit;
     &.no-color {
@@ -245,7 +245,7 @@ h4.panel-title, h5.panel-title, h6.panel-title {
         display: inline-block;
     }
 }
-.checkbox.input-sm {
+.checkbox.form-control-sm {
     padding: 6px 10px;
     margin: 0;
 }
@@ -264,7 +264,7 @@ h4.panel-title, h5.panel-title, h6.panel-title {
 }
 
 /* buttons take a little more vertical space than headings */
-.panel-heading>.btn.pull-right + h3.panel-title {
+.panel-heading>.btn.float-right + h3.panel-title {
     padding: 2px;
 }
 .panel-body:empty {
@@ -569,18 +569,18 @@ input[type=number].no-number-arrows {
 .selectize-control.input-slim .selectize-input {
     min-width: 128px;
 }
-.selectize-control.input-sm .selectize-input {
+.selectize-control.form-control-sm .selectize-input {
     min-height: 28px;
     padding: 3px 12px;
 }
-.selectize-control.input-sm .selectize-input.has-items {
+.selectize-control.form-control-sm .selectize-input.has-items {
     padding: 2px 9px;
     min-height: 28px;
 }
-.selectize-control.multi.input-sm .selectize-input.has-items {
+.selectize-control.multi.form-control-sm .selectize-input.has-items {
     padding: 2px 6px 0;
 }
-.selectize-control.multi.input-sm .selectize-input > div {
+.selectize-control.multi.form-control-sm .selectize-input > div {
     margin: 0 3px 3px 0;
 }
 .has-success .selectize-input {
@@ -990,7 +990,7 @@ tr.drow-delete>td {
     background: -o-linear-gradient(top, #ffeeee, #f8e5e5);
     background: linear-gradient(top, #ffeeee, #f8e5e5);
 }
-.prefvote_stage .label {
+.prefvote_stage .badge {
     margin-right: 10px;
     float: right;
     font-size: 0.9em;
@@ -1171,7 +1171,7 @@ tr.drow-delete>td {
     margin-left: 10px;
     padding-top: 3px;
 }
-.orderrow-indicator .label {
+.orderrow-indicator .badge {
     vertical-align: top;
 }
 .miniature-heading {
@@ -1338,7 +1338,7 @@ tr.eventfee .eventfee-personalized {
  * Helper classes *
  * ************** */
 .softhide {
-    /* Similar to bootstrap's .hide but without !important */
+    /* Similar to bootstrap's .d-none but without !important */
     display: none;
 }
 .p {

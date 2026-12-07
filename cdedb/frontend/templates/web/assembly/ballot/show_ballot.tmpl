@@ -72,7 +72,7 @@
         <h3>
             {% trans %}Result{% endtrans %}
             {{ util.href(cdedblink("assembly/show_ballot_result"), gettext("Detailed Results"),
-                         aclass="btn btn-info btn-sm pull-right", icon="book") }}
+                         aclass="btn btn-info btn-sm float-right", icon="book") }}
         </h3>
         {{ ballot_tallied.show_result(ambience['ballot'], result) }}
         {% if ambience['ballot']['comment'] %}

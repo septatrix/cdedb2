@@ -51,7 +51,7 @@
                     <div class="col-md-6">
 
                         <div class="form-group">
-                            <label class="col-sm-4 control-label" for="{{ drow_name('input-text-field_name', field_id) }}">
+                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-field_name', field_id) }}">
                                 {% trans %}Field Name{% endtrans -%}
                                 {{- util.required_marker() }}
                             </label>
@@ -63,7 +63,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label" for="{{ drow_name('input-text-sort_group', field_id) }}">
+                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-sort_group', field_id) }}">
                                 {% trans %}Group[[EventDatafield]]{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sort_group', field_id)) }}">
@@ -74,7 +74,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label" for="{{ drow_name('input-text-sortkey', field_id) }}">
+                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-sortkey', field_id) }}">
                                 {% trans %}Sortkey{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sortkey', field_id)) }}">
@@ -85,7 +85,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label" for="{{ drow_name('input-select-kind', field_id) }}">
+                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-select-kind', field_id) }}">
                                 {% trans %}Datatype{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('kind', field_id)) }}">
@@ -147,7 +147,7 @@
                      readonly=not is_privileged_for('questionnaire_import'),
                      aclass="btn btn-warning btn-sm", icon='file-upload') }}
         {{ util.href(cdedblink("event/custom_filter_summary"), gettext("Custom Filters"), icon="filter", aclass="btn btn-sm btn-info") }}
-        {{ util.href(cdedblink("event/part_summary"), gettext("Event Parts"), icon='clock', aclass='btn btn-default btn-sm') }}
+        {{ util.href(cdedblink("event/part_summary"), gettext("Event Parts"), icon='clock', aclass='btn btn-light btn-sm') }}
         {{ util.href(cdedblink("event/prune_field_select"), gettext("Prune Field Data"), icon='fire', aclass='btn btn-danger btn-sm') }}
     </div>
     {% if ambience['event']['field_definition_notes'] %}
@@ -210,7 +210,7 @@
             {{ print_field(-values.get(drow_last_index(), 0) - 1, None, False, True, 'drow-prototype', newrow=True) }}
         </div>
         <p>
-            <button type="button" class="btn btn-success softhide pull-right" id="drow-addbutton">
+            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton">
                 {{ util.make_icon('plus') }} {% trans %}Add Field{% endtrans %}
             </button>
             {{ util.input_submit(label=gettext("Save"), readonly=not is_privileged_for('field_summary')) }}
@@ -244,7 +244,7 @@
             the datatype of a field deletes all data that cannot be casted
             to the new type, upon saving.
         {% endtrans %}</p>
-    <p class="help-block">
+    <p class="form-text">
         {{ util.make_icon('info-circle') }}
         {% trans format="<br /><code style='padding: 2px 0;'>{value_one}1;{desc_one}<br />{value_two}2;{desc_two}<br />…</code><br />"|s|format(
                 value_one=gettext("Value"), desc_one=gettext("Description Text"), value_two=gettext("Value"), desc_two=gettext("Description Text")) -%}

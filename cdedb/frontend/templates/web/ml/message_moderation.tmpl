@@ -105,14 +105,14 @@
 
                             </div>
                             <div>
-                                {{ util.input_textarea('reason', aclass='form-control  input-sm', rows=2,
+                                {{ util.input_textarea('reason', aclass='form-control form-control-sm', rows=2,
                                                        anid=('mlmod-noscript-reason-' + (msg.request_id | string))) }}
                             </div>
                             <div class="message-details mosp">
                                 <div class="tabs button-par">
                                     {% if msg.message.body %}
                                         <details name="tabs-{{ loop.index }}">
-                                            <summary class="btn btn-default mosp">
+                                            <summary class="btn btn-light mosp">
                                                 {% trans %}
                                                     Body
                                                 {% endtrans %}
@@ -124,7 +124,7 @@
                                     {% endif %}
                                     {% if msg.message.body_html %}
                                         <details name="tabs-{{ loop.index }}">
-                                            <summary class="btn btn-default mosp">
+                                            <summary class="btn btn-light mosp">
                                                 {% trans %}
                                                     HTML-Source
                                                 {% endtrans %}
@@ -150,13 +150,13 @@
                                         </details>
                                     {% endif %}
                                     <details name="tabs-{{ loop.index }}">
-                                        <summary class="btn btn-default mosp">
+                                        <summary class="btn btn-light mosp">
                                             {% trans %}
                                                 Other Headers
                                             {% endtrans %}
                                         </summary>
                                         {{ util.show_email_headers(
-                                            msg.message.other_headers, "table-condensed table-borderless no-upper-border") }}
+                                            msg.message.other_headers, "table-sm table-borderless no-upper-border") }}
                                     </details>
                                 </div>
                             </div>
@@ -209,7 +209,7 @@
                 </div>
                 <div class="modal-footer">
                     {{ util.input_submit(label=gettext('Cancel'), icon='times', value='none',
-                                         name="action", aclass=("btn btn-default"),
+                                         name="action", aclass=("btn btn-light"),
                                          anid=('mlmod-modal-cancel-${ request_id }')) }}
                     {{ util.input_submit(label=gettext('Reject'), icon='reply', value='reject',
                                          name="action", aclass=("btn btn-warning"),

@@ -185,7 +185,7 @@
                                                             gettext(op.value|enum(enums.QueryOperators)))) %}
                                                     {%- endfor %}
                                                     {{ util.input_select(name, entries=myentries, nulloption=nbsp,
-                                                            aclass='form-control input-sm filter-op', anid=theid,
+                                                            aclass='form-control form-control-sm filter-op', anid=theid,
                                                             arialabel=(gettext("filter operator for {}")
                                                                        |format(spec[field].get_title(gettext)))) }}
                                                 {% endwith %}
@@ -198,13 +198,13 @@
                                                        for none of their filter operators. So we can provide a select box
                                                        for non-javascript users. #}
                                                     {{ util.input_select(name, anid="qinput_{}".format(field),
-                                                            aclass='form-control input-sm filter-value',
+                                                            aclass='form-control form-control-sm filter-value',
                                                             entries=(('',''),(True, gettext("Yes")),(False, gettext("No"))),
                                                             arialabel=(gettext("compare value for {}")
                                                                        |format(spec[field].get_title(gettext)))) }}
                                                 {% else %}
                                                     {{ util.input_text(name, anid="qinput_{}".format(field),
-                                                            aclass='form-control input-sm filter-value',
+                                                            aclass='form-control form-control-sm filter-value',
                                                             arialabel=(gettext("compare value for {}")
                                                                        |format(spec[field].get_title(gettext)))) }}
                                                 {% endif %}
@@ -235,12 +235,12 @@
                                                 {%- do myentries.append((field, spec[field].get_title(gettext))) %}
                                             {%- endfor %}
                                             {{ util.input_select("qord_" + i|string, entries=myentries, nulloption=nbsp,
-                                                                 aclass="form-control input-sm sort-field",
+                                                                 aclass="form-control form-control-sm sort-field",
                                                                  arialabel=gettext("{}. sort key")|format(i)) }}
                                         </td>
                                         <td>
                                             {{ util.input_select("qord_" + i|string + "_ascending", defaultvalue=True,
-                                                                 aclass="form-control input-sm sort-order",
+                                                                 aclass="form-control form-control-sm sort-order",
                                                                  entries=((True, "A→Z"), (False, "Z→A")),
                                                                  arialabel=gettext("{}. sort order")|format(i)) }}
                                         </td>
@@ -258,7 +258,7 @@
                         <ul class="list-group list-group-condensed list-group-hover filterfield-list"></ul>
                         <div class="input-group has-success queryform-add">
                             <span class="input-group-addon">{{ util.make_icon('plus', title=gettext("add filter")) }}</span>
-                            <select id="addfilter" class="form-control input-sm addfilter"
+                            <select id="addfilter" class="form-control form-control-sm addfilter"
                                     aria-label="{% trans %}field to filter on{% endtrans %}"></select>
                         </div>
                         <div class="row">
@@ -270,7 +270,7 @@
                                     <span class="input-group-addon">
                                         {{ util.make_icon('plus', title=gettext("add displayed field")) }}
                                     </span>
-                                    <select id="addviewfield" class="form-control input-sm addviewfield"
+                                    <select id="addviewfield" class="form-control form-control-sm addviewfield"
                                             aria-label="{% trans %}field to add{% endtrans %}"></select>
                                 </div>
                             </div>
@@ -282,7 +282,7 @@
                                     <span class="input-group-addon">
                                         {{ util.make_icon('plus', title=gettext("add sort key")) }}
                                     </span>
-                                    <select id="addsortfield" class="form-control input-sm addsortfield"
+                                    <select id="addsortfield" class="form-control form-control-sm addsortfield"
                                             aria-label="{% trans %}sort key to add{% endtrans %}"></select>
                                 </div>
                             </div>
@@ -298,9 +298,9 @@
                             {{ util.input_submit(label=gettext("Search"), icon="search") }}
                             <div class="btn-group">
                                 {{ util.input_submit(label=gettext("CSV file"), value="csv", name="download", icon="download",
-                                    aclass="btn btn-default") }}
+                                    aclass="btn btn-light") }}
                                 {{ util.input_submit(label=gettext("JSON file"), value="json", name="download", icon="download",
-                                    aclass="btn btn-default") }}
+                                    aclass="btn btn-light") }}
                             </div>
                         </div>
                     </div>
@@ -426,7 +426,7 @@
                 var $link = $('<a></a>', {'href':'#',
                                           'title':'{% trans %}show in search mask{% endtrans %}',
                                           'aria-label':'{% trans %}show in search mask{% endtrans %}',
-                                          'class': 'btn btn-default btn-xs'})
+                                          'class': 'btn btn-light btn-xs'})
                     .append($('<span></span>',{'class':'fas fa-eye', 'aria-hidden':'true'}))
                     .click(function(){
                         $('#queryform').data('cdedbQueryForm').queryFromParameters(params);
@@ -476,13 +476,13 @@
         </script>
         <div class="p softhide" id="js-button-group">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}select all{% endtrans %}" id="btn-select-all">
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}select all{% endtrans %}" id="btn-select-all">
                     {{ util.make_icon('check-square') }} <span class="hidden-xs">{% trans %}all{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}select none{% endtrans %}" id="btn-select-none">
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}select none{% endtrans %}" id="btn-select-none">
                     {{ util.make_icon('square') }} <span class="hidden-xs">{% trans %}none{% endtrans %}</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-default" title="{% trans %}invert selection{% endtrans %}" id="btn-select-swap">
+                <button type="button" class="btn btn-sm btn-light" title="{% trans %}invert selection{% endtrans %}" id="btn-select-swap">
                     {{ util.make_icon('caret-square-right') }} <span class="hidden-xs">{% trans %}invert{% endtrans %}</span>
                 </button>
             </div>
@@ -495,23 +495,23 @@
             </button>
         </div>
         <div class="table-container" id="result-container">
-        <table class="table table-condensed table-hover ls-list" id="query-result">
+        <table class="table table-sm table-hover ls-list" id="query-result">
             <thead>
                 <tr>
                     <th><span class="softhide" id="js-select-num">(<span id="label-select-num">0</span>)</span></th>
-                    <th class="hidden-print"></th>
+                    <th class="d-print-none"></th>
                     {% for csvfield in query.fields_of_interest %}
                         {% for field in csvfield.split(',') %}
                             <th>
                                 {{ query.spec[field].get_title(gettext) }}
                                 {% if values.get("qop_{}".format(field)) %}
-                                    <span class="label label-default" title="{% trans %}filtered column{% endtrans %}">
+                                    <span class="badge badge-secondary" title="{% trans %}filtered column{% endtrans %}">
                                         {{- util.make_icon('filter') -}}
                                     </span>
                                 {% endif %}
                                 {% for i in range(MAX_QUERY_ORDERS) %}
                                     {% if values.get("qord_" + i|string) == field %}
-                                        <span id="queryresult-sorted-column-marker" class="label label-default" title="{% trans %}sorted column{% endtrans %}">
+                                        <span id="queryresult-sorted-column-marker" class="badge badge-secondary" title="{% trans %}sorted column{% endtrans %}">
                                         {%- if values.get("qord_" + i|string + "_ascending") == "False" -%}
                                             {{- util.make_icon('sort-alpha-down') -}}
                                         {%- else -%}
@@ -538,7 +538,7 @@
                                                title=gettext("Ctrl+Click anywhere in this line to (un)select it"),
                                                aclass="rowSelector", arialabel=gettext("row {}")|format(outerloopindex)) }}
                     </td>
-                    <td class="hidden-print">
+                    <td class="d-print-none">
                         {%- if query.scope == QueryScope.registration -%}
                             {{ util.href(cdedblink("event/show_registration", {'registration_id': row[primary_field]}),
                                          gettext('Details'), icon='user', aclass='btn btn-xs btn-info', rel='noreferrer') }}
@@ -606,7 +606,7 @@
                     {% endif %}
                     <tr>
                         <td title="{{ gettext(aggregate_title) }}"><b>{{ aggregate_symbol }}</b></td>
-                        <td class="hidden-print"></td>
+                        <td class="d-print-none"></td>
                         {% for csvfield in query.fields_of_interest %}
                             {% for field in csvfield.split(',') %}
                                     {% set key = aggregate_func + "." + field %}

@@ -23,7 +23,7 @@
     <h2>{% trans %}CdE-Semester{% endtrans %}</h2>
 
     <p id="current-semester">
-        {% trans number="<span class='label label-default'>{}</span>"|s|format(period['id']) %}
+        {% trans number="<span class='badge badge-secondary'>{}</span>"|s|format(period['id']) %}
             We are currently in Semester {{ number }}.
         {% endtrans %}
     </p>
@@ -53,7 +53,7 @@
         <div class="col-md-12">
             <div id="payment-request" class="panel {% if in_step_1 %}panel-primary{% else %}panel-default{% endif %}">
                 <div class="panel-heading">
-                    <span class="pull-right">(01.01./01.07.)</span>
+                    <span class="float-right">(01.01./01.07.)</span>
                     <h4 class="panel-title">{% trans %}Send Payment Requests & Archival Notification{% endtrans %}</h4>
                 </div>
                 <div class="row panel-body">
@@ -111,7 +111,7 @@
                             </div>
                             {{ util.input_submit(label=gettext("Send Mails"), icon="paper-plane",
                                 readonly=not user.admin_views.has(AdminViews.finance),
-                                aclass="btn btn-default" if during_step_1 else "btn btn-primary") }}
+                                aclass="btn btn-light" if during_step_1 else "btn btn-primary") }}
                         </form>
                     {% else %}
                         <span class="text-success">
@@ -136,7 +136,7 @@
         <div class="col-md-12">
             <div id="eject-members" class="panel {% if in_step_2 %}panel-primary{% else %}panel-default{% endif %}">
                 <div class="panel-heading">
-                    <span class="pull-right">(01.02./01.08.)</span>
+                    <span class="float-right">(01.02./01.08.)</span>
                     <h4 class="panel-title">{% trans %}Remove inactive Members & Perform Automatic Archival{% endtrans %}</h4>
                 </div>
                 <div class="row panel-body">
@@ -218,7 +218,7 @@
                         <form action="{{ cdedblink('cde/semester_eject') }}" method="POST" id="ejectform">
                             {{ util.anti_csrf_token('cde/semester_eject') }}
                             {{ util.input_submit(label=gettext("Process Accounts"), readonly=not user.admin_views.has(AdminViews.finance),
-                                aclass="btn btn-default" if during_step_2 else "btn btn-primary") }}
+                                aclass="btn btn-light" if during_step_2 else "btn btn-primary") }}
                         </form>
                     {% elif in_step_1 %}
                         <span class="text-muted">{% trans %}To be done later.{% endtrans %}</span>
@@ -245,7 +245,7 @@
         <div class="col-md-12">
             <div id="balance-update" class="panel {% if in_step_3 %}panel-primary{% else %}panel-default{% endif %}">
                 <div class="panel-heading">
-                    <span class="pull-right">(15.02./15.08.)</span>
+                    <span class="float-right">(15.02./15.08.)</span>
                     <h4 class="panel-title">{% trans %}Update Balances{% endtrans %}</h4>
                 </div>
                 <div class="row panel-body">
@@ -295,7 +295,7 @@
                         <form action="{{ cdedblink('cde/semester_balance_update') }}" method="POST" id="balanceform">
                             {{ util.anti_csrf_token('cde/semester_balance_update') }}
                             {{ util.input_submit(label=gettext("Update Balances"), readonly=not user.admin_views.has(AdminViews.finance),
-                                aclass="btn btn-default" if during_step_3 else "btn btn-primary") }}
+                                aclass="btn btn-light" if during_step_3 else "btn btn-primary") }}
                         </form>
                     {% endif %}
                     </div>
@@ -368,7 +368,7 @@
     <h2>{% trans %}exPuls-Semester{% endtrans %}</h2>
 
     <p id="expuls-number">
-        {% trans number="<span class='label label-default'>{}</span>"|s|format(expuls['id']) %}
+        {% trans number="<span class='badge badge-secondary'>{}</span>"|s|format(expuls['id']) %}
             The next exPuls will be number {{ number }}.
         {% endtrans %}
     </p>
@@ -437,7 +437,7 @@
     </div>
 
     <h2>{% trans %}exPuls History{% endtrans %}</h2>
-    <table id="expuls-history" class="table table-condensed">
+    <table id="expuls-history" class="table table-sm">
         <thead>
             <tr>
                 <th>{% trans %}Issue{% endtrans %}</th>

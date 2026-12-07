@@ -89,7 +89,7 @@
             <div class="hide-hover-container" id="course-{{ course.id }}">
                 {{ util.h(course.label, anchor="course-" + course.id|string, translate=False) }}
                 {% if orga_view %}
-                    <div class="pull-right heading-supplement">
+                    <div class="float-right heading-supplement">
                         {{ util.href(cdedblink('event/show_course', {'course_id' : course_id}), gettext("Details"),
                                      readonly=not is_privileged_for('show_course'), icon='list',
                                      aclass='btn btn-xs btn-info hide-hover') }}
@@ -100,7 +100,7 @@
                 {% endif %}
                 <p class="heading-supplement">
                     {% if orga_view %}
-                        <span class="label label-primary">{{ course.shortname }}</span>
+                        <span class="badge badge-primary">{{ course.shortname }}</span>
                     {% endif %}
                     {% if "event" in user.roles and course.instructors %}
                         {% trans instructors=course.instructors %}

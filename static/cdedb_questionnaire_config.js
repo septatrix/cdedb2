@@ -156,7 +156,7 @@ var inputTypes = {
                     form_group.find(":contains(" + $(error).text() + ")").remove();
 
                     if (val === "" || (x[val] ?? 0) <= 1) {
-                        if (form_group.data("original-has-error") === false || form_group.find(".help-block").length == 0)
+                        if (form_group.data("original-has-error") === false || form_group.find(".form-text").length == 0)
                             form_group.removeClass("has-error");
                     }
                     else {

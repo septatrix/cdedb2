@@ -50,7 +50,7 @@
         <div class="panel panel-info" id="part{{ part.id }}">
             <div class="panel-heading">
                 {{ part['title'] }}
-                <div id="part{{ part.id }}_partgroups" class="pull-right">
+                <div id="part{{ part.id }}_partgroups" class="float-right">
                     {% for part_group in part['part_groups'].values()|sort %}
                         {{ util.href(cdedblink("event/group_summary") + ("#partgroup_" + part_group.id|string)|s,
                                      part_group['shortname'], aclass="badge", icon=part_group['constraint_type'].get_icon(),
@@ -114,7 +114,7 @@
 
                 <hr class="info"/>
 
-                <table class="table table-condensed">
+                <table class="table table-sm">
                     <thead>
                         <tr>
                             <th>{% trans %}Coursetrack{% endtrans %}</th>

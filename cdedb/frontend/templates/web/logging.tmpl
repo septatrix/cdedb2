@@ -16,13 +16,13 @@
 
 {% macro filterlink() %}
     <div class="p">
-        {{ util.href("#logshowform", gettext("Go to Filter."), aclass="btn btn-default btn-sm", icon="arrow-down") }}
+        {{ util.href("#logshowform", gettext("Go to Filter."), aclass="btn btn-light btn-sm", icon="arrow-down") }}
     </div>
 {% endmacro %}
 
 {% macro table(log, additional=[]) %}
     {{ filterlink() }}
-    <table class="table table-condensed table-hover table-log">
+    <table class="table table-sm table-hover table-log">
         <thead>
         <tr>
             <th>{% trans %}Timestamp{% endtrans %}</th>
@@ -153,10 +153,10 @@
             {{ util.form_input_from_to(
                 'ctime_from', 'ctime_to', label=gettext("Timestamp"), type='datetime-local', small=True) }}
             <div class="form-group mosp">
-                <div class="col-sm-offset-2 col-sm-10">
+                <div class="offset-sm-2 col-sm-10">
                     {{ util.input_submit(label=gettext("Apply")) }}
                     {{ util.input_submit(label=gettext("CSV file"), value="csv", name="download", icon="download",
-                                 aclass="btn btn-default") }}
+                                 aclass="btn btn-light") }}
                 </div>
             </div>
         </form>
