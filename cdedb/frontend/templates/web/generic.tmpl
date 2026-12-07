@@ -142,114 +142,116 @@
                 <div class="tab-content" id="queryform_tabcontent">
 
                     <!-- Non-JS form -->
-                    <div class="tab-pane active row" role="tabpanel" id="tab_qf_nojs">
-                        <div class="col-lg-7">
-                            <table class="query-form-cols table table-superdense">
-                            <thead>
-                                <tr>
-                                    <th>{{ util.make_icon('eye', title=gettext("show field")) }}</th>
-                                    <th>{% trans %}Fields{% endtrans %}</th>
-                                    <th colspan="2">{% trans %}Filter{% endtrans %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for field in spec %}
-                                    <tr class="query_field {% if field in errors %}errorInput{% endif %}
-                                               {% if field == scope.get_primary_key() %}id-field{% endif %}"
-                                            data-type="{{ spec[field].type }}" data-id="{{ field }}"
-                                            data-group="{{ spec[field].get_group() }}" data-group-label="{{ spec[field].get_group_label(gettext) }}">
-                                        <td>
-                                            {# multi-fields are not reliably selectable, so we disable selection #}
-                                            {% if ',' not in field and field not in selection_blacklist %}
-                                                {% with name = "qsel_{}".format(field) %}
-                                                    {% if output_selection %}
-                                                        {{ util.input_checkbox(name, aclass='outputSelector',
-                                                                value=True,
-                                                                defaultvalue=('True' if field in selection_default
-                                                                        and not values['is_search'] else ''),
-                                                                arialabel=gettext("show {}")|format(spec[field].get_title(gettext))) }}
-                                                    {% else %}
-                                                        {{ util.input_hidden(name, value=True) }}
-                                                    {% endif %}
-                                                {% endwith %}
-                                            {% endif %}
-                                        </td>
-                                        <td class="name">{{ spec[field].get_title(gettext) }}</td>
-                                        <td>
-                                            {% with name = "qop_{}".format(field) %}
-                                                {% with theid = "qop_{}".format(field) %}
-                                                    {#- jinja does not support list comprehension ... #}
-                                                    {%- set myentries = [] %}
-                                                    {%- for op in query_mod.VALID_QUERY_OPERATORS[spec[field].type]
-                                                            if not choices or field not in choices
-                                                                or op in query_mod.SELECTION_VALUE_OPERATORS %}
-                                                        {%- do myentries.append((op.value,
-                                                            gettext(op.value|enum(enums.QueryOperators)))) %}
-                                                    {%- endfor %}
-                                                    {{ util.input_select(name, entries=myentries, nulloption=nbsp,
-                                                            aclass='form-control form-control-sm filter-op', anid=theid,
-                                                            arialabel=(gettext("filter operator for {}")
-                                                                       |format(spec[field].get_title(gettext)))) }}
-                                                {% endwith %}
-                                            {% endwith %}
-                                        </td>
-                                        <td {% if field in errors %}class="has-error"{% endif %}>
-                                            {% with name = "qval_{}".format(field) %}
-                                                {% if spec[field].type == 'bool' %}
-                                                    {# Boolean fields are the only ones that don't need a text input field,
-                                                       for none of their filter operators. So we can provide a select box
-                                                       for non-javascript users. #}
-                                                    {{ util.input_select(name, anid="qinput_{}".format(field),
-                                                            aclass='form-control form-control-sm filter-value',
-                                                            entries=(('',''),(True, gettext("Yes")),(False, gettext("No"))),
-                                                            arialabel=(gettext("compare value for {}")
-                                                                       |format(spec[field].get_title(gettext)))) }}
-                                                {% else %}
-                                                    {{ util.input_text(name, anid="qinput_{}".format(field),
-                                                            aclass='form-control form-control-sm filter-value',
-                                                            arialabel=(gettext("compare value for {}")
-                                                                       |format(spec[field].get_title(gettext)))) }}
+                    <div class="tab-pane active" role="tabpanel" id="tab_qf_nojs">
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <table class="query-form-cols table table-superdense">
+                                <thead>
+                                    <tr>
+                                        <th>{{ util.make_icon('eye', title=gettext("show field")) }}</th>
+                                        <th>{% trans %}Fields{% endtrans %}</th>
+                                        <th colspan="2">{% trans %}Filter{% endtrans %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for field in spec %}
+                                        <tr class="query_field {% if field in errors %}errorInput{% endif %}
+                                                   {% if field == scope.get_primary_key() %}id-field{% endif %}"
+                                                data-type="{{ spec[field].type }}" data-id="{{ field }}"
+                                                data-group="{{ spec[field].get_group() }}" data-group-label="{{ spec[field].get_group_label(gettext) }}">
+                                            <td>
+                                                {# multi-fields are not reliably selectable, so we disable selection #}
+                                                {% if ',' not in field and field not in selection_blacklist %}
+                                                    {% with name = "qsel_{}".format(field) %}
+                                                        {% if output_selection %}
+                                                            {{ util.input_checkbox(name, aclass='outputSelector',
+                                                                    value=True,
+                                                                    defaultvalue=('True' if field in selection_default
+                                                                            and not values['is_search'] else ''),
+                                                                    arialabel=gettext("show {}")|format(spec[field].get_title(gettext))) }}
+                                                        {% else %}
+                                                            {{ util.input_hidden(name, value=True) }}
+                                                        {% endif %}
+                                                    {% endwith %}
                                                 {% endif %}
-                                                {{ util.output_errors(field) }}
-                                            {% endwith %}
-                                        </td>
+                                            </td>
+                                            <td class="name">{{ spec[field].get_title(gettext) }}</td>
+                                            <td>
+                                                {% with name = "qop_{}".format(field) %}
+                                                    {% with theid = "qop_{}".format(field) %}
+                                                        {#- jinja does not support list comprehension ... #}
+                                                        {%- set myentries = [] %}
+                                                        {%- for op in query_mod.VALID_QUERY_OPERATORS[spec[field].type]
+                                                                if not choices or field not in choices
+                                                                    or op in query_mod.SELECTION_VALUE_OPERATORS %}
+                                                            {%- do myentries.append((op.value,
+                                                                gettext(op.value|enum(enums.QueryOperators)))) %}
+                                                        {%- endfor %}
+                                                        {{ util.input_select(name, entries=myentries, nulloption=nbsp,
+                                                                aclass='form-control form-control-sm filter-op', anid=theid,
+                                                                arialabel=(gettext("filter operator for {}")
+                                                                           |format(spec[field].get_title(gettext)))) }}
+                                                    {% endwith %}
+                                                {% endwith %}
+                                            </td>
+                                            <td {% if field in errors %}class="has-error"{% endif %}>
+                                                {% with name = "qval_{}".format(field) %}
+                                                    {% if spec[field].type == 'bool' %}
+                                                        {# Boolean fields are the only ones that don't need a text input field,
+                                                           for none of their filter operators. So we can provide a select box
+                                                           for non-javascript users. #}
+                                                        {{ util.input_select(name, anid="qinput_{}".format(field),
+                                                                aclass='form-control form-control-sm filter-value',
+                                                                entries=(('',''),(True, gettext("Yes")),(False, gettext("No"))),
+                                                                arialabel=(gettext("compare value for {}")
+                                                                           |format(spec[field].get_title(gettext)))) }}
+                                                    {% else %}
+                                                        {{ util.input_text(name, anid="qinput_{}".format(field),
+                                                                aclass='form-control form-control-sm filter-value',
+                                                                arialabel=(gettext("compare value for {}")
+                                                                           |format(spec[field].get_title(gettext)))) }}
+                                                    {% endif %}
+                                                    {{ util.output_errors(field) }}
+                                                {% endwith %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-5">
+                                <table class="query-form-sort table table-superdense">
+                                <thead>
+                                    <tr>
+                                        <th>{{ util.make_icon('sort-alpha-down', title=gettext("Sorting")) }}</th>
+                                        <th colspan="2">{% trans %}Sorting{% endtrans %}</th>
                                     </tr>
-                                {% endfor %}
-                            </tbody>
-                            </table>
-                        </div>
-                        <div class="col-lg-5">
-                            <table class="query-form-sort table table-superdense">
-                            <thead>
-                                <tr>
-                                    <th>{{ util.make_icon('sort-alpha-down', title=gettext("Sorting")) }}</th>
-                                    <th colspan="2">{% trans %}Sorting{% endtrans %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for i in range(MAX_QUERY_ORDERS) %}
-                                    <tr class="query_sort">
-                                        <td> {{ (i+1)|string + "." }} </td>
-                                        <td>
-                                            {#- jinja does not support list comprehension ... #}
-                                            {%- set myentries = [] %}
-                                            {%- for field in spec if ',' not in field %}
-                                                {%- do myentries.append((field, spec[field].get_title(gettext))) %}
-                                            {%- endfor %}
-                                            {{ util.input_select("qord_" + i|string, entries=myentries, nulloption=nbsp,
-                                                                 aclass="form-control form-control-sm sort-field",
-                                                                 arialabel=gettext("{}. sort key")|format(i)) }}
-                                        </td>
-                                        <td>
-                                            {{ util.input_select("qord_" + i|string + "_ascending", defaultvalue=True,
-                                                                 aclass="form-control form-control-sm sort-order",
-                                                                 entries=((True, "A→Z"), (False, "Z→A")),
-                                                                 arialabel=gettext("{}. sort order")|format(i)) }}
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                            </table>
+                                </thead>
+                                <tbody>
+                                    {% for i in range(MAX_QUERY_ORDERS) %}
+                                        <tr class="query_sort">
+                                            <td> {{ (i+1)|string + "." }} </td>
+                                            <td>
+                                                {#- jinja does not support list comprehension ... #}
+                                                {%- set myentries = [] %}
+                                                {%- for field in spec if ',' not in field %}
+                                                    {%- do myentries.append((field, spec[field].get_title(gettext))) %}
+                                                {%- endfor %}
+                                                {{ util.input_select("qord_" + i|string, entries=myentries, nulloption=nbsp,
+                                                                     aclass="form-control form-control-sm sort-field",
+                                                                     arialabel=gettext("{}. sort key")|format(i)) }}
+                                            </td>
+                                            <td>
+                                                {{ util.input_select("qord_" + i|string + "_ascending", defaultvalue=True,
+                                                                     aclass="form-control form-control-sm sort-order",
+                                                                     entries=((True, "A→Z"), (False, "Z→A")),
+                                                                     arialabel=gettext("{}. sort order")|format(i)) }}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
