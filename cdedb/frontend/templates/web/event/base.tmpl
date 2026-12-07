@@ -15,7 +15,7 @@
 {% import "web/util.tmpl" as util with context %}
 
 {% macro registration_quicksearch(mobile=false) %}
-    <div class="list-group tear-down {% if mobile %}d-lg-none{% else %}d-none d-lg-block{% endif %}">
+    <div class="list-group tear-down {% if mobile %}d-xl-none{% else %}d-none d-xl-block{% endif %}">
         <form action="{{ cdedblink('event/quick_show_registration') }}" method="GET"
               id="quickregistrationform{% if mobile %}-mobile{% endif %}">
             <div class="visually-hidden">{% trans %}Search for registration by ID or name{% endtrans %}</div>
@@ -51,11 +51,12 @@
 
 {# Render an event quick search form.
 
-* mobile: If True, show this form only if the screen width is sm or xs.
-          If False, show this form only if the screen size is lg or md.
+* mobile: If True, show this form only if the screen is narrower than xl,
+          where the sidebar stacks above the content.
+          If False, show this form only if the screen is xl or wider.
           If None, show the form always, but hide it via js.
 
-* hidden: If True, hide the form initially but show it when the lg or md version of the sidebar heading is clicked.
+* hidden: If True, hide the form initially but show it when the xl version of the sidebar heading is clicked.
 
 It is assumed that this is called:
 - single event page: once with (mobile=false, hidden=true) and once with (mobile=None, hidden=false).
@@ -80,7 +81,7 @@ This will result in:
     {# The display utilities use `!important`, so the hidden form is shown and hidden by toggling them
        instead of using jQuery's `.show()` and `.hide()`. #}
     <div class="list-group tear-down
-            {% if hidden %}d-none{% elif mobile %}d-lg-none{% elif mobile is sameas false %}d-none d-lg-block{% endif %}
+            {% if hidden %}d-none{% elif mobile %}d-xl-none{% elif mobile is sameas false %}d-none d-xl-block{% endif %}
     ">
         {% set form_id = "quickeventform" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink('event/redirect_event') }}" method="GET" id="{{ form_id }}">
@@ -115,7 +116,7 @@ This will result in:
                 // `form` is global and will be overwritten by further quick searches.
                 const hiddenForm = form;
                 // Adjust sidebar heading styling.
-                const heading = $(".heading-sidebar > .d-lg-inline");
+                const heading = $(".heading-sidebar > .d-xl-inline");
                 heading
                     .addClass("selectize-control")
                     .addClass("single")
@@ -123,22 +124,22 @@ This will result in:
                 // Show the form and hide the heading when the heading is clicked.
                 heading
                     .on("click", function() {
-                        hiddenForm.parent().addClass("d-lg-block");
+                        hiddenForm.parent().addClass("d-xl-block");
                         hiddenForm.find("input").focus();
-                        heading.removeClass("d-lg-inline");
+                        heading.removeClass("d-xl-inline");
                     });
                 // Hide the form and show the heading when the form is blurred.
                 hiddenForm
                     .find("input")
                     .on("blur", function () {
-                        heading.addClass("d-lg-inline");
-                        hiddenForm.parent().removeClass("d-lg-block");
+                        heading.addClass("d-xl-inline");
+                        hiddenForm.parent().removeClass("d-xl-block");
                     });
             }
             {% endif %}
             {% if mobile is not sameas false %}
                 // Hide the mobile form if the hidden form is available.
-                form.parent().addClass("d-lg-none");
+                form.parent().addClass("d-xl-none");
             {% endif %}
         </script>
     </div>
@@ -356,10 +357,10 @@ This will result in:
         <h3 class="heading-sidebar">
             {% if user.admin_views.has(AdminViews.event_list) %}
                 {# This looks strange but is useful to add a "click" event only to the heading for big screens. #}
-                <span class="d-none d-lg-inline">
+                <span class="d-none d-xl-inline">
                     {{ heading }}
                 </span>
-                <span class="d-lg-none">
+                <span class="d-xl-none">
                     {{ heading }}
                 </span>
             {% else %}
@@ -416,7 +417,7 @@ This will result in:
             {{ event_quicksearch(mobile=True) }}
         {% endif %}
     {% endif %}
-    <hr class="strong d-lg-none" />
+    <hr class="strong d-xl-none" />
 {% endblock %}
 
 {% block adminviews %}

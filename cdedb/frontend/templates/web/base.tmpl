@@ -50,238 +50,243 @@
         <link rel="stylesheet" href="{{ staticurl("print.css") }}" media="print" />
     </head>
     <body class="{% if CDEDB_DEV %}development{% elif CDEDB_OFFLINE_DEPLOYMENT %}offline{% endif %}">
-        <div class="container page" id="maincontainer">
-            <div style="padding-bottom: 1em;" role="banner">
-                <div class="clearfix">
-                    <a href={{ cdedblink("core/index") }} class="logo">
-                        <img src="{{ staticurl("logo.svg") }}" alt="CdE-Datenbank" />
-                    </a>
-                    <div class="float-end text-end">
-                        {% if CDEDB_DEV %}
-                            <span class="text-danger-emphasis text-uppercase small">Development Mode</span>
-                            <span class="d-lg-none">|</span>
-                            <br class="d-none d-lg-inline" />
-                        {% elif CDEDB_OFFLINE_DEPLOYMENT %}
-                            <span class="text-info-emphasis text-uppercase small">Offline Deployment</span>
-                            <span class="d-lg-none">|</span>
-                            <br class="d-none d-lg-inline" />
-                        {% endif %}
-                        {% if I18N_LANGUAGES %}
-                            <form action="{{ cdedblink('core/change_locale') }}" id="changelocaleform" method="post"
-                                class="display-inline">
-                                {% if original_request and original_request.url %}
-                                    {# In the anonymous case we must have a timeout. #}
-                                    {{ util.input_hidden("wants", encode_parameter(
-                                        "core/change_locale", "wants", original_request.url, user.persona_id,
-                                        timeout=(None if user.persona_id else EXTENDED_PARAMETER_TIMEOUT))) }}
-                                {% endif %}
-                                {% with TITLES = {'de': ("Deutsch", "Auf Deutsch umschalten"),
-                                                  'en': ("English", "Switch to English"),
-                                                  'la': ("Latina", "Ad Latinam mutare"),} %}
-                                    {% for l in I18N_ADVERTISED_LANGUAGES if l != lang %}
-                                        <button type="submit" class="btn-lang-change" name="locale" value="{{ l }}"
-                                                title="{{ TITLES.get(l, (None, None))[1] }}">
-                                            <img src="{{ staticurl("flags/{}.png".format(l)) }}"
-                                                alt="{{ TITLES.get(l, (None, None))[0] }}" />
-                                        </button>
-                                    {% endfor %}
-                                {% endwith %}
-                            </form>
-                            |
-                        {% endif %}
-                        <span class="text-info-emphasis text-uppercase small">
-                            {{ util.href(docurl("index"), gettext("Doc"), title=gettext("Documentation"), icon="book") }}
-                        </span>
-                        |
-                        <span class="text-info-emphasis text-uppercase small">
-                            {{ util.href("https://www.cde-ev.de", "Website", title="Website", icon="external-link-alt")  }}
-                        </span>
-                    </div>
-                </div>
-                {% if jshint %}
-                    <noscript>
-                        {% if jshint == 'strong' %}
-                            <div class="text-end text-danger-emphasis">
-                                {{ util.make_icon('exclamation-triangle') }}
-                                {% trans %}This site provides additional functionality with JavaScript enabled.{% endtrans %}
-                            </div>
-                        {% else %}
-                            <div class="text-end text-warning-emphasis">
-                                {{ util.make_icon('exclamation-triangle') }}
-                                {% trans %}This site can be used more easily with JavaScript enabled.{% endtrans %}
-                            </div>
-                        {% endif %}
-                    </noscript>
-                {% endif %}
-            </div>
-            <!-- main navigation bar -->
-            <nav class="navbar navbar-expand-md navbar-light" aria-label="{% trans %}Main Menu{% endtrans %}">
-                <span class="navbar-collapse-header">{% trans %}Main Menu{% endtrans %}</span>
-                <button type="button" class="navbar-toggler collapsed d-none" data-bs-toggle="collapse"
-                        data-bs-target="#navbar-collapse-1" aria-controls="navbar-collapse-1" aria-expanded="false"
-                        id="button-navbar-toggle">
-                    <span class="visually-hidden">{% trans %}Display Main Menu{% endtrans %}</span>
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse show" id="navbar-collapse-1">
-                    <ul class="navbar-nav order-md-last">
-                        <li class="nav-item">
-                            {% if "persona" in user.roles %}
-                                <form action="{{ cdedblink("core/logout") }}" method="POST" id="logoutform"
-                                  class="d-flex align-items-center">
-                                    <span class="navbar-text">
-                                        <span class="visually-hidden">{% trans %}Logged-In as{% endtrans %}</span>
-                                        <span id="displayname">
-                                            {{ util.href(cdedblink("core/mydata"), user.given_names, icon="user") }}
-                                        </span>
-                                    </span>
-                                    <button type="submit" name="submitlogout" value="{% trans %}Logout{% endtrans %}"
-                                      class="btn navbar-button btn-light" title="{% trans %}Logout{% endtrans %}">
-                                        {{ util.make_icon("power-off") }}
-                                        <span class="d-inline-block d-md-none">{% trans %}Logout{% endtrans %}</span>
-                                    </button>
-                                </form>
-                            {% elif not login_form and original_request %}
-                                {% set encoded_parameter = encode_parameter(
-                                           "core/index", "wants", original_request.url, user.persona_id,
-                                           timeout=EXTENDED_PARAMETER_TIMEOUT) %}
-                                {{ util.href(cdedblink('core/index', {'wants': encoded_parameter}), gettext("Login"),
-                                             aclass='btn navbar-button btn-light', icon='power-off') }}
+        {# Pages without navigation hide the empty sidebar and keep the full width. #}
+        {% set has_sidebar = self.navigation()|trim or self.adminviews()|trim %}
+        <div class="page-layout{% if has_sidebar %} has-sidebar{% endif %}">
+            <div class="container page" id="maincontainer">
+                <div style="padding-bottom: 1em;" role="banner">
+                    <div class="clearfix">
+                        <a href={{ cdedblink("core/index") }} class="logo">
+                            <img src="{{ staticurl("logo.svg") }}" alt="CdE-Datenbank" />
+                        </a>
+                        <div class="float-end text-end">
+                            {% if CDEDB_DEV %}
+                                <span class="text-danger-emphasis text-uppercase small">Development Mode</span>
+                                <span class="d-lg-none">|</span>
+                                <br class="d-none d-lg-inline" />
+                            {% elif CDEDB_OFFLINE_DEPLOYMENT %}
+                                <span class="text-info-emphasis text-uppercase small">Offline Deployment</span>
+                                <span class="d-lg-none">|</span>
+                                <br class="d-none d-lg-inline" />
                             {% endif %}
-                        </li>
-                    </ul>
-
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            {{ util.href(cdedblink("core/index"), gettext("Index"), icon="home",
-                                         aclass="nav-link", active=(mainnav_active == 'core')) }}
-                        </li>
-                        {% if "cde" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
-                            <li class="nav-item">
-                                {{ util.href(cdedblink("cde/index"), gettext("Members"), icon="graduation-cap",
-                                             aclass="nav-link", active=(mainnav_active == 'cde')) }}
-                            </li>
-                        {% endif %}
-                        <li class="nav-item">
-                            {{ util.href(cdedblink("event/index"), gettext("Events"), icon="chalkboard-teacher",
-                                         aclass="nav-link", active=(mainnav_active == 'event')) }}
-                        </li>
-                        {% if "ml" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
-                            <li class="nav-item">
-                                {{ util.href(cdedblink("ml/index"), gettext("Mailinglists"), icon="envelope",
-                                             aclass="nav-link", active=(mainnav_active == 'ml')) }}
-                            </li>
-                        {% endif %}
-                        {% if "assembly" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
-                            <li class="nav-item">
-                                {{ util.href(cdedblink("assembly/index"), gettext("Assemblies"), icon="bullhorn",
-                                             aclass="nav-link", active=(mainnav_active == 'assembly')) }}
-                            </li>
-                        {% endif %}
-                    </ul>
-                </div><!-- /.navbar-collapse -->
-            </nav>
-            <script nonce="{{ csp_nonce }}">
-                $('#navbar-collapse-1').removeClass('show');
-                $('#button-navbar-toggle').removeClass('d-none');
-            </script>
-
-            <div class="row">
-                <nav class="col-lg-3" id="sidebar" aria-label="{% trans %}Sub Menu{% endtrans %}">
-                    <div id="sidebar-navigation">
-                        {% block navigation %}
-                        {% endblock %}
-                    </div>
-                    <div id="sidebar-adminviews">
-                        {% block adminviews %}
-                        {% endblock %}
-                    </div>
-                </nav>
-                <div class="col-lg-9">
-                    {% if self.breadcrumb() %}
-                        <h6 id="bc-title" class="visually-hidden">{% trans %}You are here:{% endtrans %}</h6>
-                        <nav id="breadcrumb">
-                            <ol class="breadcrumb breadcrumb-hanging" aria-labelledby="bc-title">
-                                {% block breadcrumb %}{% endblock %}
-                            </ol>
-                        </nav>
-                    {% endif %}
-
-                    <div id="notifications">
-                        {% for ntype, message, params in notifications %}
-                            {% call util.notification(ntype) %}
-                                {{ gettext(message)|e|format(**params) }}
-                            {% endcall %}
-                        {% endfor %}
-                        {% if defect_username or mls_with_defect_explicits %}
-                            <div class="alert alert-danger" role="alert">
-                                {% trans management_mail=util.href(util.mailto(MANAGEMENT_ADDRESS), gettext("administrators")) %}
-                                    The following email addresses are marked as defect, so you will no longer receive any emails for them. To remedy this, please contact the {{ management_mail }}.
-                                {% endtrans %}
-                                <ul>
-                                    {% if defect_username %}
-                                        <li>
-                                            {{ defect_username }} ({{ util.href(cdedblink("core/mydata"), gettext("Your username")) }})
-                                        </li>
+                            {% if I18N_LANGUAGES %}
+                                <form action="{{ cdedblink('core/change_locale') }}" id="changelocaleform" method="post"
+                                    class="display-inline">
+                                    {% if original_request and original_request.url %}
+                                        {# In the anonymous case we must have a timeout. #}
+                                        {{ util.input_hidden("wants", encode_parameter(
+                                            "core/change_locale", "wants", original_request.url, user.persona_id,
+                                            timeout=(None if user.persona_id else EXTENDED_PARAMETER_TIMEOUT))) }}
                                     {% endif %}
-                                    {% for address, mls in mls_with_defect_explicits.items() %}
-                                        <li>
-                                            {{ address }} ({% trans %}subscribed to{% endtrans %}
-                                            {% for ml in mls -%}
-                                                {{ util.href(cdedblink("ml/show_mailinglist", {'mailinglist_id': ml.id}), ml.title) }}
-                                                {%- if not loop.last %}, {% endif -%}
-                                            {% endfor -%}
-                                            )
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        {% endif %}
+                                    {% with TITLES = {'de': ("Deutsch", "Auf Deutsch umschalten"),
+                                                      'en': ("English", "Switch to English"),
+                                                      'la': ("Latina", "Ad Latinam mutare"),} %}
+                                        {% for l in I18N_ADVERTISED_LANGUAGES if l != lang %}
+                                            <button type="submit" class="btn-lang-change" name="locale" value="{{ l }}"
+                                                    title="{{ TITLES.get(l, (None, None))[1] }}">
+                                                <img src="{{ staticurl("flags/{}.png".format(l)) }}"
+                                                    alt="{{ TITLES.get(l, (None, None))[0] }}" />
+                                            </button>
+                                        {% endfor %}
+                                    {% endwith %}
+                                </form>
+                                |
+                            {% endif %}
+                            <span class="text-info-emphasis text-uppercase small">
+                                {{ util.href(docurl("index"), gettext("Doc"), title=gettext("Documentation"), icon="book") }}
+                            </span>
+                            |
+                            <span class="text-info-emphasis text-uppercase small">
+                                {{ util.href("https://www.cde-ev.de", "Website", title="Website", icon="external-link-alt")  }}
+                            </span>
+                        </div>
                     </div>
+                    {% if jshint %}
+                        <noscript>
+                            {% if jshint == 'strong' %}
+                                <div class="text-end text-danger-emphasis">
+                                    {{ util.make_icon('exclamation-triangle') }}
+                                    {% trans %}This site provides additional functionality with JavaScript enabled.{% endtrans %}
+                                </div>
+                            {% else %}
+                                <div class="text-end text-warning-emphasis">
+                                    {{ util.make_icon('exclamation-triangle') }}
+                                    {% trans %}This site can be used more easily with JavaScript enabled.{% endtrans %}
+                                </div>
+                            {% endif %}
+                        </noscript>
+                    {% endif %}
+                </div>
+                <!-- main navigation bar -->
+                <nav class="navbar navbar-expand-md navbar-light" aria-label="{% trans %}Main Menu{% endtrans %}">
+                    <span class="navbar-collapse-header">{% trans %}Main Menu{% endtrans %}</span>
+                    <button type="button" class="navbar-toggler collapsed d-none" data-bs-toggle="collapse"
+                            data-bs-target="#navbar-collapse-1" aria-controls="navbar-collapse-1" aria-expanded="false"
+                            id="button-navbar-toggle">
+                        <span class="visually-hidden">{% trans %}Display Main Menu{% endtrans %}</span>
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                    <div role="main">
-                        {% block heading %}
-                            <h1 class="title" id="title">{{ self.title() }}</h1>
-                        {% endblock %}
+                    <div class="collapse navbar-collapse show" id="navbar-collapse-1">
+                        <ul class="navbar-nav order-md-last">
+                            <li class="nav-item">
+                                {% if "persona" in user.roles %}
+                                    <form action="{{ cdedblink("core/logout") }}" method="POST" id="logoutform"
+                                      class="d-flex align-items-center">
+                                        <span class="navbar-text">
+                                            <span class="visually-hidden">{% trans %}Logged-In as{% endtrans %}</span>
+                                            <span id="displayname">
+                                                {{ util.href(cdedblink("core/mydata"), user.given_names, icon="user") }}
+                                            </span>
+                                        </span>
+                                        <button type="submit" name="submitlogout" value="{% trans %}Logout{% endtrans %}"
+                                          class="btn navbar-button btn-light" title="{% trans %}Logout{% endtrans %}">
+                                            {{ util.make_icon("power-off") }}
+                                            <span class="d-inline-block d-md-none">{% trans %}Logout{% endtrans %}</span>
+                                        </button>
+                                    </form>
+                                {% elif not login_form and original_request %}
+                                    {% set encoded_parameter = encode_parameter(
+                                               "core/index", "wants", original_request.url, user.persona_id,
+                                               timeout=EXTENDED_PARAMETER_TIMEOUT) %}
+                                    {{ util.href(cdedblink('core/index', {'wants': encoded_parameter}), gettext("Login"),
+                                                 aclass='btn navbar-button btn-light', icon='power-off') }}
+                                {% endif %}
+                            </li>
+                        </ul>
 
-                        <div id="static-notifications">
-                            {% block static_notifications %}
-                                {# For notifications indicating a state instead of the results of a user interaction.
-                                   Hence, they are shown below their respective heading. #}
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                {{ util.href(cdedblink("core/index"), gettext("Index"), icon="home",
+                                             aclass="nav-link", active=(mainnav_active == 'core')) }}
+                            </li>
+                            {% if "cde" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
+                                <li class="nav-item">
+                                    {{ util.href(cdedblink("cde/index"), gettext("Members"), icon="graduation-cap",
+                                                 aclass="nav-link", active=(mainnav_active == 'cde')) }}
+                                </li>
+                            {% endif %}
+                            <li class="nav-item">
+                                {{ util.href(cdedblink("event/index"), gettext("Events"), icon="chalkboard-teacher",
+                                             aclass="nav-link", active=(mainnav_active == 'event')) }}
+                            </li>
+                            {% if "ml" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
+                                <li class="nav-item">
+                                    {{ util.href(cdedblink("ml/index"), gettext("Mailinglists"), icon="envelope",
+                                                 aclass="nav-link", active=(mainnav_active == 'ml')) }}
+                                </li>
+                            {% endif %}
+                            {% if "assembly" in user.roles and not CDEDB_OFFLINE_DEPLOYMENT %}
+                                <li class="nav-item">
+                                    {{ util.href(cdedblink("assembly/index"), gettext("Assemblies"), icon="bullhorn",
+                                                 aclass="nav-link", active=(mainnav_active == 'assembly')) }}
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div><!-- /.navbar-collapse -->
+                </nav>
+                <script nonce="{{ csp_nonce }}">
+                    $('#navbar-collapse-1').removeClass('show');
+                    $('#button-navbar-toggle').removeClass('d-none');
+                </script>
+
+                {# From the `xl` breakpoint on, the sidebar is moved next to the page by `cdedb.css`. #}
+                <div class="row">
+                    <nav id="sidebar" aria-label="{% trans %}Sub Menu{% endtrans %}"{% if not has_sidebar %} class="d-none"{% endif %}>
+                        <div id="sidebar-navigation">
+                            {% block navigation %}
                             {% endblock %}
                         </div>
-
-
-                        <div id="content">
-                            {% block content %}
-                                {% trans %}This should not be visible.{% endtrans %}
+                        <div id="sidebar-adminviews">
+                            {% block adminviews %}
                             {% endblock %}
                         </div>
+                    </nav>
+                    <div id="content-column">
+                        {% if self.breadcrumb() %}
+                            <h6 id="bc-title" class="visually-hidden">{% trans %}You are here:{% endtrans %}</h6>
+                            <nav id="breadcrumb">
+                                <ol class="breadcrumb breadcrumb-hanging" aria-labelledby="bc-title">
+                                    {% block breadcrumb %}{% endblock %}
+                                </ol>
+                            </nav>
+                        {% endif %}
 
-                        <script nonce="{{ csp_nonce }}">
-                            // Activate Markdown preview for all markdown inputs.
-                            $(document).cdedbMarkdownPreviews(
-                                "{{ cdedblink("core/markdown_parse")|e }}",
-                                {{ {
-                                    "title": gettext("Markdown Preview"),
-                                    "loading": gettext("Loading..."),
-                                    "note": "",
-                                    "close": gettext("Close"),
-                                }|tojson }},
-                            );
-                            // Protect all marked forms.
-                            window.onload = function() {  // after full page load to avoid race conditions with dynamic row hiding rows first.
-                                $("form.protect").cdedbProtectChanges();
-                            };
-                            // Upon pressing Ctrl + Enter submit the currently active form by pressing the first visible submit button.
-                            $(document).on("keydown", "form", (event) => {
-                                if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-                                    $(event.target).closest("form").find(":submit:visible").first().trigger("click");
-                                    return false;
-                                }
-                            });
-                        </script>
+                        <div id="notifications">
+                            {% for ntype, message, params in notifications %}
+                                {% call util.notification(ntype) %}
+                                    {{ gettext(message)|e|format(**params) }}
+                                {% endcall %}
+                            {% endfor %}
+                            {% if defect_username or mls_with_defect_explicits %}
+                                <div class="alert alert-danger" role="alert">
+                                    {% trans management_mail=util.href(util.mailto(MANAGEMENT_ADDRESS), gettext("administrators")) %}
+                                        The following email addresses are marked as defect, so you will no longer receive any emails for them. To remedy this, please contact the {{ management_mail }}.
+                                    {% endtrans %}
+                                    <ul>
+                                        {% if defect_username %}
+                                            <li>
+                                                {{ defect_username }} ({{ util.href(cdedblink("core/mydata"), gettext("Your username")) }})
+                                            </li>
+                                        {% endif %}
+                                        {% for address, mls in mls_with_defect_explicits.items() %}
+                                            <li>
+                                                {{ address }} ({% trans %}subscribed to{% endtrans %}
+                                                {% for ml in mls -%}
+                                                    {{ util.href(cdedblink("ml/show_mailinglist", {'mailinglist_id': ml.id}), ml.title) }}
+                                                    {%- if not loop.last %}, {% endif -%}
+                                                {% endfor -%}
+                                                )
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div role="main">
+                            {% block heading %}
+                                <h1 class="title" id="title">{{ self.title() }}</h1>
+                            {% endblock %}
+
+                            <div id="static-notifications">
+                                {% block static_notifications %}
+                                    {# For notifications indicating a state instead of the results of a user interaction.
+                                       Hence, they are shown below their respective heading. #}
+                                {% endblock %}
+                            </div>
+
+
+                            <div id="content">
+                                {% block content %}
+                                    {% trans %}This should not be visible.{% endtrans %}
+                                {% endblock %}
+                            </div>
+
+                            <script nonce="{{ csp_nonce }}">
+                                // Activate Markdown preview for all markdown inputs.
+                                $(document).cdedbMarkdownPreviews(
+                                    "{{ cdedblink("core/markdown_parse")|e }}",
+                                    {{ {
+                                        "title": gettext("Markdown Preview"),
+                                        "loading": gettext("Loading..."),
+                                        "note": "",
+                                        "close": gettext("Close"),
+                                    }|tojson }},
+                                );
+                                // Protect all marked forms.
+                                window.onload = function() {  // after full page load to avoid race conditions with dynamic row hiding rows first.
+                                    $("form.protect").cdedbProtectChanges();
+                                };
+                                // Upon pressing Ctrl + Enter submit the currently active form by pressing the first visible submit button.
+                                $(document).on("keydown", "form", (event) => {
+                                    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+                                        $(event.target).closest("form").find(":submit:visible").first().trigger("click");
+                                        return false;
+                                    }
+                                });
+                            </script>
+                        </div>
                     </div>
                 </div>
             </div>

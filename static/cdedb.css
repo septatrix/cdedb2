@@ -44,6 +44,68 @@ body{
     content: " ";
     background: url(dots.png);
 }
+/* Sidebar next to the page
+ *
+ * From the `xl` breakpoint on, the sidebar is pulled out of the page to its left
+ * and sticks to the top of the window while scrolling.
+ * The page gets narrower by the width of the sidebar,
+ * so that both together still fit into the container width.
+ *
+ * `.page-layout` is a grid with the page in its middle column.
+ * Both outer columns share the free space, which centres the page on wide screens.
+ * The left column is at least as wide as the sidebar,
+ * which shifts the page to the right on narrower screens.
+ *
+ * The sidebar stays in the `.row` of the page (via a negative margin),
+ * so that it is placed between navigation bar and content on small screens.
+ */
+@media screen and (min-width: 1200px) {
+    .page-layout.has-sidebar {
+        --cdedb-sidebar-width: 260px;
+        --cdedb-sidebar-gap: 20px;
+        --cdedb-sidebar-space: calc(var(--cdedb-sidebar-width) + var(--cdedb-sidebar-gap));
+        --cdedb-page-width: calc(1140px - var(--cdedb-sidebar-space));
+        display: grid;
+        grid-template-columns:
+            minmax(calc(var(--cdedb-sidebar-space) + var(--cdedb-sidebar-gap) / 2), 1fr)
+            minmax(0, var(--cdedb-page-width))
+            minmax(0, 1fr);
+    }
+    .page-layout.has-sidebar > .page {
+        grid-column: 2;
+        max-width: none;
+    }
+    .page-layout.has-sidebar > .page:before {
+        left: calc(-60px - var(--cdedb-sidebar-space));
+    }
+    .page-layout.has-sidebar #sidebar {
+        position: sticky;
+        top: 10px;
+        align-self: flex-start;
+        width: var(--cdedb-sidebar-width);
+        max-height: calc(100vh - 20px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        /* Take no room in the row: the content column starts where it would without the sidebar.
+           The border of the page is left of the row. */
+        margin-left: calc(-1px - var(--cdedb-sidebar-space));
+        margin-right: calc(1px + var(--cdedb-sidebar-gap));
+        padding: 10px;
+        background: #fff;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        border: solid 1px #ddd;
+        border-radius: var(--bs-border-radius-lg);
+    }
+    .page-layout.has-sidebar #sidebar > :last-child > :last-child {
+        margin-bottom: 0;
+    }
+}
+@media screen and (min-width: 1400px) {
+    .page-layout.has-sidebar {
+        --cdedb-page-width: calc(1320px - var(--cdedb-sidebar-space));
+    }
+}
+
 .logo {
     display: inline-block;
     padding-right: 1em;
@@ -292,8 +354,8 @@ summary.btn {
     width: fit-content;
 }
 
-/* List group responsive tear down */
-@media (max-width: 991px) {
+/* List group responsive tear down: below `xl` the sidebar stacks above the content. */
+@media (max-width: 1199.98px) {
     .list-group.tear-down {
         flex-direction: row;
         flex-wrap: wrap;
