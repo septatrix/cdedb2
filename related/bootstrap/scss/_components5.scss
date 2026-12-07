@@ -32,10 +32,6 @@ h4, .h4, h5, .h5, h6, .h6 {
   }
 }
 
-ul, ol {
-  margin-bottom: $paragraph-margin-bottom;
-}
-
 dl {
   margin-bottom: $paragraph-margin-bottom * 2;
 }
@@ -247,29 +243,6 @@ $list-group-margin-bottom: 20px !default;
 
 .has-error {
   @include form-group-validation($danger-text-emphasis, $danger-text-emphasis, $danger-bg-subtle);
-}
-
-// Table column widths
-//
-// Bootstrap 3 allowed grid column classes on table cells to set their width.
-// The flex based grid of Bootstrap 4 and 5 does not affect table cells.
-table td[class*="col-"],
-table th[class*="col-"] {
-  position: static;
-  max-width: none;
-}
-
-@each $breakpoint in map-keys($grid-breakpoints) {
-  $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
-
-  @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
-    @for $i from 1 through $grid-columns {
-      table td.col#{$infix}-#{$i},
-      table th.col#{$infix}-#{$i} {
-        width: percentage(divide($i, $grid-columns));
-      }
-    }
-  }
 }
 
 // Contextual alert classes are also used on their own,

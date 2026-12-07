@@ -6,25 +6,13 @@
 
 // Colors
 //
-// Bootstrap 3 brand colors and grays.
-$gray-200: #eee;  // BS3 @gray-lighter
-$gray-600: #777;  // BS3 @gray-light
-$gray-700: #555;  // BS3 @gray
-$gray-800: #333;  // BS3 @gray-dark
+// Bootstrap 3 brand colors.
 
 $primary: darken(#428bca, 6.5%);
-$secondary: $gray-600;
 $success: #5cb85c;
 $info: #5bc0de;
 $warning: #f0ad4e;
 $danger: #d9534f;
-
-$body-color: $gray-800;
-$body-secondary-color: $gray-600;
-
-// BS3 used white text on all brand colors.
-$min-contrast-ratio: 2;
-$color-contrast-dark: $gray-800;
 
 // Subtle state colors of Bootstrap 3.
 // Bootstrap 5.3 uses them for alerts, list group items,
@@ -58,32 +46,13 @@ $line-height-base: 1.3;
 $line-height-sm: 1.5;
 $line-height-lg: 1.3333333;
 
-$headings-font-weight: 500;
-$headings-line-height: 1.1;
-$headings-margin-bottom: .5625rem;  // 9px
-$h1-font-size: 2.25rem;     // 36px
-$h2-font-size: 1.875rem;    // 30px
-$h3-font-size: 1.5rem;      // 24px
-$h4-font-size: 1.125rem;    // 18px
-$h5-font-size: .875rem;     // 14px
-$h6-font-size: .75rem;      // 12px
-
 $paragraph-margin-bottom: .5625rem;  // 9px
-$small-font-size: .85em;
 $form-label-margin-bottom: .3125rem;  // 5px
 $form-label-font-weight: bold;
-
-$hr-margin-y: 1.125rem;     // 18px
-$hr-color: #eee;
-$hr-opacity: 1;
 
 $code-color: #c7254e;
 
 // Components
-
-$border-radius: 4px;
-$border-radius-lg: 6px;
-$border-radius-sm: 3px;
 
 // Buttons and inputs
 $input-btn-padding-y: .3125rem;     // 5px
@@ -93,11 +62,6 @@ $input-btn-padding-x-sm: .5rem;     // 8px
 $input-btn-font-size-sm: $font-size-sm;
 $input-btn-padding-y-lg: .5rem;     // 8px
 $input-btn-padding-x-lg: 1rem;      // 16px
-
-$input-color: $gray-700;
-$input-border-color: #ccc;
-$input-focus-border-color: #66afe9;
-$input-focus-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 8px rgba(102, 175, 233, .6);
 
 $form-text-margin-top: .3125rem;    // 5px
 $form-text-font-size: 1em;          // Bootstrap 3 help blocks used the base font size
@@ -116,19 +80,6 @@ $table-cell-padding-y-sm: .1875rem; // 3px
 $table-cell-padding-x-sm: .1875rem; // 3px
 $table-border-color: #ddd;
 
-// Cards (panels in BS3)
-$card-spacer-y: .9375rem;           // 15px
-$card-spacer-x: .9375rem;           // 15px
-$card-cap-padding-y: .5rem;         // 8px
-$card-cap-padding-x: .625rem;       // 10px
-$card-border-color: #ddd;
-$card-cap-bg: #f5f5f5;
-
-// Alerts
-$alert-padding-y: .9375rem;         // 15px
-$alert-padding-x: .9375rem;         // 15px
-$alert-margin-bottom: 1.125rem;     // 18px
-
 // Breadcrumbs
 $breadcrumb-font-size: .9em;
 $breadcrumb-padding-y: .5rem;       // 8px
@@ -136,22 +87,13 @@ $breadcrumb-padding-x: .9375rem;    // 15px
 $breadcrumb-item-padding-x: 5px;
 $breadcrumb-margin-bottom: 1.125rem; // 18px
 $breadcrumb-bg: #f5f5f5;
-$breadcrumb-border-radius: $border-radius;
+$breadcrumb-border-radius: var(--bs-border-radius);
 $breadcrumb-divider-color: #ccc;
-$breadcrumb-active-color: $gray-600;
-
-// Navs
-$nav-link-padding-y: .625rem;       // 10px
-$nav-link-padding-x: .9375rem;      // 15px
 
 // List groups
 $list-group-border-color: #ddd;
 $list-group-item-padding-y: .4375rem; // 7px
 $list-group-item-padding-x: .5rem;    // 8px
-
-// Pagination
-$pagination-padding-y: .375rem;     // 6px
-$pagination-padding-x: .75rem;      // 12px
 
 // Modals
 $modal-inner-padding: .9375rem;     // 15px

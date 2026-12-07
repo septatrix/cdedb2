@@ -184,3 +184,26 @@ correspond to Bootstrap 5's `md`, `lg` and `xl`.
 | New `sm` breakpoint (≥ 576px) | ➖ | Not used by our classes, but containers get a maximum width of 540px between 576px and 768px instead of the full width. |
 | Container widths | ➖ | Bootstrap 5's 720px, 960px and 1140px instead of 750px, 970px and 1170px, i.e. 30px narrower. |
 | New `xxl` breakpoint (≥ 1400px) | ➖ | Containers are 1320px wide on large screens instead of 1170px. |
+
+## Overrides dropped
+
+The follow-up also drops the overrides whose effect is small
+or where the Bootstrap 5 default is preferable,
+based on screenshots of each override removed on its own.
+The overrides not listed here are still in place.
+
+| Override | Status | Effect without it |
+|---|---|---|
+| Heading sizes, weight and line height | ❌ | Headings use Bootstrap 5's sizes relative to the 14px base size and a line height of 1.2. |
+| `small` is 85% | ❌ | 87.5%, the Bootstrap 5 default. |
+| Margin below `ul` and `ol` | ❌ | 1rem instead of 9px. |
+| Color and margins of `hr` | ❌ | A translucent line in the text color with 1rem margins. |
+| Bootstrap 3 grays and body color | ❌ | Body text is #212529 instead of #333, muted text and `.btn-secondary` use Bootstrap 5's grays. Read-only and disabled inputs are #e9ecef instead of #eee. |
+| White text on all brand colors | ❌ | Bootstrap 5 picks dark text where white has too little contrast, e.g. on `.btn-info` and `.btn-warning`. |
+| Border radii of 4px, 6px and 3px | ❌ | 6px, 8px and 4px. |
+| Input colors and focus glow | ❌ | Bootstrap 5's border color and blue focus ring. |
+| Column widths on table cells | ✅ | Not needed: Bootstrap 5's `.col-*` set the width on any element. |
+| Paddings and colors of cards | ❌ | 1rem padding, a translucent border and header background. |
+| Padding of alerts | ❌ | 1rem instead of 15px. |
+| Padding of nav links | ❌ | 8px × 16px instead of 10px × 15px. |
+| Padding of the pagination | ✅ | Not needed: identical to Bootstrap 5's defaults. |
