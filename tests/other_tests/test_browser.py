@@ -513,13 +513,13 @@ class TestBrowser(BrowserTest):
         expect(
             page
             .locator("#usages_tablist")
-            .get_by_role("presentation")
+            .get_by_role("tab")
             .filter(has_text="Anmeldungs-Fragebogen")
         ).to_contain_class("active")
         expect(
             page
             .locator("#usages_tablist")
-            .get_by_role("presentation")
+            .get_by_role("tab")
             .filter(has_text="Zusätzlicher Fragebogen")
         ).not_to_contain_class("active")
 
