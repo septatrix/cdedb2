@@ -12,6 +12,9 @@
         // Show navbar and activate first tab.
         // Do not use .show(), as it would override the flex layout of the nav.
         let nav_tabs = $(this).find('.nav-tabs').removeClass('softhide').find('a');
+        // Without JS all panes are active. Bootstrap 4 only deactivates the first active pane
+        // when showing a tab, so we deactivate all of them first.
+        $(this).find('.tab-content').first().children('.tab-pane').removeClass('active');
         nav_tabs.first().tab('show');
         nav_tabs
             // Activate the specified tab.
