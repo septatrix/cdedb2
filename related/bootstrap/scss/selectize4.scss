@@ -1,3 +1,10 @@
 // Selectize theme for Bootstrap 4, compiled with our Bootstrap variables.
 @import "variables4";
 @import "@selectize/selectize/dist/scss/selectize.bootstrap4";
+
+// Bootstrap's reboot does not hide the cancel button of search inputs,
+// unlike the normalize.css of Bootstrap 3.
+// Within selectize it reserves room and clips the auto-sized placeholder.
+.selectize-input > input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}

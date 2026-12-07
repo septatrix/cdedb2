@@ -90,3 +90,8 @@ Our sizing overrides in `cdedb.css` were kept,
 as they already match the BS3 input heights.
 Inside input groups the control is a flex item
 which stretches to the height of the addons and buttons.
+Unlike normalize.css in BS3,
+the reboot of BS4 no longer hides the cancel button of search inputs.
+In Chrome it reserved room inside the auto-sized selectize input
+and clipped placeholders like the one of the registration quick search,
+so it is hidden again in `scss/selectize4.scss`.
