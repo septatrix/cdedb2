@@ -7946,6 +7946,18 @@ msgstr "Hauptmenü"
 msgid "Display Main Menu"
 msgstr "Hauptmenü anzeigen"
 
+msgid "Color Mode"
+msgstr "Farbschema"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
 msgid "Logged-In as"
 msgstr "Angemeldet als"
 

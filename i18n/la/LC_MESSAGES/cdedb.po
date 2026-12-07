@@ -8757,6 +8757,18 @@ msgid "Display Main Menu"
 msgstr "ostende facultatum indicem principalem"
 
 # TODO: Geschlecht
+msgid "Color Mode"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
 msgid "Logged-In as"
 msgstr "annuntiatus/a/um"
 

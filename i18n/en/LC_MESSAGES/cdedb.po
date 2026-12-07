@@ -7625,6 +7625,18 @@ msgstr ""
 msgid "Display Main Menu"
 msgstr ""
 
+msgid "Color Mode"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
 msgid "Logged-In as"
 msgstr ""
 

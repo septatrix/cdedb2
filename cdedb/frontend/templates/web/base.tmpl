@@ -17,6 +17,7 @@
         <meta name="apple-mobile-web-app-title" content="CdEDB" />
         <link rel="manifest" href="{{ staticurl("favicon/site.webmanifest") }}" />
 
+        <script src="{{ staticurl("cdedb_theme.js") }}"></script>
         <script src="{{ staticurl("jquery-3.min.js") }}"></script>
         <link href="{{ staticurl("bootstrap-5/css/bootstrap.min.css") }}" rel="stylesheet" />
         <link href="{{ staticurl("fontawesome/css/all.min.css") }}" rel="stylesheet" />
@@ -126,6 +127,27 @@
 
                 <div class="collapse navbar-collapse show" id="navbar-collapse-1">
                     <ul class="navbar-nav order-md-last">
+                        {# Shown by cdedb_theme.js, as it requires JavaScript. #}
+                        <li class="nav-item dropdown d-none" id="theme-toggle">
+                            <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
+                                    aria-expanded="false" id="theme-toggle-button"
+                                    title="{% trans %}Color Mode{% endtrans %}">
+                                {{ util.make_icon("circle-half-stroke", aclass="theme-toggle-icon") }}
+                                <span class="d-md-none">{% trans %}Color Mode{% endtrans %}</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-toggle-button">
+                                {% for value, icon, label in (("light", "sun", gettext("Light")),
+                                                              ("dark", "moon", gettext("Dark")),
+                                                              ("auto", "circle-half-stroke", gettext("Automatic"))) %}
+                                    <li>
+                                        <button type="button" class="dropdown-item" data-cdedb-theme="{{ value }}"
+                                                aria-pressed="false">
+                                            {{ util.make_icon(icon) }} {{ label }}
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </li>
                         <li class="nav-item">
                             {% if "persona" in user.roles %}
                                 <form action="{{ cdedblink("core/logout") }}" method="POST" id="logoutform"
