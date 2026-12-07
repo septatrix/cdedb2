@@ -327,16 +327,12 @@ class TestBrowser(BrowserTest):
         page.get_by_role("link", name=re.compile("^Anmeldungen$")).click()
         page.wait_for_url("http://localhost:5000/event/event/1/registration/query")
 
-        page.locator(
-            "#tab_qf_js div:has-text(\"Filter hinzufügen\") div",
-        ).nth(1).click()
+        page.locator("#tab_qf_js").get_by_placeholder("– Filter hinzufügen –").click()
         page.wait_for_timeout(100)
         page.locator("#tab_qf_js").get_by_text("Rufname").first.click()
         page.get_by_role("textbox", name="Vergleichswert").click()
         page.get_by_role("textbox", name="Vergleichswert").fill("asdfgh")
-        page.locator(
-            "#tab_qf_js div:has-text(\"Filter hinzufügen\") div",
-        ).nth(1).click()
+        page.locator("#tab_qf_js").get_by_placeholder("– Filter hinzufügen –").click()
         page.locator("#tab_qf_js").get_by_text("Familienname").first.click()
         page.locator("li:has-text(\"Familienname passt zupasst nicht\")").get_by_role(
             "textbox", name="Vergleichswert"
@@ -376,7 +372,7 @@ class TestBrowser(BrowserTest):
             'emilia@example.cde'
         )
 
-        page.locator("#tab_qf_js div:has-text(\"Filter hinzufügen\")").click()
+        page.locator("#tab_qf_js").get_by_placeholder("– Filter hinzufügen –").click()
         page.locator("#tab_qf_js").get_by_text("Wu: Status").click()
         page.locator("#tab_qf_js").get_by_text("Wu: Status").get_by_text(
             "Nicht Angemeldet"
