@@ -5,30 +5,30 @@
 {% macro assembly_inner_navigation(assembly) %}
         <div class="list-group tear-down">
             {{ util.href(cdedblink("assembly/show_assembly", {'assembly_id': assembly['id']}), gettext("Overview"),
-                         aclass="list-group-item", icon="caret-right", active=(sidenav_active == 'assembly_show')) }}
+                         aclass="list-group-item list-group-item-action", icon="caret-right", active=(sidenav_active == 'assembly_show')) }}
 
             {{ util.href(cdedblink("assembly/list_attendees", {'assembly_id': assembly['id']}), gettext("Participants"),
-                         aclass="list-group-item", icon="user", active=(sidenav_active == 'assembly_attendees')) }}
+                         aclass="list-group-item list-group-item-action", icon="user", active=(sidenav_active == 'assembly_attendees')) }}
 
             {{ util.href(cdedblink("assembly/list_ballots", {'assembly_id': assembly['id']}), gettext("Ballots"),
-                         aclass="list-group-item", icon="thumbs-up", active=(sidenav_active == 'assembly_ballots')) }}
+                         aclass="list-group-item list-group-item-action", icon="thumbs-up", active=(sidenav_active == 'assembly_ballots')) }}
 
             {{ util.href(cdedblink("assembly/summary_ballots", {'assembly_id': assembly['id']}), gettext("Summary"),
-                    aclass="list-group-item", icon="align-justify", active=(sidenav_active == 'assembly_summary')) }}
+                    aclass="list-group-item list-group-item-action", icon="align-justify", active=(sidenav_active == 'assembly_summary')) }}
 
             {{ util.href(cdedblink("assembly/list_attachments", {'assembly_id': assembly['id']}),
-                    gettext("Attachments"), aclass="list-group-item", icon="file",
+                    gettext("Attachments"), aclass="list-group-item list-group-item-action", icon="file",
                     active=(sidenav_active == 'assembly_attachments')) }}
 
             {% if user.admin_views.has(AdminViews.assembly_presider) or assembly['id'] in user.presider %}
                 {% if assembly['is_active'] %}
                     {{ util.href(cdedblink("assembly/change_assembly_form", {'assembly_id': assembly['id']}),
-                                 gettext("Configuration"), aclass="list-group-item", icon="cog",
+                                 gettext("Configuration"), aclass="list-group-item list-group-item-action", icon="cog",
                                   active=(sidenav_active == 'assembly_config')) }}
                 {% endif %}
             {% endif %}
             {{ util.href(cdedblink("assembly/view_assembly_log", {'assembly_id': assembly['id']}),
-                             gettext("Log"), aclass="list-group-item", icon="far fa-list-alt",
+                             gettext("Log"), aclass="list-group-item list-group-item-action", icon="far fa-list-alt",
                              active=(sidenav_active == 'assembly_assembly_log')) }}
         </div>
 {% endmacro %}
@@ -49,17 +49,17 @@
         <h3 class="heading-sidebar">{{ gettext("Assemblies") }}</h3>
         <div class="list-group tear-down">
             {{ util.href(cdedblink("assembly/index"), gettext("Overview"), icon="caret-right",
-                    aclass="list-group-item", active=(sidenav_active == 'assembly_index')) }}
+                    aclass="list-group-item list-group-item-action", active=(sidenav_active == 'assembly_index')) }}
         </div>
         {% if user.admin_views.has_any(AdminViews.assembly_user, AdminViews.assembly_mgmt, AdminViews.auditor) %}
             <div class="list-group tear-down">
                 {% if user.admin_views.has(AdminViews.assembly_user) %}
                     {{ util.href(cdedblink("assembly/user_search"), gettext("Manage Users"), icon="users",
-                                 aclass="list-group-item", active=(sidenav_active == 'assembly_users')) }}
+                                 aclass="list-group-item list-group-item-action", active=(sidenav_active == 'assembly_users')) }}
                 {% endif %}
                 {% if user.admin_views.has_any(AdminViews.assembly_mgmt, AdminViews.auditor) %}
                     {{ util.href(cdedblink("assembly/view_log"), gettext("Log"), icon="far fa-list-alt",
-                                 aclass="list-group-item", active=(sidenav_active == 'assembly_log')) }}
+                                 aclass="list-group-item list-group-item-action", active=(sidenav_active == 'assembly_log')) }}
                 {% endif %}
             </div>
         {% endif %}

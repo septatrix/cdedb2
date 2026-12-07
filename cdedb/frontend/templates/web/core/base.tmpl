@@ -56,13 +56,13 @@
     {% if "persona" in user.roles %}
         <h3 class="heading-sidebar">{% trans %}Index{% endtrans %}</h3>
         <div class="list-group tear-down">
-            {{ util.href(cdedblink("core/index"), gettext("Overview"), aclass="list-group-item",
+            {{ util.href(cdedblink("core/index"), gettext("Overview"), aclass="list-group-item list-group-item-action",
                     icon="caret-right", active=(sidenav_active=='core_index')) }}
-            {{ util.href(cdedblink("core/mydata"), gettext("My Data"), aclass="list-group-item",
+            {{ util.href(cdedblink("core/mydata"), gettext("My Data"), aclass="list-group-item list-group-item-action",
                     icon="user", active=(sidenav_active=='core_mydata')) }}
-            {{ util.href(cdedblink("core/view_admins"), gettext("Admin Overview"), aclass="list-group-item",
+            {{ util.href(cdedblink("core/view_admins"), gettext("Admin Overview"), aclass="list-group-item list-group-item-action",
                     icon="wrench", active=(sidenav_active=='core_admins')) }}
-            {{ util.href(cdedblink("core/contact"), gettext("Contact"), aclass="list-group-item",
+            {{ util.href(cdedblink("core/contact"), gettext("Contact"), aclass="list-group-item list-group-item-action",
                     icon="at", active=(sidenav_active=='core_contact')) }}
         </div>
         {% if user.admin_views.has_any(
@@ -74,29 +74,29 @@
             {% endif %}
             <div class="list-group tear-down">
             {% if user.admin_views.has(AdminViews.core_user) %}
-                {{ util.href(cdedblink("core/user_search"), gettext("Manage Users"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/user_search"), gettext("Manage Users"), aclass="list-group-item list-group-item-action",
                         icon="users", active=(sidenav_active=='core_manage_users')) }}
             {% endif %}
             {% if user.admin_views.has_any(AdminViews.core_user, AdminViews.ml_user) %}
                 {{ util.href(cdedblink("core/email_status_overview"), gettext("Defect Addresses"),
-                        icon="user-friends", aclass="list-group-item", active=(sidenav_active == 'defect_addresses')) }}
+                        icon="user-friends", aclass="list-group-item list-group-item-action", active=(sidenav_active == 'defect_addresses')) }}
             {% endif %}
             {% if user.admin_views.has(AdminViews.user_review) %}
-                {{ util.href(cdedblink("core/list_pending_changes"), gettext("Pending Changes"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/list_pending_changes"), gettext("Pending Changes"), aclass="list-group-item list-group-item-action",
                         icon="check-square", active=(sidenav_active=='core_pending_changes')) }}
             {% endif %}
             {% if user.admin_views.has(AdminViews.genesis) %}
-                {{ util.href(cdedblink("core/genesis_list_cases"), gettext("Account Requests"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/genesis_list_cases"), gettext("Account Requests"), aclass="list-group-item list-group-item-action",
                         icon="door-open", active=(sidenav_active=='core_genesis_list')) }}
             {% endif %}
             {% if user.admin_views.has(AdminViews.meta_admin) %}
-                {{ util.href(cdedblink("core/list_privilege_changes"), gettext("Privilege Changes"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/list_privilege_changes"), gettext("Privilege Changes"), aclass="list-group-item list-group-item-action",
                         icon="wrench", active=(sidenav_active=='core_privilege_changes')) }}
             {% endif %}
             {% if user.admin_views.has_any(AdminViews.core_user, AdminViews.auditor) %}
-                {{ util.href(cdedblink("core/view_log"), gettext("Account Log"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/view_log"), gettext("Account Log"), aclass="list-group-item list-group-item-action",
                         icon="far fa-list-alt", active=(sidenav_active=='core_log')) }}
-                {{ util.href(cdedblink("core/view_changelog_meta"), gettext("Change Log"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/view_changelog_meta"), gettext("Change Log"), aclass="list-group-item list-group-item-action",
                         icon="far fa-list-alt", active=(sidenav_active=='core_change_log')) }}
             {% endif %}
             </div>
@@ -104,31 +104,31 @@
         {% if user.admin_views.has(AdminViews.complaint) %}
             <div class="list-group tear-down">
                 {% if "complaint_admin" in user.roles %}
-                    {{ util.href(cdedblink("core/complaint_index"), gettext("Case Archive"), aclass="list-group-item",
+                    {{ util.href(cdedblink("core/complaint_index"), gettext("Case Archive"), aclass="list-group-item list-group-item-action",
                                  icon="gavel", active=(sidenav_active=='complaint_index')) }}
                 {% endif %}
                 {% if user.roles.intersection(["complaint_admin", "complaint_enforcer"]) %}
-                    {{ util.href(cdedblink("core/measures"), gettext("Measure Overview"), aclass="list-group-item",
+                    {{ util.href(cdedblink("core/measures"), gettext("Measure Overview"), aclass="list-group-item list-group-item-action",
                                  icon="shield-halved", active=(sidenav_active=='show_measures')) }}
                 {% endif %}
-                {{ util.href(cdedblink("core/list_complaint_helpers"), gettext("Complaint Helpers"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/list_complaint_helpers"), gettext("Complaint Helpers"), aclass="list-group-item list-group-item-action",
                              icon="handshake-angle", active=(sidenav_active=='complaint_helpers')) }}
                 {% if "complaint_admin" in user.roles %}
-                    {{ util.href(cdedblink("core/view_complaint_log"), gettext("Complaint Log"), aclass="list-group-item",
+                    {{ util.href(cdedblink("core/view_complaint_log"), gettext("Complaint Log"), aclass="list-group-item list-group-item-action",
                             icon="far fa-list-alt", active=(sidenav_active=='complaint_log')) }}
                 {% endif %}
             </div>
         {% endif %}
         {% if user.admin_views.has(AdminViews.core) %}
             <div class="list-group tear-down">
-                {{ util.href(cdedblink("core/meta_info_form"), gettext("Metadata"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/meta_info_form"), gettext("Metadata"), aclass="list-group-item list-group-item-action",
                              icon="tags", active=(sidenav_active=='core_meta')) }}
             </div>
         {% endif %}
 
         {% if CDEDB_DEV and not CDEDB_TEST %}
             <div class="list-group tear-down">
-                {{ util.href(cdedblink("core/list_debug_emails"), gettext("Debug E-Mails"), aclass="list-group-item",
+                {{ util.href(cdedblink("core/list_debug_emails"), gettext("Debug E-Mails"), aclass="list-group-item list-group-item-action",
                              icon="envelope", active=(sidenav_active=='debug_emails')) }}
             </div>
         {% endif %}

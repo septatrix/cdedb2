@@ -8,18 +8,18 @@
     {% if "cde" in user.roles %}
         <h3 class="heading-sidebar">{% trans %}Members{% endtrans %}</h3>
         <div class="list-group tear-down">
-            {{ util.href(cdedblink("cde/index"), gettext("Overview"), aclass="list-group-item",
+            {{ util.href(cdedblink("cde/index"), gettext("Overview"), aclass="list-group-item list-group-item-action",
                     icon="caret-right", active=(sidenav_active=='cde_index')) }}
             {% if "searchable" in user.roles %}
-                {{ util.href(cdedblink("cde/member_search"), gettext("CdE-Member Search"), aclass="list-group-item", icon="search",
+                {{ util.href(cdedblink("cde/member_search"), gettext("CdE-Member Search"), aclass="list-group-item list-group-item-action", icon="search",
                         active=(sidenav_active=='cde_member_search')) }}
             {% endif %}
             {% if "member" in user.roles %}
                 {{ util.href(cdedblink("cde/consent_decision_form"), gettext("Privacy Policy"),
-                             aclass="list-group-item", icon="check-square", active=(sidenav_active=='cde_consent_decision')) }}
+                             aclass="list-group-item list-group-item-action", icon="check-square", active=(sidenav_active=='cde_consent_decision')) }}
             {% endif %}
             {% if "member" in user.roles or user.admin_views.has(AdminViews.cde_user) %}
-                {{ util.href(cdedblink("cde/member_stats"), gettext("Member Stats"), aclass="list-group-item",
+                {{ util.href(cdedblink("cde/member_stats"), gettext("Member Stats"), aclass="list-group-item list-group-item-action",
                              icon="chart-bar", active=(sidenav_active=='cde_member_stats')) }}
             {% endif %}
         </div>
@@ -27,25 +27,25 @@
         {% if user.admin_views.has_any(AdminViews.cde_user, AdminViews.finance, AdminViews.auditor) %}
             <div class="list-group tear-down">
                 {% if user.admin_views.has(AdminViews.cde_user) %}
-                    {{ util.href(cdedblink("cde/user_search"), gettext("Manage Users"), aclass="list-group-item", icon="users",
+                    {{ util.href(cdedblink("cde/user_search"), gettext("Manage Users"), aclass="list-group-item list-group-item-action", icon="users",
                             active=(sidenav_active=='cde_manage_users')) }}
                 {% endif %}
                 {% if user.admin_views.has(AdminViews.finance) %}
-                    {{ util.href(cdedblink("cde/lastschrift_index"), gettext("Direct Debit Authorizations"), aclass="list-group-item",
+                    {{ util.href(cdedblink("cde/lastschrift_index"), gettext("Direct Debit Authorizations"), aclass="list-group-item list-group-item-action",
                             icon="euro-sign", active=(sidenav_active=='cde_lastschrift')) }}
-                    {{ util.href(cdedblink("cde/parse_statement_form"), gettext("Parse Bank Statement"), aclass="list-group-item",
+                    {{ util.href(cdedblink("cde/parse_statement_form"), gettext("Parse Bank Statement"), aclass="list-group-item list-group-item-action",
                             icon="euro-sign", active=(sidenav_active=='cde_parse')) }}
-                    {{ util.href(cdedblink("cde/money_transfers_form"), gettext("Enter Bank Transfers"), aclass="list-group-item",
+                    {{ util.href(cdedblink("cde/money_transfers_form"), gettext("Enter Bank Transfers"), aclass="list-group-item list-group-item-action",
                             icon="euro-sign", active=(sidenav_active=='cde_transfers')) }}
                 {% endif %}
                 {% if user.admin_views.has_any(AdminViews.cde_user, AdminViews.finance) %}
-                    {{ util.href(cdedblink("cde/show_semester"), gettext("Semester Management"), aclass="list-group-item",
+                    {{ util.href(cdedblink("cde/show_semester"), gettext("Semester Management"), aclass="list-group-item list-group-item-action",
                             icon="hourglass-half", active=(sidenav_active=='cde_semester')) }}
                 {% endif %}
                 {% if user.admin_views.has_any(AdminViews.cde_user, AdminViews.finance, AdminViews.auditor) %}
-                    {{ util.href(cdedblink("cde/view_cde_log"), gettext("CdE Log"), aclass="list-group-item", icon="far fa-list-alt",
+                    {{ util.href(cdedblink("cde/view_cde_log"), gettext("CdE Log"), aclass="list-group-item list-group-item-action", icon="far fa-list-alt",
                             active=(sidenav_active=='cde_log')) }}
-                    {{ util.href(cdedblink("cde/view_finance_log"), gettext("Finance Log"), aclass="list-group-item", icon="far fa-list-alt",
+                    {{ util.href(cdedblink("cde/view_finance_log"), gettext("Finance Log"), aclass="list-group-item list-group-item-action", icon="far fa-list-alt",
                             active=(sidenav_active=='cde_finance_log')) }}
                 {% endif %}
             </div>
@@ -54,7 +54,7 @@
         {% if user.new_roles.has(enums["Roles"].member) %}
             <div class="list-group tear-down">
                 {{ util.href(cdedblink("cde/view_misc"), gettext("Link Collection"), icon="external-link-alt",
-                                aclass="list-group-item", active=(sidenav_active=='cde_misc')) }}
+                                aclass="list-group-item list-group-item-action", active=(sidenav_active=='cde_misc')) }}
             </div>
         {% endif %}
         <hr class="strong d-md-none" />

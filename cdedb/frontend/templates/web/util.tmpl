@@ -997,7 +997,7 @@ attribute to each field of a dynamic row. #}
                 type="submit",
                 name="remove" if active else "add",
                 value=AdminViews.serialize(toggleable_views),
-                class="list-group-item list-group-item-info" + (" active" if active else ""),
+                class="list-group-item list-group-item-action list-group-item-info" + (" active" if active else ""),
                 title=(gettext("Hide {label}") if active else gettext("Show {label}"))|format(label=label)
             )|xmlattr }}>
                 {{- make_icon('wrench') }} {{ label -}}

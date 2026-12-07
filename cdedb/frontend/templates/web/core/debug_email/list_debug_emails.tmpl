@@ -10,7 +10,7 @@
 {% block content %}
     <div class="list-group list-group-hover list-group-condensed message-list">
         {% for email in emails %}
-            {% call util.href(cdedblink("core/show_debug_email", {"token": email.filename}), aclass="no-color list-group-item") %}
+            {% call util.href(cdedblink("core/show_debug_email", {"token": email.filename}), aclass="no-color list-group-item list-group-item-action") %}
                 {{ util.email_summary(email) }}
             {% endcall %}
         {% endfor %}

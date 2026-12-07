@@ -159,36 +159,36 @@ This will result in:
     <div class="list-group tear-down">
         {% if event.is_visible_for(user, is_registered, privileged=False) or orga_view or user.admin_views.has(AdminViews.event_mgmt) %}
         {{ util.href(cdedblink("event/show_event", {"event_id": event['id']}), gettext("Overview"),
-                     aclass="list-group-item", icon="caret-right", active=(sidenav_active == 'event_show')) }}
+                     aclass="list-group-item list-group-item-action", icon="caret-right", active=(sidenav_active == 'event_show')) }}
         {% endif %}
         {% if event['tracks'] and (event['is_course_list_visible'] or orga_view) %}
             {{ util.href(cdedblink("event/course_list", {"event_id": event['id']}), gettext("Courselist"),
-                         aclass="list-group-item", icon="book", active=(sidenav_active == 'event_course_list')) }}
+                         aclass="list-group-item list-group-item-action", icon="book", active=(sidenav_active == 'event_course_list')) }}
         {% endif %}
         {% if is_registered %}
             {{ util.href(cdedblink("event/registration_status", {"event_id": event['id']}), gettext("My Registration"),
-                    aclass="list-group-item", icon=enums["QuestionnaireUsages"].registration.get_icon(),
+                    aclass="list-group-item list-group-item-action", icon=enums["QuestionnaireUsages"].registration.get_icon(),
                     active=(sidenav_active == 'event_register')) }}
             {% if event['use_additional_questionnaire'] %}
                 {{ util.href(cdedblink("event/additional_questionnaire_form", {"event_id": event['id']}), gettext("Questionnaire"),
-                        aclass="list-group-item", icon=enums["QuestionnaireUsages"].additional.get_icon(),
+                        aclass="list-group-item list-group-item-action", icon=enums["QuestionnaireUsages"].additional.get_icon(),
                         active=(sidenav_active == 'event_quest')) }}
             {% endif %}
             {% if event.is_course_assignment_visible and is_instructor %}
                 {{ util.href(cdedblink("event/show_instructed_courses"), gettext("My Instructed Courses"),
-                             aclass="list-group-item", icon="book", active=(sidenav_active == "event_instructed")) }}
+                             aclass="list-group-item list-group-item-action", icon="book", active=(sidenav_active == "event_instructed")) }}
             {% endif %}
         {% elif event['is_open'] and "event" in user.roles and not event['is_archived'] %}
             {{ util.href(cdedblink("event/register_form", {"event_id": event['id']}), gettext("Register"),
-                    readonly=is_locked, aclass="list-group-item", icon=enums["QuestionnaireUsages"].registration.get_icon(),
+                    readonly=is_locked, aclass="list-group-item list-group-item-action", icon=enums["QuestionnaireUsages"].registration.get_icon(),
                     active=(sidenav_active == 'event_register')) }}
         {% elif orga_view %}
             {{ util.href(cdedblink("event/register_form", {"event_id": event.id, "preview": True}), gettext("Registration Preview"),
-                    aclass="list-group-item", icon="sign-in-alt", active=(sidenav_active == 'event_register_preview')) }}
+                    aclass="list-group-item list-group-item-action", icon="sign-in-alt", active=(sidenav_active == 'event_register_preview')) }}
         {% endif %}
         {% if (is_participant or orga_view) and event['participant_info'] %}
             {{ util.href(cdedblink("event/participant_info", {"event_id": event['id']}),
-                         gettext("Participant info"), aclass='list-group-item', icon='info',
+                         gettext("Participant info"), aclass='list-group-item list-group-item-action', icon='info',
                          active=(sidenav_active == 'participant_info')) }}
         {% endif %}
         {% if (
@@ -207,7 +207,7 @@ This will result in:
             )
         ) %}
             {{ util.href(cdedblink("event/participant_list", {"event_id": event['id']}), gettext("Participant list"),
-                         aclass="list-group-item", icon="users", active=(sidenav_active == 'event_participant_list')) }}
+                         aclass="list-group-item list-group-item-action", icon="users", active=(sidenav_active == 'event_participant_list')) }}
         {% endif %}
     </div>
 
@@ -219,33 +219,33 @@ This will result in:
         <div class="list-group tear-down">
             {% if is_privileged_for("registration_query") %}
                 {{ util.href(cdedblink("event/registration_query", {"event_id": event['id']}), gettext("Registrations"),
-                        aclass="list-group-item", icon="list", active=(sidenav_active == 'event_registration')) }}
+                        aclass="list-group-item list-group-item-action", icon="list", active=(sidenav_active == 'event_registration')) }}
             {% endif %}
             {% if is_privileged_for("stats") %}
                 {{ util.href(cdedblink("event/stats", {"event_id": event['id']}), gettext("Statistics"),
-                        aclass="list-group-item", icon="chart-bar", active=(sidenav_active == 'event_stats')) }}
+                        aclass="list-group-item list-group-item-action", icon="chart-bar", active=(sidenav_active == 'event_stats')) }}
             {% endif %}
             {% if event['tracks'] %}
                 {% if is_privileged_for("course_stats") %}
                     {{ util.href(cdedblink("event/course_stats", {"event_id": event['id']}), gettext("Courses"),
-                                 aclass="list-group-item", icon="book", active=(sidenav_active == 'event_course_stats')) }}
+                                 aclass="list-group-item list-group-item-action", icon="book", active=(sidenav_active == 'event_course_stats')) }}
                 {% endif %}
             {% endif %}
             {% if is_privileged_for("lodgements") %}
                 {{ util.href(cdedblink("event/lodgements", {"event_id": event['id']}), gettext("Lodgements"),
-                        aclass="list-group-item", icon="home", active=(sidenav_active == 'event_lodgements')) }}
+                        aclass="list-group-item list-group-item-action", icon="home", active=(sidenav_active == 'event_lodgements')) }}
             {% endif %}
             {% if is_privileged_for("fee_summary") %}
                 {{ util.href(cdedblink('event/fee_summary'), gettext("Fees"),
-                             icon='coins', aclass='list-group-item', active=(sidenav_active == 'event_fees')) }}
+                             icon='coins', aclass='list-group-item list-group-item-action', active=(sidenav_active == 'event_fees')) }}
             {% endif %}
             {% if is_privileged_for("constraint_violations") %}
                 {{ util.href(cdedblink("event/constraint_violations", {"event_id": event['id']}),
-                             gettext("Inconsistencies"), aclass="list-group-item",
+                             gettext("Inconsistencies"), aclass="list-group-item list-group-item-action",
                              active=(sidenav_active == 'event_constraint_violations'), icon='exclamation-circle') }}
             {% endif %}
             {% if is_privileged_for("downloads") %}
-                {{ util.href(cdedblink("event/downloads", {"event_id": event['id']}), gettext("Downloads & Import"), aclass="list-group-item",
+                {{ util.href(cdedblink("event/downloads", {"event_id": event['id']}), gettext("Downloads & Import"), aclass="list-group-item list-group-item-action",
                         icon="file-download", active=(sidenav_active == 'event_downloads')) }}
             {% endif %}
         </div>
@@ -253,19 +253,19 @@ This will result in:
         <div class="list-group tear-down">
             {% if is_privileged_for("change_event_form") %}
                 {{ util.href(cdedblink("event/change_event", {"event_id": event['id']}), gettext("Configuration"),
-                             icon='cog', aclass="list-group-item", active=(sidenav_active == 'event_config')) }}
+                             icon='cog', aclass="list-group-item list-group-item-action", active=(sidenav_active == 'event_config')) }}
             {% endif %}
             {% if is_privileged_for("field_summary_form") %}
                 {{ util.href(cdedblink("event/field_summary", {"event_id": event['id']}), gettext("Configure Custom Fields"),
-                             icon='tag', aclass="list-group-item", active=(sidenav_active == 'event_field_summary') ) }}
+                             icon='tag', aclass="list-group-item list-group-item-action", active=(sidenav_active == 'event_field_summary') ) }}
             {% endif %}
             {% if is_privileged_for("configure_questionnaire_form") %}
                 {{ util.href(cdedblink("event/configure_questionnaire_form", {"event_id": event.id}),
-                             gettext("Configure Questionnaires"), aclass="list-group-item",
+                             gettext("Configure Questionnaires"), aclass="list-group-item list-group-item-action",
                              active=(sidenav_active == "event_quest_config"), icon=enums["QuestionnaireUsages"].get_edit_icon()) }}
             {% endif %}
             {% if is_privileged_for("view_event_log") %}
-                {{ util.href(cdedblink("event/view_event_log", {"event_id": event['id']}), gettext("Log"), aclass="list-group-item",
+                {{ util.href(cdedblink("event/view_event_log", {"event_id": event['id']}), gettext("Log"), aclass="list-group-item list-group-item-action",
                              icon="far fa-list-alt", active=(sidenav_active == 'event_event_log')) }}
             {% endif %}
         </div>
@@ -273,7 +273,7 @@ This will result in:
         {% if is_privileged_for("checkin_form") %}
             <div class="list-group tear-down">
                 {{ util.href(cdedblink("event/checkin_form", {"event_id": event['id']}), gettext("Checkin"),
-                        aclass="list-group-item", icon="check-double", active=(sidenav_active == 'event_checkin')) }}
+                        aclass="list-group-item list-group-item-action", icon="check-double", active=(sidenav_active == 'event_checkin')) }}
             </div>
         {% endif %}
 
@@ -374,16 +374,16 @@ This will result in:
     {% else %}
         <h3 class="heading-sidebar">{% trans %}Events{% endtrans %}</h3>
         <div class="list-group tear-down">
-            {{ util.href(cdedblink("event/index"), gettext("Overview"), aclass="list-group-item",
+            {{ util.href(cdedblink("event/index"), gettext("Overview"), aclass="list-group-item list-group-item-action",
                              icon="caret-right", active=(sidenav_active == 'event_index')) }}
             {{ util.href(cdedblink("event/list_events"), gettext("All Events"),
-                         aclass="list-group-item", icon="list", active=(sidenav_active == 'event_list')) }}
+                         aclass="list-group-item list-group-item-action", icon="list", active=(sidenav_active == 'event_list')) }}
             {% if user.admin_views.has(AdminViews.event_list) %}
                 {{ util.href(cdedblink("event/constraint_violations_summary"), gettext("Inconsistencies"),
-                             aclass="list-group-item", icon="exclamation-circle", active=(sidenav_active == 'violations_summary')) }}
+                             aclass="list-group-item list-group-item-action", icon="exclamation-circle", active=(sidenav_active == 'violations_summary')) }}
             {% endif %}
             {% if "event" in user.roles %}
-                {{ util.href(cdedblink("event/list_event_helpers"), gettext("Event Helpers"), aclass="list-group-item",
+                {{ util.href(cdedblink("event/list_event_helpers"), gettext("Event Helpers"), aclass="list-group-item list-group-item-action",
                              icon="handshake-angle", active=(sidenav_active == 'event_helpers')) }}
             {% endif %}
         </div>
@@ -393,25 +393,25 @@ This will result in:
         <div class="list-group tear-down">
             {% if "event" in user.roles or user.admin_views.has(AdminViews.past_event) %}
                 {{ util.href(cdedblink("event/list_past_events"), gettext("Past Events"), icon="calendar-alt",
-                        aclass="list-group-item", active=(sidenav_active=='event_past_events')) }}
+                        aclass="list-group-item list-group-item-action", active=(sidenav_active=='event_past_events')) }}
             {% endif %}
             {% if "member" in user.roles or user.admin_views.has(AdminViews.past_event) %}
                 {{ util.href(cdedblink("event/past_course_search"), gettext("Course Search"), icon="search",
-                             aclass="list-group-item", active=(sidenav_active=='event_past_course_search')) }}
+                             aclass="list-group-item list-group-item-action", active=(sidenav_active=='event_past_course_search')) }}
             {% endif %}
             {% if user.admin_views.has_any(AdminViews.past_event, AdminViews.auditor) %}
                 {{ util.href(cdedblink("event/view_past_log"), gettext("Past Events Log"), icon="far fa-list-alt",
-                        aclass="list-group-item", active=(sidenav_active=='event_past_events_log')) }}
+                        aclass="list-group-item list-group-item-action", active=(sidenav_active=='event_past_events_log')) }}
             {% endif %}
         </div>
         {% if user.admin_views.has_any(AdminViews.event_mgmt, AdminViews.event_user, AdminViews.auditor) %}
             <div class="list-group tear-down">
                 {% if user.admin_views.has(AdminViews.event_user) %}
                         {{ util.href(cdedblink("event/user_search"), gettext("Manage Users"),
-                                     aclass="list-group-item", icon="users", active=(sidenav_active == 'event_users')) }}
+                                     aclass="list-group-item list-group-item-action", icon="users", active=(sidenav_active == 'event_users')) }}
                 {% endif %}
                 {% if user.admin_views.has_any(AdminViews.event_mgmt, AdminViews.auditor) %}
-                        {{ util.href(cdedblink("event/view_log"), gettext("Log"), aclass="list-group-item", icon="far fa-list-alt",
+                        {{ util.href(cdedblink("event/view_log"), gettext("Log"), aclass="list-group-item list-group-item-action", icon="far fa-list-alt",
                                      active=(sidenav_active == 'event_log')) }}
                 {% endif %}
             </div>

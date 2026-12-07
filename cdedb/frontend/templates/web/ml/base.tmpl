@@ -6,27 +6,27 @@
 {% macro ml_inner_navigation(ml) %}
         <div class="list-group tear-down">
             {{ util.href(cdedblink("ml/show_mailinglist", {'mailinglist_id': ml['id']}), gettext("Overview"),
-                    icon="caret-right", aclass="list-group-item", active=(sidenav_active == 'ml_show')) }}
+                    icon="caret-right", aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_show')) }}
             {% if may_view_roster %}
                 {{ util.href(cdedblink("ml/show_roster", {'mailinglist_id': ml['id']}), gettext("Roster"),
-                        aclass="list-group-item", icon="users", active=(sidenav_active == 'ml_roster')) }}
+                        aclass="list-group-item list-group-item-action", icon="users", active=(sidenav_active == 'ml_roster')) }}
             {% endif %}
             {% if ml['id'] in user.moderator or ml.has_moderator_view(user) %}
                 {{ util.href(cdedblink("ml/management", {'mailinglist_id': ml['id']}), gettext("Management"),
-                        aclass="list-group-item", icon="list", active=(sidenav_active == 'ml_manage')) }}
+                        aclass="list-group-item list-group-item-action", icon="list", active=(sidenav_active == 'ml_manage')) }}
                 {{ util.href(cdedblink("ml/advanced_management", {'mailinglist_id': ml['id']}), gettext("Advanced Management"),
-                        aclass="list-group-item", icon="wrench", active=(sidenav_active == 'ml_details')) }}
+                        aclass="list-group-item list-group-item-action", icon="wrench", active=(sidenav_active == 'ml_details')) }}
                 {{ util.href(cdedblink("ml/message_moderation", {'mailinglist_id': ml['id']}), gettext("Message Moderation"),
-                        aclass="list-group-item", icon="envelope", active=(sidenav_active == 'ml_moderation')) }}
+                        aclass="list-group-item list-group-item-action", icon="envelope", active=(sidenav_active == 'ml_moderation')) }}
             {% endif %}
             {% if ml['id'] in user.moderator or ml.has_moderator_view(user) or ml.has_management_view(user) %}
                 {{ util.href(cdedblink("ml/change_mailinglist_form", {'mailinglist_id': ml['id']}),
-                        gettext("Configuration"), aclass="list-group-item", icon="cog",
+                        gettext("Configuration"), aclass="list-group-item list-group-item-action", icon="cog",
                         active=(sidenav_active == 'ml_change')) }}
             {% endif %}
             {% if ml['id'] in user.moderator or ml.has_moderator_view(user) %}
                 {{ util.href(cdedblink("ml/view_ml_log", {'mailinglist_id': ml['id']}), gettext("Log"),
-                             aclass="list-group-item", icon="far fa-list-alt", active=(sidenav_active == 'ml_ml_log')) }}
+                             aclass="list-group-item list-group-item-action", icon="far fa-list-alt", active=(sidenav_active == 'ml_ml_log')) }}
             {% endif %}
         </div>
 {% endmacro %}
@@ -54,9 +54,9 @@
         <div class="list-group tear-down">
             {% if user.admin_views.has_any_mgmt() or user.moderator %}
                 {{ util.href(cdedblink("ml/index"), gettext("Active Mailinglists"), icon="caret-right",
-                             aclass="list-group-item", active=(sidenav_active == 'ml_index')) }}
+                             aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_index')) }}
             {% else %}
-                {{ util.href(cdedblink("ml/index"), gettext("Overview"), icon="caret-right", aclass="list-group-item",
+                {{ util.href(cdedblink("ml/index"), gettext("Overview"), icon="caret-right", aclass="list-group-item list-group-item-action",
                         active=(sidenav_active == 'ml_index')) }}
             {% endif %}
             {% if user.admin_views.has_any_mgmt() %}
@@ -66,28 +66,28 @@
                     {% set overview=gettext("Administered Mailinglists") %}
                 {% endif %}
                 {{ util.href(cdedblink("ml/list_mailinglists"), overview, icon="cog",
-                             aclass="list-group-item", active=(sidenav_active == 'ml_all')) }}
+                             aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_all')) }}
             {% endif %}
             {% if user.moderator %}
                 {{ util.href(cdedblink("ml/moderated_mailinglists"), gettext("Moderated Mailinglists"), icon="list",
-                             aclass="list-group-item", active=(sidenav_active == 'ml_moderated')) }}
+                             aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_moderated')) }}
             {% endif %}
         </div>
         {# This functionality is only available for true mailinglist admins. #}
         {% if user.admin_views.has(AdminViews.ml_user) and 'ml_admin' in user.roles %}
             <div class="list-group tear-down">
                 {{ util.href(cdedblink("ml/merge_accounts_form"), gettext("Merge Accounts"),
-                        icon="user-friends", aclass="list-group-item", active=(sidenav_active == 'ml_merger')) }}
+                        icon="user-friends", aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_merger')) }}
             </div>
         {% endif %}
         {% if user.moderator or user.admin_views.has_any(AdminViews.ml_user, AdminViews.auditor, *AdminViews.all_mgmt_views()) %}
             <div class="list-group tear-down">
                 {% if user.admin_views.has(AdminViews.ml_user) %}
                     {{ util.href(cdedblink("ml/user_search"), gettext("Manage Users"),
-                            icon="users", aclass="list-group-item", active=(sidenav_active == 'ml_users')) }}
+                            icon="users", aclass="list-group-item list-group-item-action", active=(sidenav_active == 'ml_users')) }}
                 {% endif %}
                 {% if user.moderator or user.admin_views.has_any(AdminViews.auditor, *AdminViews.all_mgmt_views()) %}
-                    {{ util.href(cdedblink("ml/view_log"), gettext("Log"), icon="far fa-list-alt", aclass="list-group-item",
+                    {{ util.href(cdedblink("ml/view_log"), gettext("Log"), icon="far fa-list-alt", aclass="list-group-item list-group-item-action",
                             active=(sidenav_active == 'ml_log')) }}
                 {% endif %}
             </div>

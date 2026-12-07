@@ -67,3 +67,15 @@ $card-margin-bottom: $spacer !default;
                           theme-color-level($color, $alert-color-level));
   }
 }
+
+// List groups
+//
+// List groups had a bottom margin in Bootstrap 3.
+$list-group-margin-bottom: 20px !default;
+.list-group {
+  margin-bottom: $list-group-margin-bottom;
+}
+
+.card > .list-group {
+  margin-bottom: 0;
+}
