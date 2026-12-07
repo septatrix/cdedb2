@@ -164,8 +164,8 @@
 {% endmacro %}
 
 {% macro navigation(endpoint, total, length, loglinks) %}
-    <nav class="text-center" aria-label="{% trans %}Log page navigation{% endtrans %}">
-    <ul class="pagination", id="log-pagination">
+    <nav aria-label="{% trans %}Log page navigation{% endtrans %}">
+    <ul class="pagination justify-content-center" id="log-pagination">
         {# How can I properly automate the target? #}
         {% if loglinks["current"]["offset"] < 0 %}
             {% set page = 0 %}
