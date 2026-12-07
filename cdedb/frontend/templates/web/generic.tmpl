@@ -381,8 +381,9 @@
                         {{ title or gettext("Other") }}
                     </h5>
                 {% endif %}
+                {% set col_class = {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4", 4: "col-sm-3"}[num_columns] %}
                 {% for list in group_list | slice(num_columns) %}
-                <div class="col-sm-{{ 12 // num_columns }}">
+                <div class="{{ col_class }}">
                     <ul class="slim {% if not loop.last %}nosp{% endif %}">
                         {% for stored_query in list %}
                             {% set query = stored_query.query %}

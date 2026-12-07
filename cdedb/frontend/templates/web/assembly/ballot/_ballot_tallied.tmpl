@@ -6,7 +6,7 @@
                 <th class="col-sm-1">
                     {{ util.make_icon('sort-amount-down-alt', title=gettext("Ranking"), fixed_width=False) }}
                 </th>
-                <th class="col-sm-{% if is_classical %}10{% else %}9{% endif %}">
+                <th class="{% if is_classical %}col-sm-10{% else %}col-sm-9{% endif %}">
                     {% trans %}Options{% endtrans %}
                 </th>
                 <th class="col-sm-1 text-right">

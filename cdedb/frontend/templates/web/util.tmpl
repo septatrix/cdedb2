@@ -582,7 +582,8 @@
 {% macro input_checkbox(name, label='', value=True, defaultvalue='', readonly=False, actualreadonly=False, anid=none,
         aclass=none, inline=False, radio=False, arialabel=none, attributes='', title='', formid=none) -%}
     {% set selected = value|stringIn(values.getlist(name)) or (not name in values and value|string == defaultvalue|string) %}
-    <label {{ dict(title=title)|xmlattr }} {% if inline %} class="{{"radio" if radio else "checkbox"}}-inline"{% endif %}>
+    <label {{ dict(title=title)|xmlattr }}
+            {%- if inline %} class="{{ "radio-inline" if radio else "checkbox-inline" }}"{% endif %}>
         <input{{ dict(
             type="radio" if radio else "checkbox",
             name=name if not actualreadonly else ("readonly" + name),
@@ -612,9 +613,10 @@
         **{'aria-labelledby': arialabeledby}
     )|xmlattr }}>
         {% set entries = entries|sort(attribute=1) if sort else entries %}
-        {% set col_width = 12 // slice %}
+        {% set col_class = {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4", 4: "col-sm-3",
+                          6: "col-sm-2", 12: "col-sm-1"}[slice] %}
         {%- for column in entries|slice(slice) %}
-            <div class="col-sm-{{ col_width }}">
+            <div class="{{ col_class }}">
                 {%- for entry_value, entry_label in column %}
                     {% if not inline -%}
                         <div class="{{ "radio" if radio else "checkbox"}}{{" disabled" if readonly or actualreadonly }}
@@ -1042,10 +1044,11 @@ mailto:
 {% macro notification(ntype, id='') %}
     {% with icontypes = {"success": "check-circle", "info": "info-circle", "warning": "exclamation-circle",
                          "error" : "times-circle"},
-            alerttypes = {"success": "success", "info": "info", "warning": "warning", "error": "danger"},
+            alerttypes = {"success": "alert-success", "info": "alert-info", "warning": "alert-warning",
+                          "error": "alert-danger"},
             messagetypes = {"success": _("Success!"), "info": _("Info!"),
                             "warning": _("Warning!"), "error": _("Error!")} %}
-        <div class="alert alert-{{ alerttypes[ntype] }}" role="alert" {% if id %}id="{{ id }}"{% endif %}>
+        <div class="alert {{ alerttypes[ntype] }}" role="alert" {% if id %}id="{{ id }}"{% endif %}>
             {{ make_icon( icontypes[ntype] ) }}
             <strong>{{ messagetypes[ntype] }}</strong>
             <span class="notificationMessage">{{ caller() }}</span>

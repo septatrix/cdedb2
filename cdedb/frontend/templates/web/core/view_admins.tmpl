@@ -153,9 +153,9 @@
 {% endblock %}
 
 {% macro slice_admins(list) %}
-    {% set col_width = 4 if list|length > 10 else (6 if list|length > 5 else 12) %}
+    {% set col_class = "col-sm-4" if list|length > 10 else ("col-sm-6" if list|length > 5 else "col-sm-12") %}
     {% for sublist in list | slice(3 if list|length > 10 else (2 if list|length > 5 else 1)) %}
-        <div class="col-sm-{{ col_width }}">
+        <div class="{{ col_class }}">
             <ul class="nosp slim">
                 {% for admin in sublist %}
                     <li>{{ util.persona_anchor(admin) }}</li>

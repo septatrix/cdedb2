@@ -75,10 +75,10 @@
                         {{ util.input_hidden("request_ids", msg.request_id) }}
                     {% endfor %}
                     {% for action, label, icon, coloring in (
-                            ('accept', gettext('Accept All'), 'check', 'success'),
-                            ('discard', gettext('Discard All'), 'trash-alt', 'danger')) %}
+                            ('accept', gettext('Accept All'), 'check', 'btn-success'),
+                            ('discard', gettext('Discard All'), 'trash-alt', 'btn-danger')) %}
                         {{ util.input_submit(label=label, icon=icon, value=action, name="action",
-                                             aclass="btn btn-sm btn-" + coloring) }}
+                                             aclass="btn btn-sm " + coloring) }}
                     {% endfor %}
                 </p>
             </form>

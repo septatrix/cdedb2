@@ -117,11 +117,11 @@
                                     {{ util.input_hidden(name="persona_id", value=request) }}
                                 <div class="btn-group">
                                     {% for action, label, icon, coloring in (
-                                            ('accept', gettext('Accept'), 'check', 'success'),
-                                            ('reject', gettext('Reject'), 'times-circle', 'danger'),
-                                            ('block', gettext('Block'), 'ban', 'danger')) %}
+                                            ('accept', gettext('Accept'), 'check', 'btn-success'),
+                                            ('reject', gettext('Reject'), 'times-circle', 'btn-danger'),
+                                            ('block', gettext('Block'), 'ban', 'btn-danger')) %}
                                         {{ util.input_submit(label=label, value=action, name="action", icon=icon,
-                                                             aclass="btn btn-xs btn-" + coloring) }}
+                                                             aclass="btn btn-xs " + coloring) }}
                                     {% endfor %}
                                 </div>
                             </form>

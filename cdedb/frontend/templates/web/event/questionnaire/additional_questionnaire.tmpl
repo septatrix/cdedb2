@@ -142,9 +142,10 @@
                     {% trans %}The following problems with your lodgement wishes were detected{% endtrans %}:
                 </div>
                 <ul>
-                    {% with texttypes = {"success": "success", "info": "info", "warning": "warning", "error": "danger"} %}
+                    {% with texttypes = {"success": "text-success", "info": "text-info", "warning": "text-warning",
+                                         "error": "text-danger"} %}
                         {% for ntype, message, params in lodgement_wishes['problems'] %}
-                            <li class="text-{{ texttypes[ntype] }}">{{ gettext(message)|e|format(**params) }}</li>
+                            <li class="{{ texttypes[ntype] }}">{{ gettext(message)|e|format(**params) }}</li>
                         {% endfor %}
                     {% endwith %}
                 </ul>
