@@ -518,12 +518,12 @@ h1.title {
 /* Cards in two columns, packed like the floating grid columns of Bootstrap 3.
    Unlike a .row, a card moves up into the shorter column. */
 @media (min-width: 768px) {
-    .card-columns-sm {
+    .card-columns-md {
         column-count: 2;
         column-gap: 30px;
     }
 }
-.card-columns-sm > * {
+.card-columns-md > * {
     break-inside: avoid;
 }
 
@@ -953,7 +953,7 @@ tr.drow-delete>td {
     margin-bottom: 0;
 }
 @media (max-width: 767px) {
-    .diff-view label.col-sm-3 {
+    .diff-view label.col-md-3 {
         margin-top: 5px;
     }
 }

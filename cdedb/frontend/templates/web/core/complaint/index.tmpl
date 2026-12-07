@@ -44,24 +44,24 @@
                 {% for case in cases.values() %}
                     <div id="case{{ case.id }}" class="list-group-item">
                         <div class="row">
-                            <div class="col-md-4 float-end text-end">
+                            <div class="col-lg-4 float-end text-end">
                                 {% if case.start_date or case.end_date %}
                                     {{ case.start_date|date(lang=lang) }}–{{ case.end_date|date(lang=lang) }}
                                 {% endif %}
                            </div>
-                            <div class="col-md-2">
+                            <div class="col-lg-2">
                                 {{- util.href(
                                     cdedblink("core/show_case", {'case_id': case.id}),
                                     gettext("Case {}")|s|format(case.id)
                                 ) }}
                                 {{ generic_complaint.case_status_flags(case) }}
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-lg-6">
                                 {{ gettext(case.kind|string) }}
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-10 offset-md-2">
+                            <div class="col-lg-10 offset-lg-2">
                             <hr class="nosp" />
                                 {% for involvement_type, involveds in case.involved_by_type.items() %}
                                     {% if not involvement_type == enums["ComplaintInvolvementType"].withheld %}
@@ -82,7 +82,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-10 offset-md-2">
+                            <div class="col-lg-10 offset-lg-2">
                                 {{ case.summary|md }}
                             </div>
                         </div>
@@ -109,22 +109,22 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-sm-12">
+                    <div class="col-md-12">
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-2 text-sm-end" for="input-case_summary">
+                            <label class="col-form-label col-md-2 text-md-end" for="input-case_summary">
                                 {% trans %}Summary{% endtrans %}
                             </label>
-                            <div class="col-sm-10">
+                            <div class="col-md-10">
                                 {% call util.output_errors("qval_cases.summary", wrapper=True) %}
                                     {{ util.input_text(name="qval_cases.summary", anid="input-case_summary") }}
                                 {% endcall %}
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-2 text-sm-end" for="input-case_kind">
+                            <label class="col-form-label col-md-2 text-md-end" for="input-case_kind">
                                 {% trans %}Kind{% endtrans %}
                             </label>
-                            <div class="col-sm-10">
+                            <div class="col-md-10">
                                 {% call util.output_errors("qval_cases.kind", wrapper=True) %}
                                     {{ util.input_multi_select(
                                             name="qval_cases.kind", anid="input-case_kind", selectize=true,
@@ -136,7 +136,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_select(name="qval_status.is_confirmed",
                                                   label=gettext("is confirmed"), aclass="form-select-sm",
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
@@ -146,7 +146,7 @@
                         {{ util.form_input_text(name="qval_cases.start_date", label=gettext("Occurred before"),
                                                 aclass="form-control-sm", type="date") }}
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_select(name="qval_status.is_closed",
                                                   label=gettext("is closed_[[short]]"), aclass="form-select-sm",
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
@@ -159,7 +159,7 @@
                 </div>
                 <hr class="card-primary nosp" style="margin-bottom: 15px;" />
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_text(type="search", name="qval_involved.persona_id", anid="input-involved_id",
                                                 label=gettext("Involved"), aclass="form-control-sm") }}
                         <script nonce="{{ csp_nonce }}">
@@ -178,7 +178,7 @@
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
                                                   nulloption=nbsp) }}
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_text(type="search", name="qval_companion.companion_persona_id", anid="input-companion_id",
                                                 label=gettext("Companion"), aclass="form-control-sm") }}
                         <script nonce="{{ csp_nonce }}">

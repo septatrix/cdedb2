@@ -81,7 +81,7 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_text(type="search", name="qval_fulltext", label=gettext("Fulltext"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name="qval_given_names,searchable_legal_given_names,nickname",
                                 label=gettext("Given Names"), aclass="form-control-sm") }}
@@ -95,7 +95,7 @@
                                 label=gettext("Interests"), aclass="form-control-sm") }}
                         {{ generic.past_course_select(small=False, select_class="form-select-sm", input_name_prefix="qval_") }}
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {{ util.form_input_from_to(name1='postal_lower', name2='postal_upper', label=gettext("ZIP"), type='number') }}
                         {{ util.form_input_text(type="search", name="qval_location,location2", label=gettext("City"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name='near_pc', label=gettext("Near ZIP")) }}

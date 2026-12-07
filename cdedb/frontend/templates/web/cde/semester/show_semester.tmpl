@@ -50,14 +50,14 @@
     </script>
 
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-lg-12">
             <div id="payment-request" class="card {% if in_step_1 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
                     <span class="float-end">(01.01./01.07.)</span>
                     <h4 class="card-title">{% trans %}Send Payment Requests & Archival Notification{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
-                    <div class="col-md-8">
+                    <div class="col-lg-8">
                         <p>
                             {% trans lastschriften=util.href(cdedblink('cde/lastschrift_index'), gettext("Direct Debits"),
                                                     readonly=not user.admin_views.has(AdminViews.finance)) %}
@@ -73,7 +73,7 @@
                             {% endtrans %}
                         </p>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-lg-4">
                     {% if in_step_1 %}
                         {% if during_step_1 %}
                             <p>
@@ -133,14 +133,14 @@
             </div>
         </div>
 
-        <div class="col-md-12">
+        <div class="col-lg-12">
             <div id="eject-members" class="card {% if in_step_2 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
                     <span class="float-end">(01.02./01.08.)</span>
                     <h4 class="card-title">{% trans %}Remove inactive Members & Perform Automatic Archival{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
-                    <div class="col-md-8">
+                    <div class="col-lg-8">
                         <p>
                             {% trans %}
                                 Remove the remaining balance from all non-members, since losing your membership leaves your
@@ -161,7 +161,7 @@
                             {% endtrans %}
                         </p>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-lg-4">
                     {% if in_step_2 %}
                         {% if during_step_2 %}
                             <p>
@@ -242,14 +242,14 @@
             </div>
         </div>
 
-        <div class="col-md-12">
+        <div class="col-lg-12">
             <div id="balance-update" class="card {% if in_step_3 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
                     <span class="float-end">(15.02./15.08.)</span>
                     <h4 class="card-title">{% trans %}Update Balances{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
-                    <div class="col-md-8">
+                    <div class="col-lg-8">
                         <p>
                             {% trans %}
                                 Subtract the membership fee from all members. Trial members lose their trial membership
@@ -257,7 +257,7 @@
                             {% endtrans %}
                         </p>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-lg-4">
                     {% if in_step_1 or in_step_2 %}
                         <span class="text-muted">{% trans %}To be done later.{% endtrans %}</span>
                     {% elif in_step_3 %}
@@ -374,7 +374,7 @@
     </p>
 
     <div class="row">
-        <div class="col-md-6" id="expuls-address">
+        <div class="col-lg-6" id="expuls-address">
             <div class="card {% if expuls['addresscheck_done'] %}{% else %}card-primary{% endif %}">
                 <div class="card-header">
                     <h4 class="card-title">{% trans %}Send Address-Checks{% endtrans %}</h4>
@@ -417,7 +417,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6" id="expuls-next">
+        <div class="col-lg-6" id="expuls-next">
             <div class="card {% if not expuls['addresscheck_done'] %}{% else %}card-primary{% endif %}">
                 <div class="card-header">
                     <h4 class="card-title">{% trans %}Next exPuls{% endtrans %}</h4>

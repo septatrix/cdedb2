@@ -16,7 +16,7 @@
         {% endtrans %}
     </p>
     <div class="row">
-        <div class="col-md-6" id="member-quick-search">
+        <div class="col-lg-6" id="member-quick-search">
             {% call util.bootstrap_panel(title=gettext("CdE-Member Quick-Search"), icon='search', aclass="card-primary") %}
                 {% if "searchable" in user.roles %}
                     <form action="{{ cdedblink('cde/member_search') }}" method="GET" id="membersearchform">
@@ -47,7 +47,7 @@
                 {% endif %}
             {% endcall %}
         </div>
-        <div class="col-md-6">
+        <div class="col-lg-6">
             {% call util.bootstrap_panel(title=gettext("Lastschriftinitiative"), icon='euro-sign') %}
                 {% if has_lastschrift %}
                     <p>
@@ -125,7 +125,7 @@
             {% endif %}
             {% if not persona.honorary_member %}
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-lg-8">
                         <p>
                             {% trans %}
                                 To replenish your Account Balance, transfer money to the following Account.
@@ -166,7 +166,7 @@
                             {% endtrans %}
                         </p>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-lg-4">
                         <img src="{{ cdedblink("cde/membership_qr") }}" alt="{{ persona.membership_fee_reference }}" width="80%" class="d-block mx-auto">
                     </div>
                 </div>

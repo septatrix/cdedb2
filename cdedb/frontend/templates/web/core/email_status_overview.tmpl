@@ -12,10 +12,10 @@
 {% endblock %}
 
 {% block content %}
-    <div class="col-md-3">
+    <div class="col-lg-3">
     <!-- float next container to the right -->
     </div>
-    <div class="col-md-9">
+    <div class="col-lg-9">
     {% call util.bootstrap_panel(title=gettext("Add defect email address"), icon='at',
                                  anid="adminshowuser-box") %}
         <form action="{{ cdedblink('core/set_email_status') }}" method="POST"
@@ -28,13 +28,13 @@
         </form>
     {% endcall %}
     </div>
-    <div class="col-md-12">
+    <div class="col-lg-12">
         {% for status, email_reports in grouped_reports.items() | sort %}
             <h2>{{ gettext(status|string) }} [{{email_reports | length }}]</h2>
             {% if email_reports %}
                 {% for alist in email_reports.items() | sort | slice(
                         3 if email_reports|length > 5 else (2 if email_reports|length > 3 else 1)) %}
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <ul class="nosp slim">
                             {% for address, infos in alist %}
                                 <li class="hide-hover-container clearfix-after"

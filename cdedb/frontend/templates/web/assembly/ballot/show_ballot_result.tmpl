@@ -198,7 +198,7 @@
         <table class="table table-sm table-hover">
             <thead>
                 <tr>
-                    <th class="col-sm-11">{% trans %}Vote_[[on a voting paper]]{% endtrans %}</th>
+                    <th class="col-md-11">{% trans %}Vote_[[on a voting paper]]{% endtrans %}</th>
                     <th class="text-end">{% trans %}Count{% endtrans %}</th>
                 </tr>
             </thead>
@@ -270,7 +270,7 @@
         <div class="row" id="voters-list">
             {% for list in result['voters'] | slice((3 if result['voters']|length > 20 else 2)
                                                        if result['voters']|length > 10 else 1) %}
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <ul class="slim nosp">
                         {% for voter in list %}
                             <li>{{ voter }}</li>

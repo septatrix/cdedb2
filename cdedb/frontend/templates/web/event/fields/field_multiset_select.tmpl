@@ -62,7 +62,7 @@
         <div class="row">
             {% set slices = 1 if ordered|length <= 5 else (2 if ordered|length <= 10 else 3) %}
             {% for list in ordered|slice(slices) %}
-                <div class="{{ {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4"}[slices] }}">
+                <div class="{{ {1: "col-md-12", 2: "col-md-6", 3: "col-md-4"}[slices] }}">
                     <ul {% if not loop.last %}class="nosp"{% endif %}>
                         {% for anid in list %}
                             <li>{{ labels[anid] }}</li>

@@ -48,7 +48,7 @@
 
     <div class="row" id="enforcer-list">
         {% for list in enforcers.values() | slice(2 if enforcers|length > 5 else 1) %}
-            <div class="col-sm-6">
+            <div class="col-md-6">
                 <ul class="nosp slim">
                     {% for enforcer in list %}
                         <li class="hide-hover-container clearfix-after">

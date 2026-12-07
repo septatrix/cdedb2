@@ -153,7 +153,7 @@
 {% endblock %}
 
 {% macro slice_admins(list) %}
-    {% set col_class = "col-sm-4" if list|length > 10 else ("col-sm-6" if list|length > 5 else "col-sm-12") %}
+    {% set col_class = "col-md-4" if list|length > 10 else ("col-md-6" if list|length > 5 else "col-md-12") %}
     {% for sublist in list | slice(3 if list|length > 10 else (2 if list|length > 5 else 1)) %}
         <div class="{{ col_class }}">
             <ul class="nosp slim">

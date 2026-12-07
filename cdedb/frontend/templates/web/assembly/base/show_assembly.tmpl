@@ -69,7 +69,7 @@
 
     {% if user.admin_views.has(AdminViews.assembly_presider) and ambience['assembly']['is_active'] %}
         <div class="row">
-        <div class="col-md-6" id="manage-presiders">
+        <div class="col-lg-6" id="manage-presiders">
             {% call util.bootstrap_panel(title=gettext("Presiders"), icon='user-friends') %}
             <ul>
                 {# The dict is already sorted. #}
@@ -126,7 +126,7 @@
         {% call util.bootstrap_panel(title=util.href(cdedblink("assembly/list_attachments"), gettext("Files"), icon='file'), anid='attachmentspanel') %}
         <div class="row">
             {% for slice in attachments_version|keydictsort(EntitySorter.attachment)|slice(2) %}
-                <div class="col-sm-6">
+                <div class="col-md-6">
                     <ul class="slim {% if not loop.last %}nosp{% endif %}" id="attachments">
                         {% for attachment_id, version in slice %}
                             <li class="hide-hover-container clearfix-after" id="attachment{{ attachment_id }}_version{{ version["version_nr"] }}">
@@ -153,7 +153,7 @@
                 {% if ambience['assembly']['is_active'] %}
                     {% if not ambience['assembly']['presider_address'] %}
                         <div class="row" id="create-presider-list">
-                            <div class="col-sm-4">
+                            <div class="col-md-4">
                                 <div class="p">
                                     <form action="{{ cdedblink('assembly/create_assembly_mailinglist') }}" method="POST"
                                           id="createpresiderlistform" style="display: inline;">
@@ -169,7 +169,7 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <div class="p text-muted">
                                     {% trans %}
                                         Create a presider mailinglist for this assembly with a default configuration.
@@ -180,7 +180,7 @@
                     {% endif %}
                     {% if not attendee_list_exists %}
                         <div class="row" id="create-attendee-list">
-                            <div class="col-sm-4">
+                            <div class="col-md-4">
                                 <div class="p">
                                     <form action="{{ cdedblink('assembly/create_assembly_mailinglist') }}" method="POST"
                                           id="createattendeelistform" style="display: inline;">
@@ -196,7 +196,7 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="col-sm-8">
+                            <div class="col-md-8">
                                 <div class="p text-muted">
                                     {% trans %}
                                         Create an attendee mailinglist for this assembly with a default configuration.
@@ -206,7 +206,7 @@
                         </div>
                     {% endif %}
                     <div class="row">
-                        <div class="col-sm-4">
+                        <div class="col-md-4">
                             <div class="p">
                                 <form action="{{ cdedblink('assembly/conclude_assembly') }}" method="POST" id="concludeassemblyform" style="display: inline;">
                                     {{ util.anti_csrf_token('assembly/conclude_assembly') }}
@@ -216,7 +216,7 @@
                                 </form>
                             </div>
                         </div>
-                        <div class="col-sm-8">
+                        <div class="col-md-8">
                             <p class="text-muted">
                                 {% trans %}
                                     Archives the assembly. The configuration and attachments cannot be changed after this.
@@ -230,7 +230,7 @@
                 {% endif %}
                 {% if "ballot_is_locked" not in delete_blockers %}
                     <div class="row">
-                        <div class="col-sm-4">
+                        <div class="col-md-4">
                             <div class="p">
                                 <form action="{{ cdedblink('assembly/delete_assembly') }}" method="POST" id="deleteassemblyform" style="display: inline;">
                                     {{ util.anti_csrf_token('assembly/delete_assembly') }}
@@ -239,7 +239,7 @@
                                 </form>
                             </div>
                         </div>
-                        <div class="col-sm-8">
+                        <div class="col-md-8">
                             <p class="text-muted">
                                 {% trans %}
                                     Permanently deletes the assembly including all ballots and attendee information.

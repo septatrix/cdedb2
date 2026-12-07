@@ -62,11 +62,11 @@
           enctype="multipart/form-data">
         {{ util.anti_csrf_token('event/questionnaire_import') }}
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {{ util.form_input_checkbox("extend_questionnaire", label=gettext("Extend Questionnaire"),
                                             defaultvalue="True", horizontal=False) }}
             </div>
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {{ util.form_input_checkbox("skip_existing_fields", label=gettext("Skip existing fields"),
                                             horizontal=False) }}
             </div>

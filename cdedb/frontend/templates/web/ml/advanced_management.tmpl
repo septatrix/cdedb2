@@ -44,7 +44,7 @@
         {% endtrans %}
     </p>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-lg-6">
             <h2>{% trans %}Forced Subscribers{% endtrans %} [{{ subscription_overrides|length }}]</h2>
                 <p class="text-muted">
                     {{ util.make_icon('info-circle') }}
@@ -101,7 +101,7 @@
             </ul>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-lg-6">
             <h2>{% trans %}Blocked Users{% endtrans %} [{{ unsubscription_overrides|length }}]</h2>
                 <p class="text-muted">
                     {{ util.make_icon('info-circle') }}
@@ -173,7 +173,7 @@
     <div class="row" id="whitelist">
         {% set whitelist = ambience['mailinglist']['whitelist'] %}
         {% for list in whitelist | sort | slice(2 if whitelist|length > 5 else 1) %}
-            <div class="col-sm-6"> {# narrow width also for non-sliced list to visually match removal buttons in line #}
+            <div class="col-md-6"> {# narrow width also for non-sliced list to visually match removal buttons in line #}
                 <ul class="nosp slim">
                     {% for email in list %} {# This is already sorted. #}
                         <li class="hide-hover-container clearfix-after">
@@ -213,7 +213,7 @@
 
     <div class="row" id="unsubscriber-list">
         {% for list in all_unsubscriptions | slice(2 if all_unsubscriptions|length > 5 else 1) %}
-            <div class="col-sm-6">
+            <div class="col-md-6">
                 <ul class="nosp slim">
                     {% for unsubscription in list %} {# This is already sorted. #}
                         <li class="hide-hover-container clearfix-after">
@@ -261,12 +261,12 @@
 
     {% call util.bootstrap_panel(title=gettext("Downloads"), icon="file-download", aclass="mosp") %}
         <div class="row">
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <div class="p">
                     {{ util.href(cdedblink('ml/download_csv_subscription_states'), gettext("Overview"), icon='download', aclass='btn btn-light') }}
                 </div>
             </div>
-            <div class="col-sm-8">
+            <div class="col-md-8">
                 <p class="text-muted">
                     {% trans link=util.href(docurl("Realm_Mailinglist_Management"), gettext("subscription state"), title=gettext("Summary of subscription states")) %}
                         A download csv file of all users associated with this mailinglist (including name, email address and {{ link }}).

@@ -97,7 +97,7 @@
                 <h5>{{ gettext(type) }}</h5>
                 <div class="row">
                 {% for list in fields|slice(2) %}
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         {% for field in list %}
                             {{ util.form_input_checkbox(name="cf_{}".format(field), label=spec[field].get_title(gettext), horizontal=False) }}
                         {% endfor %}

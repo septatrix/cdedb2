@@ -115,7 +115,7 @@
 
     <h3 class="heading-underline">{% trans %}Status{% endtrans %}</h3>
     <div class="row">
-    <dl class="dl-horizontal col-md-6">
+    <dl class="dl-horizontal col-lg-6">
         <dt title="{% trans %}Payment{% endtrans %}">{% trans %}Payment{% endtrans %}</dt>
         <dd id="payment-date">
             {% if ambience['registration']['payment'] %}
@@ -153,7 +153,7 @@
         </dd>
     </dl>
 
-    <dl class="dl-horizontal col-md-6">
+    <dl class="dl-horizontal col-lg-6">
         <dt title="{% trans %}Registered at{% endtrans %}">{% trans %}Registered at{% endtrans %}</dt>
         <dd>
             {{ ambience['registration']['ctime']|datetime(lang=lang) or "—" }}
@@ -168,7 +168,7 @@
     {% for batch in ambience['event']['parts'].values()|sort|batch(2) %}
         <div class="row">
         {% for part in batch %}
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {% if ambience['event']['parts']|length > 1 %}
                     <h4>{{ part['title'] }}</h4>
                 {% endif %}
@@ -237,11 +237,11 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th class="col-sm-9">{% trans %}Timespan{% endtrans %}</th>
+                <th class="col-md-9">{% trans %}Timespan{% endtrans %}</th>
                 <th>{# save change button #}</th>
                 <th>{# deletion button #}</th>
                 <th>{# add new period button #}</th>
-                <th class="col-sm-3">{% trans %}Duration{% endtrans %}</th>
+                <th class="col-md-3">{% trans %}Duration{% endtrans %}</th>
             </tr>
         </thead>
         <tbody>
@@ -424,7 +424,7 @@
                 {% for cco in batch %}
                     {% set track = cco.reference_track %}
                     {% set reg_track = ambience['registration']['tracks'][track['id']] %}
-                    <div class="col-md-6" id="course-choices-{{ "group-{}".format(cco['id']) if cco.is_complex() else track['id'] }}">
+                    <div class="col-lg-6" id="course-choices-{{ "group-{}".format(cco['id']) if cco.is_complex() else track['id'] }}">
                         {% if choice_objects|length > 1 %}
                             <h5>{{ cco['title'] }}</h5>
                         {% endif %}
@@ -519,7 +519,7 @@ Verwendungszweck:   {{ reference }}
 
     {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
         <div class="row">
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <div class="p">
                     <form action="{{ cdedblink('event/delete_registration') }}" method="POST"
                           id="deleteregistrationform" style="display: inline;">
@@ -533,7 +533,7 @@ Verwendungszweck:   {{ reference }}
                     </form>
                 </div>
             </div>
-            <div class="col-sm-8">
+            <div class="col-md-8">
                 <p class="text-muted">
                     {% trans %}Deletes the registration including all information shown here.{% endtrans %}
                 </p>

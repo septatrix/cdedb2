@@ -15,7 +15,7 @@
 {% import "web/util.tmpl" as util with context %}
 
 {% macro registration_quicksearch(mobile=false) %}
-    <div class="list-group tear-down {% if mobile %}d-md-none{% else %}d-none d-md-block{% endif %}">
+    <div class="list-group tear-down {% if mobile %}d-lg-none{% else %}d-none d-lg-block{% endif %}">
         <form action="{{ cdedblink('event/quick_show_registration') }}" method="GET"
               id="quickregistrationform{% if mobile %}-mobile{% endif %}">
             <div class="visually-hidden">{% trans %}Search for registration by ID or name{% endtrans %}</div>
@@ -80,7 +80,7 @@ This will result in:
     {# The display utilities use `!important`, so the hidden form is shown and hidden by toggling them
        instead of using jQuery's `.show()` and `.hide()`. #}
     <div class="list-group tear-down
-            {% if hidden %}d-none{% elif mobile %}d-md-none{% elif mobile is sameas false %}d-none d-md-block{% endif %}
+            {% if hidden %}d-none{% elif mobile %}d-lg-none{% elif mobile is sameas false %}d-none d-lg-block{% endif %}
     ">
         {% set form_id = "quickeventform" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink('event/redirect_event') }}" method="GET" id="{{ form_id }}">
@@ -115,7 +115,7 @@ This will result in:
                 // `form` is global and will be overwritten by further quick searches.
                 const hiddenForm = form;
                 // Adjust sidebar heading styling.
-                const heading = $(".heading-sidebar > .d-md-inline");
+                const heading = $(".heading-sidebar > .d-lg-inline");
                 heading
                     .addClass("selectize-control")
                     .addClass("single")
@@ -123,22 +123,22 @@ This will result in:
                 // Show the form and hide the heading when the heading is clicked.
                 heading
                     .on("click", function() {
-                        hiddenForm.parent().addClass("d-md-block");
+                        hiddenForm.parent().addClass("d-lg-block");
                         hiddenForm.find("input").focus();
-                        heading.removeClass("d-md-inline");
+                        heading.removeClass("d-lg-inline");
                     });
                 // Hide the form and show the heading when the form is blurred.
                 hiddenForm
                     .find("input")
                     .on("blur", function () {
-                        heading.addClass("d-md-inline");
-                        hiddenForm.parent().removeClass("d-md-block");
+                        heading.addClass("d-lg-inline");
+                        hiddenForm.parent().removeClass("d-lg-block");
                     });
             }
             {% endif %}
             {% if mobile is not sameas false %}
                 // Hide the mobile form if the hidden form is available.
-                form.parent().addClass("d-md-none");
+                form.parent().addClass("d-lg-none");
             {% endif %}
         </script>
     </div>
@@ -356,10 +356,10 @@ This will result in:
         <h3 class="heading-sidebar">
             {% if user.admin_views.has(AdminViews.event_list) %}
                 {# This looks strange but is useful to add a "click" event only to the heading for big screens. #}
-                <span class="d-none d-md-inline">
+                <span class="d-none d-lg-inline">
                     {{ heading }}
                 </span>
-                <span class="d-md-none">
+                <span class="d-lg-none">
                     {{ heading }}
                 </span>
             {% else %}
@@ -416,7 +416,7 @@ This will result in:
             {{ event_quicksearch(mobile=True) }}
         {% endif %}
     {% endif %}
-    <hr class="strong d-md-none" />
+    <hr class="strong d-lg-none" />
 {% endblock %}
 
 {% block adminviews %}

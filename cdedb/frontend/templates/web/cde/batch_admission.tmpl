@@ -42,12 +42,12 @@
         {{ util.anti_csrf_token('cde/batch_admission') }}
         {{ util.input_hidden("finalized") }}
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {{ util.form_input_checkbox("membership", label=gettext("Set CdE-Membership"), horizontal=False) }}
                 {{ util.form_input_checkbox("trial_membership", label=gettext("Set Trial-Membership"),
                                             horizontal=False) }}
             </div>
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {{ util.form_input_checkbox("consent", label=gettext("Privacy Consent given"), horizontal=False) }}
                 {{ util.form_input_checkbox("sendmail", label=util.href(docurl("Handbuch_Email_Templates", anchor="template-welcome-tmpl"),
                                                                         gettext("Send Welcome Mail")), horizontal=False) }}
@@ -136,7 +136,7 @@
                     {% endif %}
 
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-lg-6">
                             <label>{% trans %}Action{% endtrans %}</label>
                             <div class="p">
                                 {#- jinja does not support list comprehension ... #}
@@ -173,7 +173,7 @@
                         </div>
 
                         {% if dataset['doppelgangers'] %}
-                            <div class="col-md-6" id="doppelgangers{{ dataset['lineno'] }}">
+                            <div class="col-lg-6" id="doppelgangers{{ dataset['lineno'] }}">
                                 <label id="doppelgangers-{{ dataset['lineno'] }}-label">
                                     {% trans %}Merge with Account{% endtrans %}
                                 </label>

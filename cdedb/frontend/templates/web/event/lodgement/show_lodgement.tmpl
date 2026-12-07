@@ -74,7 +74,7 @@
     {% for batch in ambience['event']['parts'].values()|sort|batch(3) %}
         <div class="row" id="inhabitants">
         {% for part in batch %}
-            <div class="col-md-4" id="inhabitants-{{ part.id }}">
+            <div class="col-lg-4" id="inhabitants-{{ part.id }}">
                 <div class="card card-info card-condensed">
                     <div class="card-header">
                         <div class="float-end">{{ involved_inhabitants[part.id].regular|length }}&nbsp;+&nbsp;{{ involved_inhabitants[part.id].camping_mat|length }}</div>
@@ -153,7 +153,7 @@
 
     {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
         <div class="row">
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <div class="p">
                     <form action="{{ cdedblink('event/delete_lodgement') }}" method="POST" id="deletelodgementform"
                           style="display: inline;">
@@ -164,7 +164,7 @@
                     </form>
                 </div>
             </div>
-            <div class="col-sm-8">
+            <div class="col-md-8">
                 <p class="text-muted">
                     {% trans %}
                         Deletes the Lodgement with all assosiated information

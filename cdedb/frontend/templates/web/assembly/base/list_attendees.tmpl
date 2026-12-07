@@ -32,13 +32,13 @@
             <form action="{{ cdedblink('assembly/external_signup') }}" method="POST" id="addattendeeform">
                 {{ util.anti_csrf_token('assembly/external_signup') }}
                 <div class="row">
-                    <div class="col-sm-7 {% if 'persona_id' in errors %}has-error{% endif %}">
+                    <div class="col-md-7 {% if 'persona_id' in errors %}has-error{% endif %}">
                         {{ util.input_text(type="search", name="persona_id", placeholder="DB-XXXX-X",
                                 anid="input-add-attendee", aclass="form-control form-control-sm",
                                 arialabel=gettext("User-ID of the new participant")) }}
                         {{ util.output_errors('persona_id') }}
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-md-3">
                         {{ util.input_submit(label=gettext("Add"), icon="plus", aclass="btn btn-primary btn-sm") }}
                     </div>
                 </div>
@@ -60,7 +60,7 @@
     <div class="row" id="attendees-list">
         {# This is already sorted. #}
         {% for list in attendees.all.values() | slice((3 if attendees.all|length > 20 else 2) if attendees.all|length > 10 else 1) %}
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <ul class="slim nosp">
                     {% for persona in list %}
                         <li>{{ persona|persona_name(with_titles=True) }}</li>

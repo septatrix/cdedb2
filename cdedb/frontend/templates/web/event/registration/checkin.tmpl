@@ -74,9 +74,9 @@
         {% for registration_id, registration in registrations.items() %}
         <div class="selectee list-group-item">
             <div class="row">
-                <div class="col-sm-9">
+                <div class="col-md-9">
                 <div class="row">
-                    <div class="{% if lodgements %}col-sm-6{% else %}col-sm-12{% endif %}">
+                    <div class="{% if lodgements %}col-md-6{% else %}col-md-12{% endif %}">
                         <span class="searchname">
                             {{ personas[registration['persona_id']]|persona_name(include_nickname=True) }}
                         </span>
@@ -101,7 +101,7 @@
                         {% endif %}
                     </div>
                     {% if lodgements %}
-                    <div class="col-sm-6">
+                    <div class="col-md-6">
                         <small>
                             {% trans %}Lodgement{% endtrans %}:
                             {% for part in ambience['event']['parts'].values()|sort
@@ -125,7 +125,7 @@
                     <hr class="nosp" />
                     <div class="row" id="checkin-fields-{{ registration_id }}">
                         {% for slice in checkin_fields.values()|sort|slice(2) %}
-                            <div class="col-sm-6">
+                            <div class="col-md-6">
                                 <dl class="dl-horizontal small">
                                     {% for field in slice %}
                                         {% set field_key = ambience['event']['fields'][field.id]['field_name'] %}
@@ -153,7 +153,7 @@
                     </details>
                 {% endif %}
                 </div>
-                    <div class="col-sm-3 col-12 button-par">
+                    <div class="col-md-3 col-12 button-par">
                         {{ util.href(cdedblink('event/change_registration', {'registration_id': registration_id}),
                                      label=none, icon='pen', title=gettext("Edit"), aclass="btn btn-sm btn-warning") }}
                         {{ util.href(cdedblink('event/show_registration',

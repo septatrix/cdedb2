@@ -61,7 +61,7 @@
 
     <div class="row" id="orgas_list">
         {% for list in orgas.values() | slice(2 if orgas|length > 5 else 1) %}
-            <div class="col-sm-6">
+            <div class="col-md-6">
                 <ul class="nosp slim">
                     {% for orga in list %}
                         <li class="hide-hover-container clearfix-after">
@@ -84,7 +84,7 @@
     </div>
 
     <div class="row mosp">
-        <div class="col-md-6">
+        <div class="col-lg-6">
             {% call util.h(n_("Caretakers"), 2) %}
                 [{{ caretakers|length }}]
             {% endcall %}
@@ -138,7 +138,7 @@
             </ul>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-lg-6">
             {% call util.h(n_("Checkin Helpers"), 2) %}
                 [{{ checkin_helpers|length }}]
             {% endcall %}

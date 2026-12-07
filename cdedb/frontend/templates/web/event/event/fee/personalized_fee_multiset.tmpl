@@ -108,7 +108,7 @@
             <div class="row" id="registrations-list">
                 {% set slices = 1 if registrations|length <= 5 else (2 if registrations|length <= 10 else 3) %}
                 {% for list in registrations|slice(slices) %}
-                    <div class="{{ {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4"}[slices] }}">
+                    <div class="{{ {1: "col-md-12", 2: "col-md-6", 3: "col-md-4"}[slices] }}">
                         <ul {% if not loop.last %}class="nosp"{% endif %}>
                             {% for reg in list %}
                                 <li>{{ personas[reg['persona_id']]|persona_name(include_nickname=true) }}</li>

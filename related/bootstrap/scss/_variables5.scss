@@ -156,20 +156,3 @@ $pagination-padding-x: .75rem;      // 12px
 $modal-inner-padding: .9375rem;     // 15px
 $modal-header-padding-y: .9375rem;  // 15px
 $modal-header-padding-x: .9375rem;  // 15px
-
-// Layout
-//
-// The breakpoints and container widths of Bootstrap 3,
-// so that the responsive classes keep their meaning.
-// Bootstrap 4 added a breakpoint at 576px below them, Bootstrap 5 another one at 1400px above them.
-$grid-breakpoints: (
-  xs: 0,
-  sm: 768px,
-  md: 992px,
-  lg: 1200px,
-);
-$container-max-widths: (
-  sm: 750px,
-  md: 970px,
-  lg: 1170px,
-);

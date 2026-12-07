@@ -16,7 +16,7 @@ nav{
 }
 
 /* Restore column next to side nav to full width. */
-.row nav.col-md-3 + .col-md-9 {
+.row nav.col-lg-3 + .col-lg-9 {
     width: 100%;
 }
 .print-zoom {

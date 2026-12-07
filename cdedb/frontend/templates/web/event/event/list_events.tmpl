@@ -13,10 +13,10 @@
 
 {% macro format_entry(event) %}
     <div class="row list-group-item{% if event['is_archived'] %} list-group-item-muted{% endif %}">
-        <div class="col-sm-4">
+        <div class="col-md-4">
             {{ util.href(cdedblink("event/show_event", {'event_id': event['id']}), event['title']) }}
         </div>
-        <div class="col-sm-5 small">
+        <div class="col-md-5 small">
             {{ event['begin']|date(lang=lang) }}&#8239;–&#8239;{{ event['end']|date(lang=lang) }}
             {% if event['parts']|length > 1 or event['is_cancelled'] %}
                 ({% if event['parts']|length > 1 -%}
@@ -35,7 +35,7 @@
             {% endif %}
         </div>
         {% if user.admin_views.has(AdminViews.event_list) %}
-        <div class="col-sm-3 small">
+        <div class="col-md-3 small">
             {{ util.href(querylink(event['id']), gettext("{count} Registrations")|format(count=events_registrations[event.id]),
                          readonly=not user.admin_views.has(AdminViews.event_mgmt) or not is_privileged(enums['EventPrivileges'].registrations_read, event_id=event.id)) }},
             {% trans count=event['orgas']|length %}

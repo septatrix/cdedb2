@@ -3,17 +3,17 @@
     <table class="table table-sm table-hover">
         <thead>
             <tr>
-                <th class="col-sm-1">
+                <th class="col-md-1">
                     {{ util.make_icon('sort-amount-down-alt', title=gettext("Ranking"), fixed_width=False) }}
                 </th>
-                <th class="{% if is_classical %}col-sm-10{% else %}col-sm-9{% endif %}">
+                <th class="{% if is_classical %}col-md-10{% else %}col-md-9{% endif %}">
                     {% trans %}Options{% endtrans %}
                 </th>
-                <th class="col-sm-1 text-end">
+                <th class="col-md-1 text-end">
                     {{ util.make_icon('plus', title=gettext("Pro-Votes"), fixed_width=False) }}
                 </th>
             {% if not is_classical %}
-                <th class="col-sm-1 text-end">
+                <th class="col-md-1 text-end">
                     {{ util.make_icon('minus', title=gettext("Contra-Votes"), fixed_width=False) }}
                 </th>
             {% endif %}

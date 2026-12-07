@@ -35,11 +35,11 @@
 {% macro form_input_optional(name='', label='', anid=none, info='') %}
     <div class="form-group row {% if name in errors %}has-error{% endif %}">
         {% if label %}
-            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-sm-4 col-form-label text-sm-end">
+            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-md-4 col-form-label text-md-end">
                 {{ label }}
             </label>
         {% endif %}
-        <div class="col-sm-1 text-center {% if not label %}offset-sm-4{% endif %}">
+        <div class="col-md-1 text-center {% if not label %}offset-md-4{% endif %}">
             <div class="form-check" title="
                 {%- if label -%}
                     {% trans label=label %}
@@ -69,7 +69,7 @@
                 </label>
             </div>
         </div>
-        <div class="col-sm-7">
+        <div class="col-md-7">
             {{ caller() }}
             {{ util.output_errors(name) }}
             {{ util.output_info(info) }}

@@ -55,7 +55,7 @@ Legend:
 | New breakpoints (`xs` < 576px, `sm` ≥ 576px, `md` ≥ 768px, `lg` ≥ 992px, `xl` ≥ 1200px) | ✅ | `$grid-breakpoints` keeps the BS3 breakpoints (`sm` ≥ 768px, `md` ≥ 992px, `lg` ≥ 1200px), so all responsive classes keep their names and meaning. Adopting the new breakpoints is left to a follow-up. |
 | Container widths | ✅ | `$container-max-widths` keeps the BS3 widths (750px, 970px, 1170px) at the BS3 breakpoints. |
 | Flex grid: every child of `.row` is a column | ✅ | Fixed the few templates that had other children. |
-| Flex grid: columns of different height no longer "pack" like floats | ✅ | The cards on the event overview use CSS columns (`.card-columns-sm` in `cdedb.css`) instead of the grid, so a card moves up into the shorter column like before. |
+| Flex grid: columns of different height no longer "pack" like floats | ✅ | The cards on the event overview use CSS columns (`.card-columns-md` in `cdedb.css`) instead of the grid, so a card moves up into the shorter column like before. |
 | Grid column classes no longer size table cells | ✅ | Ported to `_components4.scss`. |
 | `hidden-*`/`visible-*` were removed | ✅ | Replaced by `d-*` utilities. As these use `!important`, elements toggled by jQuery's `.show()`/`.hide()` got a wrapper. |
 | `.pull-left`/`.pull-right` | ✅ | Replaced by `.float-left`/`.float-right`. |
@@ -68,12 +68,12 @@ Legend:
 | `.btn-xs` was removed | ✅ | Re-added in `_components4.scss`. |
 | Paddings of buttons and inputs | ✅ | `$input-btn-padding-*`, giving the BS3 heights of about 30px (normal) and 27px (small). |
 | Input borders and focus glow | ✅ | `$input-*`. |
-| `.form-horizontal` was removed | ✅ | Form groups now carry `.row`, labels are right aligned with `.text-sm-right`. Some forms rendered by our macros were not inside a `.form-horizontal` before and had left aligned labels, they now have right aligned labels like all other forms. |
+| `.form-horizontal` was removed | ✅ | Form groups now carry `.row`, labels are right aligned with `.text-md-right`. Some forms rendered by our macros were not inside a `.form-horizontal` before and had left aligned labels, they now have right aligned labels like all other forms. |
 | Validation states were replaced by `.is-valid`/`.is-invalid` on the control | ✅ | BS4 has no warning state and needs the feedback next to the control. We keep `.has-success`/`.has-warning`/`.has-error` on the form group and ported their styling. |
 | Validation icons | ❌ | Disabled, our Content-Security-Policy blocks their `data:` URIs. |
 | `.checkbox`/`.radio` were replaced by `.form-check` | ✅ | Inputs stay nested in their label. |
 | `.input-group-addon`/`.input-group-btn` were replaced by `.input-group-prepend`/`-append` | ✅ | Selectize controls inside input groups are made flex items to keep the height of their neighbors. |
-| Navbar markup changed | ✅ | Rebuilt with `.navbar-expand-sm` and restyled in `cdedb.css`. The toggler icon is a FontAwesome icon, since the default one is a `data:` URI. |
+| Navbar markup changed | ✅ | Rebuilt with `.navbar-expand-md` and restyled in `cdedb.css`. The toggler icon is a FontAwesome icon, since the default one is a `data:` URI. |
 | Nav tabs and pills need `.nav-item`/`.nav-link` | ✅ | The active state moved from the `li` to the link. |
 | Breadcrumbs | ✅ | Padding, background and divider color restored. |
 | List groups have no bottom margin and larger padding | ✅ | Restored. |
@@ -166,3 +166,21 @@ so our Content-Security-Policy allows `data:` for `img-src` now.
 The theme is compiled from `selectize.bootstrap5` (`scss/selectize5.scss`).
 The small variants in `cdedb.css` also apply to `.form-select-sm`,
 as selects no longer use `.form-control-sm`.
+
+## Breakpoints
+
+The migration branches keep the breakpoints and container widths of Bootstrap 3
+(see above).
+The follow-up uses the defaults of Bootstrap 5 instead.
+To keep the points at which the layout changes,
+all responsive classes were moved up by one breakpoint
+(`col-sm-*` → `col-md-*`, `col-md-*` → `col-lg-*`, `col-lg-*` → `col-xl-*`, …),
+as Bootstrap 3's `sm` (≥ 768px), `md` (≥ 992px) and `lg` (≥ 1200px)
+correspond to Bootstrap 5's `md`, `lg` and `xl`.
+
+| Change | Status | Notes |
+|---|---|---|
+| Responsive classes | ✅ | Moved up by one breakpoint, the layout changes at the same widths as before. |
+| New `sm` breakpoint (≥ 576px) | ➖ | Not used by our classes, but containers get a maximum width of 540px between 576px and 768px instead of the full width. |
+| Container widths | ➖ | Bootstrap 5's 720px, 960px and 1140px instead of 750px, 970px and 1170px, i.e. 30px narrower. |
+| New `xxl` breakpoint (≥ 1400px) | ➖ | Containers are 1320px wide on large screens instead of 1170px. |

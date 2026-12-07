@@ -153,7 +153,7 @@
             {{ util.form_input_from_to(
                 'ctime_from', 'ctime_to', label=gettext("Timestamp"), type='datetime-local', small=True) }}
             <div class="form-group row mosp">
-                <div class="offset-sm-2 col-sm-10">
+                <div class="offset-md-2 col-md-10">
                     {{ util.input_submit(label=gettext("Apply")) }}
                     {{ util.input_submit(label=gettext("CSV file"), value="csv", name="download", icon="download",
                                  aclass="btn btn-light") }}

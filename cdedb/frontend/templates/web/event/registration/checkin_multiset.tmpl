@@ -32,7 +32,7 @@
         {% set request_time = now() %}
         <div class="row">
             {% if present %}
-            <div class="{{ 'col-sm-6' if twocolumn else 'col-sm-12' }}">
+            <div class="{{ 'col-md-6' if twocolumn else 'col-md-12' }}">
                 {{ util.h(gettext("Check out"), underline=True) }}
                 <form action="{{ cdedblink('event/checkin_multiset') }}" method="POST" id="checkoutform"
                       class="protect">
@@ -105,7 +105,7 @@
             </div>
             {% endif %}
             {% if absent %}
-            <div class="{{ 'col-sm-6' if twocolumn else 'col-sm-12' }}">
+            <div class="{{ 'col-md-6' if twocolumn else 'col-md-12' }}">
                 {{ util.h(gettext("Check in"), underline=True) }}
                 <form action="{{ cdedblink('event/checkin_multiset') }}" method="POST" id="checkinform"
                       class="protect">

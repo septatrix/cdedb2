@@ -31,7 +31,7 @@
                                  icon=anicon, anid="transaction-container{}".format(t_id)) %}
     <div class="batch-line-body">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 {% for key in transaction_keys %}
                     {{ util.input_hidden(name=key + t_id|string) }}
                 {% endfor %}
@@ -112,22 +112,22 @@
                         {% endfor %}
                 </ul>
             </div>
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 <div class="row">
-                    <div class="col-md-1">
+                    <div class="col-lg-1">
                         {{ util.input_checkbox(name="type_confirm{}".format(t_id)) }}
                     </div>
-                    <div class="col-md-11">
+                    <div class="col-lg-11">
                         {{ util.form_input_select(name="type{}".format(t_id),
                                     entries=TransactionType|enum_entries,
                                     label=gettext("Transaction Type"), horizontal=False, small=True) }}
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-1">
+                    <div class="col-lg-1">
                         {{ util.input_checkbox(name="persona_confirm{}".format(t_id)) }}
                     </div>
-                    <div class="col-md-11">
+                    <div class="col-lg-11">
                         {{ util.form_input_text(type="search", name="cdedbid{}".format(t_id), small=True, horizontal=False,
                                     label=gettext("Member"), anid="input-cdedbid-{}".format(t_id)) }}
                             <script nonce="{{ csp_nonce }}">
@@ -139,10 +139,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-1">
+                    <div class="col-lg-1">
                         {{ util.input_checkbox(name="event_confirm{}".format(t_id)) }}
                     </div>
-                    <div class="col-md-11">
+                    <div class="col-lg-11">
                         {{ util.form_input_select(name="event_id{}".format(t_id), entries=event_entries, small=True,
                                     anid="input-event_id{}".format(t_id),
                                     nulloption=nbsp, label=gettext("Event"), horizontal=False, sort=False) }}

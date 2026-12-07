@@ -420,7 +420,7 @@
             <label{{ dict(
                 id=labelid,
                 for=anid,
-                class=("col-sm-2 col-form-label text-sm-end" if small else "col-sm-4 col-form-label text-sm-end")
+                class=("col-md-2 col-form-label text-md-end" if small else "col-md-4 col-form-label text-md-end")
                       if horizontal else none,
             )|xmlattr }}>
                 {{ label -}}
@@ -432,8 +432,8 @@
         {%- endif %}
         {%- if horizontal %}
             <div class="
-                {{ "col-sm-6" if (small and not wide) else "col-sm-8" }}
-                {{ ("offset-sm-2" if small else "offset-sm-4") if not label }}
+                {{ "col-md-6" if (small and not wide) else "col-md-8" }}
+                {{ ("offset-md-2" if small else "offset-md-4") if not label }}
             ">
         {%- endif %}
         {% if addon %}<div class="input-group">{% endif %}
@@ -619,8 +619,8 @@
         **{'aria-labelledby': arialabeledby}
     )|xmlattr }}>
         {% set entries = entries|sort(attribute=1) if sort else entries %}
-        {% set col_class = {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4", 4: "col-sm-3",
-                          6: "col-sm-2", 12: "col-sm-1"}[slice] %}
+        {% set col_class = {1: "col-md-12", 2: "col-md-6", 3: "col-md-4", 4: "col-md-3",
+                          6: "col-md-2", 12: "col-md-1"}[slice] %}
         {%- for column in entries|slice(slice) %}
             <div class="{{ col_class }}">
                 {%- for entry_value, entry_label in column %}
@@ -667,7 +667,7 @@
         {{ ("has-warning" if is_warning(errorname) else "has-error") if errorname in errors }}
     ">
         <div{% if horizontal %} class="
-            {{ "col-sm-6 offset-sm-2" if small else "col-sm-8 offset-sm-4" }}
+            {{ "col-md-6 offset-md-2" if small else "col-md-8 offset-md-4" }}
         "{% endif %}>
             <div class="form-check">
                 {{ input_checkbox(name, label, value, defaultvalue, readonly, actualreadonly, anid,
@@ -892,7 +892,7 @@
     {% endif %}
     <div class="form-group mosp {{ "row" if horizontal }} {{ outerclass }}">
         <div{% if horizontal %} class="
-            {{ "offset-sm-2 col-sm-10" if small else "offset-sm-4 col-sm-8" }}
+            {{ "offset-md-2 col-md-10" if small else "offset-md-4 col-md-8" }}
         "{% endif %}>
             {%- if info -%}
                 <p class="text-info-emphasis">
@@ -916,10 +916,10 @@
 {% macro form_input_from_to(name1, name2, label='', info='', type='number', small=False, displayerrors=True,
         horizontal=True, attributes='', outerclass='') %}
     <div class="form-group {{ "row" if horizontal }} {{ outerclass }} {{ " has-error" if name1 in errors or name2 in errors }}">
-        <label {% if horizontal %}class="{{ "col-sm-2" if small else "col-sm-4" }} col-form-label text-sm-end"{% endif %}>
+        <label {% if horizontal %}class="{{ "col-md-2" if small else "col-md-4" }} col-form-label text-md-end"{% endif %}>
             {{- label -}}
         </label>
-        <div{% if horizontal %} class="{{ "col-sm-6" if small else "col-sm-8" }}"{% endif %}>
+        <div{% if horizontal %} class="{{ "col-md-6" if small else "col-md-8" }}"{% endif %}>
             <div class="input-group">
                 <span class="input-group-text">{% trans %}from{% endtrans %}</span>
                 {{ input_text(name=name1, type=type, arialabel=gettext('{} from')|format(label), attributes=attributes) }}
@@ -1255,53 +1255,53 @@ mailto:
 {% macro email_summary(msg, reason=None) %}
     <div style="padding-left: 3px">
         <div class="row">
-            <div class="col-sm-1 fw-bold">
+            <div class="col-md-1 fw-bold">
                 {% trans %}
                     Date
                 {% endtrans %}
             </div>
-            <div class="col-sm-3">
+            <div class="col-md-3">
                 {{ msg.Date|datetime(lang=lang) }}
             </div>
             {% if reason %}
-                <div class="col-sm-1 fw-bold">
+                <div class="col-md-1 fw-bold">
                     {% trans %}
                         Reason
                     {% endtrans %}
                 </div>
-                <div class="col-sm-7">
+                <div class="col-md-7">
                     {{ reason }}
                 </div>
             {% endif %}
         </div>
         <div class="row">
-            <div class="col-sm-1 fw-bold">
+            <div class="col-md-1 fw-bold">
                 {% trans %}
                     Subject
                 {% endtrans %}
             </div>
-            <div class="col-sm-11">
+            <div class="col-md-11">
                 {{ msg.Subject }}
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-1 fw-bold">
+            <div class="col-md-1 fw-bold">
                 {% trans %}
                     From
                 {% endtrans %}
             </div>
-            <div class="col-sm-11">
+            <div class="col-md-11">
                 {{ msg.From }}
             </div>
         </div>
         {% if msg.To %}
             <div class="row">
-                <div class="col-sm-1 fw-bold">
+                <div class="col-md-1 fw-bold">
                     {% trans %}
                         To
                     {% endtrans %}
                 </div>
-                <div class="col-sm-11">
+                <div class="col-md-11">
                     {{ msg.To }}
                 </div>
             </div>
@@ -1320,12 +1320,12 @@ mailto:
         {% endif %}
         {% if msg.BCC %}
             <div class="row">
-                <div class="col-sm-1 fw-bold">
+                <div class="col-md-1 fw-bold">
                     {% trans %}
                         BCC
                     {% endtrans %}
                 </div>
-                <div class="col-sm-11">
+                <div class="col-md-11">
                     {{ msg.BCC }}
                 </div>
             </div>

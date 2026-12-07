@@ -32,7 +32,7 @@
         {% for batch in relevant_tracks|batch(3) %}
             <div class="row">
             {% for track_id, track in batch %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(title=(track['title'] if ambience['event']['tracks']|length > 1
                                                                        else gettext("Assigned Attendees")),
                                                  aclass="card-info", anid="track{}-attendees".format(track_id)) %}

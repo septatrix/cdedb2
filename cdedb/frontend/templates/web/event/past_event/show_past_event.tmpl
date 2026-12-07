@@ -109,7 +109,7 @@
                 <form action="{{ cdedblink('event/set_participants') }}" method="POST" id="addparticipantform">
                     {{ util.anti_csrf_token('event/set_participants') }}
                     <div class="row">
-                        <div class="col-sm-6 {% if 'persona_ids' in errors %}has-error{% endif %}">
+                        <div class="col-md-6 {% if 'persona_ids' in errors %}has-error{% endif %}">
                             {% call util.output_errors('persona_ids') %}
                                 {{ util.input_text(type="search", name="persona_ids", placeholder="DB-XXXX-X,DB-XXXX-X,…",
                                                    anid='input-add-participant', aclass='form-control form-control-sm',
@@ -122,15 +122,15 @@
                                 </script>
                             {% endcall %}
                         </div>
-                        <div class="col-sm-2">
+                        <div class="col-md-2">
                             {{ util.input_select(name="orga_status", aclass="form-select select-action form-select-sm",
                                                     entries=enums['PastOrgaKind']|enum_entries(processing=gettext)) }}
                         </div>
-                        <div class="col-sm-2">
+                        <div class="col-md-2">
                             {{ util.input_select(name="music_status", aclass="form-select select-action form-select-sm",
                                                     entries=enums['PastMusicKind']|enum_entries(processing=gettext)) }}
                         </div>
-                        <div class="col-sm-2">
+                        <div class="col-md-2">
                             {{ util.input_submit(label=gettext("Add"), aclass="btn btn-primary btn-sm") }}
                         </div>
                     </div>
@@ -211,7 +211,7 @@
     {% if user.admin_views.has(AdminViews.past_event) %}
         {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
             <div class="row">
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="p">
                         <form action="{{ cdedblink('event/delete_past_event') }}" method="POST"
                                 id="deletepasteventform" style="display: inline;">
@@ -221,7 +221,7 @@
                         </form>
                     </div>
                 </div>
-                <div class="col-sm-8">
+                <div class="col-md-8">
                     <p class="text-muted">
                         {% trans %}Deletes the event, including description, courses and participant information.{% endtrans %}
                     </p>

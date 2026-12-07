@@ -47,7 +47,7 @@
 
     <div class="row" id="eventhelper-list">
         {% for list in event_helpers.values() | slice(2 if event_helpers|length > 5 else 1) %}
-            <div class="col-sm-6">
+            <div class="col-md-6">
                 <ul class="nosp slim">
                     {% for persona in list %}
                         <li class="hide-hover-container clearfix-after">

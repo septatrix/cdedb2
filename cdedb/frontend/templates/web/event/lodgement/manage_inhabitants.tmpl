@@ -28,7 +28,7 @@
         {% for batch in ambience['event']['parts'].values()|sort|batch(2) %}
             <div class="row">
             {% for part in batch %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(title=(part['title'] if ambience['event']['parts']|length > 1
                                                                       else gettext("Assigned Inhabitants")),
                                                  aclass="card-info", anid="inhabitants-{}".format(part.id)) %}
@@ -91,7 +91,7 @@
         {% if ambience['event'].parts|length == 1 %}
             {# using the form_input_select or the form_input_general macro looks ugly #}
             <div class="form-group row">
-                <div class="col-sm-6">
+                <div class="col-md-6">
                     {{ util.input_select("swap_with_{}".format(ambience['event'].parts|first), entries=other_lodgements.items(),
                                          nulloption=nbsp, sort=True) }}
                 </div>

@@ -97,7 +97,7 @@
         <!-- Changed registrations -->
         {% if summary['changed_registrations'] %}
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-lg-8">
                     {% call util.bootstrap_panel(gettext("Changed registrations"),
                                                  aclass='card-info details-panel',
                                                  icon='user', anid='box-changed-registrations') %}
@@ -125,7 +125,7 @@
                         </ul>
                     {% endcall %}
                 </div>
-                <div class="col-md-4">
+                <div class="col-lg-4">
                     {% call util.bootstrap_panel(gettext("Changed registration attributes"), aclass='card-info',
                                                  icon='user', anid='box-changed-registration-fields') %}
                         <ul class="slim">
@@ -141,7 +141,7 @@
         <div class="row">
             <!-- New registrations -->
             {% if summary['new_registration_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("New registrations"), aclass='card-success',
                                                  icon='user', anid='box-new-registrations') %}
                         <ul class="slim">
@@ -157,7 +157,7 @@
 
             <!-- Deleted registrations -->
             {% if summary['real_deleted_registration_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("Deleted registrations"), aclass='card-danger',
                                                  icon='user', anid='box-deleted-registrations') %}
                         <ul class="slim">
@@ -177,7 +177,7 @@
         <!-- Changed Courses -->
         {% if summary['changed_courses'] %}
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-lg-8">
                     {% call util.bootstrap_panel(gettext("Changed courses"), aclass='card-info details-panel',
                                                  icon='book', anid='box-changed-courses') %}
                         {% if summary['changed_courses']|length > 3 %}
@@ -209,7 +209,7 @@
                         </ul>
                     {% endcall %}
                 </div>
-                <div class="col-md-4">
+                <div class="col-lg-4">
                     {% call util.bootstrap_panel(gettext("Changed course attributes"), aclass='card-info',
                                                  icon='book', anid='box-changed-course-fields') %}
                         <ul class="slim">
@@ -225,7 +225,7 @@
         <div class="row">
             <!-- New Courses-->
             {% if summary['new_course_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("New courses"), aclass='card-success', icon='book',
                                                  anid='box-new-courses') %}
                         <ul class="slim">
@@ -241,7 +241,7 @@
 
             <!-- Deleted Courses -->
             {% if summary['real_deleted_course_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("Deleted courses"), aclass='card-danger', icon='book',
                                                  anid='box-deleted-courses') %}
                         <ul class="slim">
@@ -262,7 +262,7 @@
         <!-- Changed Lodgements -->
         {% if summary['changed_lodgements'] %}
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-lg-8">
                     {% call util.bootstrap_panel(gettext("Changed lodgements"), aclass='card-info details-panel',
                                                  icon='home', anid='box-changed-lodgements') %}
                         {% if summary['changed_lodgements']|length > 3 %}
@@ -292,7 +292,7 @@
                         </ul>
                     {% endcall %}
                 </div>
-                <div class="col-md-4">
+                <div class="col-lg-4">
                     {% call util.bootstrap_panel(gettext("Changed lodgement attributes"), aclass='card-info',
                                                  icon='home', anid='box-changed-lodgement-fields') %}
                         <ul class="slim">
@@ -308,7 +308,7 @@
         <div class="row">
             <!-- New Lodgements -->
             {% if summary['new_lodgement_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("New lodgements"), aclass='card-success', icon='home',
                                                  anid='box-new-lodgements') %}
                         <ul class="slim">
@@ -324,7 +324,7 @@
 
             <!-- Deleted Lodgements -->
             {% if summary['real_deleted_lodgement_ids'] %}
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {% call util.bootstrap_panel(gettext("Deleted lodgements"), aclass='card-danger',
                                                  icon='home', anid='box-deleted-lodgements') %}
                         <ul class="slim">
@@ -347,7 +347,7 @@
                                      icon='th-large', anid='box-lodgement-groups') %}
             <div class="row">
                 {% if summary['new_lodgement_group_ids'] %}
-                    <div class="col-md-4 text-success-emphasis">
+                    <div class="col-lg-4 text-success-emphasis">
                         <h5>{% trans %}Added{% endtrans %}</h5>
                         <ul class="slim" id="list-new-lodgement-groups">
                             {% for lodgement_group_id in summary['new_lodgement_group_ids'] %}
@@ -359,7 +359,7 @@
                     </div>
                 {% endif %}
                 {% if summary['changed_lodgement_groups'] %}
-                    <div class="col-md-4 text-warning-emphasis">
+                    <div class="col-lg-4 text-warning-emphasis">
                         <h5>{% trans %}Changed{% endtrans %}</h5>
                         <ul class="slim" id="list-changed-lodgement-groups">
                             {% for lodgement_group_id, lodgement_group_diff
@@ -375,7 +375,7 @@
                     </div>
                 {% endif %}
                 {% if summary['real_deleted_lodgement_group_ids'] %}
-                    <div class="col-md-4 text-danger-emphasis">
+                    <div class="col-lg-4 text-danger-emphasis">
                         <h5>{% trans %}Deleted{% endtrans %}</h5>
                         <ul class="slim" id="list-deleted-lodgement-groups">
                             {% for lodgement_group_id in summary['real_deleted_lodgement_group_ids'] %}

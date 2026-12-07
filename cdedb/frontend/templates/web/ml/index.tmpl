@@ -34,7 +34,7 @@
         {{ util.h(group|string) }}
         <div class="row">
             {% for list_slice in mailinglists|slice(2 if mailinglists|length > 5 else 1) %}
-            <ul class="styleless col-md-6 {% if not loop.last %}nosp{% endif %}">
+            <ul class="styleless col-lg-6 {% if not loop.last %}nosp{% endif %}">
                 {% for ml in list_slice %}
                     {{ format_entry(ml) }}
                 {% endfor %}

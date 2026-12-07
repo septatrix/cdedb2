@@ -48,18 +48,18 @@
 
 {% macro show_diff(key, title, important=False) %}
     <div class="row {% if key not in diff and not important %}unimportant{% endif %}">
-        <label class="col-sm-3">
+        <label class="col-md-3">
             {{ title }}
         </label>
         {% if key in diff %}
-            <div class="col-sm-4 bg-danger-subtle">
+            <div class="col-md-4 bg-danger-subtle">
                 {{ format_property(key, current) }}
             </div>
-            <div class="col-sm-4 bg-success-subtle">
+            <div class="col-md-4 bg-success-subtle">
                 {{ format_property(key, pending) }}
             </div>
         {% else %}
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 {{ format_property(key, current) }}
             </div>
         {% endif %}

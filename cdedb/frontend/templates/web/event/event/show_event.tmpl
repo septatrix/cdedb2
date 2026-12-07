@@ -187,7 +187,7 @@
         {% endif %}
     {% endif %}
 
-    <div class="card-columns-sm">
+    <div class="card-columns-md">
         {% if orga_view %}
             {% set min_severity = enums['ViolationSeverity'].INFO %}
             {% set violations = constraint_violations['violations'] if constraint_violations else None %}
@@ -284,7 +284,7 @@
     {% call util.conditional_bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
             {% if not ambience['event']['orga_address'] and orga_view %}
                 <div class="row" id="create-orga-list">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             <form action="{{ cdedblink('event/create_event_mailinglist') }}" method="POST" id="createorgalistform"
                                     style="display: inline;">
@@ -298,7 +298,7 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <p class="text-muted">
                             {% trans %}
                                 Create an orga mailinglist for this event with a default configuration.
@@ -309,7 +309,7 @@
             {% endif %}
             {% if not participant_list and orga_view %}
                 <div class="row" id="create-participant-list">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             <form action="{{ cdedblink('event/create_event_mailinglist') }}" method="POST" id="createparticipantlistform"
                                     style="display: inline;">
@@ -323,7 +323,7 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <p class="text-muted">
                             {% trans %}
                                 Create a participant mailinglist for this event with a default configuration.
@@ -334,7 +334,7 @@
             {% endif %}
             {% if is_privileged_for("event/approve_registration", admin_view_to_consider=AdminViews.event_mgmt) %}
                 <div class="row" id="approve-registration">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             {% if not ambience['event'].is_registration_approved %}
                                 <form action="{{ cdedblink('event/approve_registration') }}" method="POST" id="approveregistrationform"
@@ -353,7 +353,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <p class="text-muted">
                             {% if not ambience['event'].is_registration_approved %}
                                 {% trans %}
@@ -371,7 +371,7 @@
             {% if user.admin_views.has(AdminViews.event_mgmt) %}
                 {% if not ambience['event']['is_archived'] %}
                 <div class="row" id="archive-event">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             <form action="{{ cdedblink('event/archive_event') }}" method="POST" id="archiveeventform"
                                     style="display: inline;">
@@ -391,7 +391,7 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <p class="text-muted">
                             {% trans %}
                                 Archives the event. This creates a new “Past Event” for user profiles and transfers
@@ -402,7 +402,7 @@
                 </div>
                 {% endif %}
                 <div class="row" id="delete-event">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             <form action="{{ cdedblink('event/delete_event') }}" method="POST" id="deleteeventform"
                                   style="display: inline;">
@@ -414,7 +414,7 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <div class="p text-muted">
                             {% trans %}
                                 Deletes the event, including all course and participant information.
@@ -426,7 +426,7 @@
             {% endif %}
             {% if user.admin_views.has(AdminViews.finance) %}
                 <div class="row" id="balance-event">
-                    <div class="col-sm-4">
+                    <div class="col-md-4">
                         <div class="p">
                             {% if not ambience['event'].is_balanced %}
                                 <form action="{{ cdedblink('event/balance_event') }}" method="POST" id="balanceeventform"
@@ -445,7 +445,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-md-8">
                         <p class="text-muted">
                             {% if not ambience['event'].is_balanced %}
                                 {% trans %}

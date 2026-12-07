@@ -31,20 +31,20 @@
             <h3>{{ REALM_REQUEST_TITLES[realm] }}</h3>
             {% for genesis_case_id, entry in current_cases|dictsort(by="value", reverse=True) %}
                 <div class="row" id="request-{{ genesis_case_id }}">
-                    <div class="col-sm-3">
+                    <div class="col-md-3">
                         <p>
                             {{ entry.persona|persona_name }}
                             &lt;{{ util.href(util.mailto(entry.persona.username), entry.persona.username) }}&gt;
                         </p>
                     </div>
-                    <div class="col-sm-5">
+                    <div class="col-md-5">
                         {% if entry['is_upgrade'] %}
                             <p class="text-muted">{% trans %}Account upgrade requested by existing user. Please check for eligibility.{% endtrans %}</p>
                         {% elif entry['notes'] %}
                             <p class="textbox">{{ entry['notes'] }}</p>
                         {% endif %}
                     </div>
-                    <div class="col-sm-4 button-par">
+                    <div class="col-md-4 button-par">
                         {{ util.href(cdedblink('core/genesis_show_case', {'genesis_case_id': genesis_case_id}), gettext("Details"),
                             aclass="btn btn-info btn-sm", icon="user") }}
                         {{ util.href(cdedblink('core/genesis_modify_form', {'genesis_case_id': genesis_case_id}), gettext("Edit"),
@@ -77,18 +77,18 @@
     {% for genesis_case_id, entry in concluded_cases|dictsort(by="value", reverse=True) %}
         <div id="genesis-{{ genesis_case_id }}-row" class="row list-group-item
                 {%- if entry['status'] == enums['GenesisStati'].rejected %} list-group-item-muted{% endif %}">
-            <div class="col-sm-3">
+            <div class="col-md-3">
                 {{ util.href(cdedblink('core/genesis_show_case', {'genesis_case_id': genesis_case_id}),
                              entry.persona|persona_name, icon="door-open") }}
             </div>
-            <div class="col-sm-3">
+            <div class="col-md-3">
                 <span>
                 {{ util.make_icon(enums['GenesisStati'](entry['status']).get_icon(),
                                   title=gettext( enums['GenesisStati'](entry['status'])|string)) }}
                 {{ gettext( enums['GenesisStati'](entry['status'])|string) }}
                 </span>
             </div>
-            <div class="col-sm-3">
+            <div class="col-md-3">
                 {% if entry['persona_id'] %}
                     {{ util.href(show_user_link(user, entry['persona_id']),
                                  personas[entry['persona_id']]|persona_name, icon="user") -}}
@@ -96,7 +96,7 @@
                     –
                 {% endif %}
             </div>
-            <div class="col-sm-3 small">
+            <div class="col-md-3 small">
                 {{ util.realm_icon(entry.realm.realm_marker, desc=True) }}<br />
                 {{ entry['ctime']|datetime(formatstr="%d.%m.%Y %H:%M:%S") }}
             </div>

@@ -119,15 +119,15 @@
             <div class="btn-group">
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select All{% endtrans %}"
                         id="btn-select-all">
-                    {{ util.make_icon('check-square') }} <span class="d-none d-sm-inline">{% trans %}All{% endtrans %}</span>
+                    {{ util.make_icon('check-square') }} <span class="d-none d-md-inline">{% trans %}All{% endtrans %}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}Select None{% endtrans %}"
                         id="btn-select-none">
-                    {{ util.make_icon('square') }} <span class="d-none d-sm-inline">{% trans %}None{% endtrans %}</span>
+                    {{ util.make_icon('square') }} <span class="d-none d-md-inline">{% trans %}None{% endtrans %}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}Invert Selection{% endtrans %}"
                         id="btn-select-swap">
-                    {{ util.make_icon('caret-square-right') }} <span class="d-none d-sm-inline">{% trans %}Invert{% endtrans %}</span>
+                    {{ util.make_icon('caret-square-right') }} <span class="d-none d-md-inline">{% trans %}Invert{% endtrans %}</span>
                 </button>
             </div>
         </div>
@@ -238,7 +238,7 @@
     <div class="row" id="active-authorizations">
         {% for chunk in active_lastschrifts.items()|slice(3 if active_lastschrifts|length > 10 else
                                                          (2 if active_lastschrifts|length > 5 else 1)) %}
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <ul class="nosp slim">
                     {% for lastschrift_id, lastschrift in chunk %}
                         <li class="clearfix-after">
@@ -263,7 +263,7 @@
     <div class="row" id="inactive-authorizations">
         {% for chunk in inactive_lastschrifts.items()|slice(3 if inactive_lastschrifts|length > 10 else
                                                            (2 if inactive_lastschrifts|length > 5 else 1)) %}
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <ul class="nosp slim">
                     {% for lastschrift_id, lastschrift in chunk %}
                         <li class="clearfix-after">

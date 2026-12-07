@@ -34,14 +34,14 @@
                                  ballot['title']) %}
         {% call util.bootstrap_panel(title=title, icon='thumbs-up') %}
         <div class="row">
-            <div class="col-md-7">
+            <div class="col-lg-7">
                 {{ ballot['description']|md }}
                 {% if ballot['comment'] %}
                     <strong>{{ gettext("Comment:") }}</strong>
                     {{ ballot['comment']|md }}
                 {% endif %}
             </div>
-            <div class="col-md-5">
+            <div class="col-lg-5">
                 {{ ballot_tallied.show_result(ballot, result[ballot_id]) }}
                 <p>
                     {% trans count=result[ballot_id]['voters']|length %}

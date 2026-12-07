@@ -470,7 +470,7 @@
         </div>
         <div class="card-body">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {{ util.form_input_select(
                             drow_name("field_id", part_id, kind.name), label=gettext("Custom Field"),
                             entries=all_questionnaires[kind].get_available_fields()|entries(
@@ -514,7 +514,7 @@
                             }|xmlattr
                         ) }}
                 </div>
-                <div class="col-md-6">
+                <div class="col-lg-6">
                     {{ util.form_input_text(
                             drow_name("label", part_id, kind.name), label=gettext("Label"),
                             aclass="input-label drow-input", horizontal=false,
@@ -1008,9 +1008,9 @@
                 {{ util.form_input_text(label=gettext("Only show these events:"), name="event_ids", anid="filter-event-ids",
                                         placeholder=gettext("<id>,<id>,…")) }}
                 {% set tristate_entries = [(-1, gettext("any")), (0, gettext("no")), (1, gettext("yes"))] %}
-                {% set col_class = "col-sm-3 mosp" %}
+                {% set col_class = "col-md-3 mosp" %}
                 <div class="row">
-                    <div class="col-sm-1"></div>
+                    <div class="col-md-1"></div>
                     <div class="{{ col_class }}">
                         <div class="fw-bold mb-1" id="filter-is-archived-label">{% trans %}Is Archived{% endtrans %}</div>
                         {{ util.input_button_group("is_archived", tristate_entries, defaultvalue="-1",

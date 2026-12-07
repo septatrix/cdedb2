@@ -286,7 +286,7 @@ class TestBrowser(BrowserTest):
             "button", name=""
         ).click()
         page.locator(
-            ".col-sm-6 > .input-group > .selectize-control > .selectize-input"
+            ".col-md-6 > .input-group > .selectize-control > .selectize-input"
         ).first.click()
         page.locator("#tab_qf_js").get_by_text("Geschlecht").nth(1).click()
         page.locator("span:has-text(\"Familienname\")").get_by_role(
@@ -344,7 +344,7 @@ class TestBrowser(BrowserTest):
             "button", name=""
         ).click()
         page.locator(
-            ".col-sm-6 > .input-group > .selectize-control > .selectize-input"
+            ".col-md-6 > .input-group > .selectize-control > .selectize-input"
         ).first.click()
         page.locator("#tab_qf_js").get_by_text("Geschlecht").nth(1).click()
         page.locator("#tab_qf_js").get_by_text("Bezahlter Betrag").nth(1).click()

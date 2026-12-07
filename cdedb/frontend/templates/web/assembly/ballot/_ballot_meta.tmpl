@@ -3,7 +3,7 @@
 {% macro ballot_action_panel() -%}
     {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
         <div class="row">
-            <div class="col-sm-4">
+            <div class="col-md-4">
                 <div class="p">
                      <form action="{{ cdedblink('assembly/delete_ballot') }}" method="POST" id="deleteballotform"
                            style="display: inline;">
@@ -13,7 +13,7 @@
                      </form>
                 </div>
             </div>
-            <div class="col-sm-8">
+            <div class="col-md-8">
                 <p class="text-muted">
                     {% trans %}Deletes the ballot and all associated settings and options.{% endtrans %}
                 </p>
@@ -204,7 +204,7 @@
     {% call util.bootstrap_panel(title=gettext("Files"), icon='file', aclass="card-condensed mosp") %}
         <div class="row" id="attachments">
             {% for slice in definitive_versions|keydictsort(EntitySorter.attachment)|slice(2) if definitive_versions %}
-                <div class="col-sm-6">
+                <div class="col-md-6">
                     <ul class="slim {% if not loop.last %}nosp{% endif %}" id="attachments-{{ "ballot-{}".format(ambience['ballot']['id'])}}">
                         {% for attachment_id, definitive_version in slice %}
                             <li class="hide-hover-container clearfix-after" id="attachment{{ attachment_id }}">
@@ -228,7 +228,7 @@
                     </ul>
                 </div>
             {% else %}
-                <div class="col-sm-12 p text-muted">
+                <div class="col-md-12 p text-muted">
                     {% if ambience['ballot']['vote_begin'] < now() %}
                         {% trans %}
                             This ballot does not have any attachments.
