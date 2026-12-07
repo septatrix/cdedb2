@@ -16,7 +16,7 @@ if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then
 fi
 
 mkdir -p "$STATIC/bootstrap-$BS_MAJOR/css" "$STATIC/bootstrap-$BS_MAJOR/js"
-SASS=(npx sass --style=compressed --no-source-map --quiet-deps
+SASS=(npx sass --style=compressed --no-source-map --no-error-css --quiet-deps
       --load-path=node_modules --load-path=node_modules/@selectize/selectize/dist)
 "${SASS[@]}" "scss/bootstrap$BS_MAJOR.scss" "$STATIC/bootstrap-$BS_MAJOR/css/bootstrap.min.css"
 "${SASS[@]}" "scss/selectize$BS_MAJOR.scss" "$STATIC/selectize/selectize.bootstrap$BS_MAJOR.css"

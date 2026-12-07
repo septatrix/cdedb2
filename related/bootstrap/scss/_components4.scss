@@ -4,8 +4,87 @@
 // Named like their Bootstrap 5.3 counterparts, which provide them natively.
 @each $color in (primary, secondary, success, info, warning, danger, light, dark) {
   .bg-#{$color}-subtle {
-    background-color: theme-color-level($color, $alert-bg-level) !important;
+    background-color: if(map-has-key($bs3-states, $color),
+                         map-get(map-get($bs3-states, $color), bg),
+                         theme-color-level($color, $alert-bg-level)) !important;
   }
+}
+
+// Bootstrap 3 state colors for alerts, list group items and text.
+@each $state, $colors in $bs3-states {
+  .alert-#{$state} {
+    @include alert-variant(map-get($colors, bg), map-get($colors, border), map-get($colors, text));
+  }
+
+  @include list-group-item-variant($state, map-get($colors, bg), map-get($colors, text));
+
+  @include text-emphasis-variant(".text-#{$state}", map-get($colors, text), true);
+}
+
+// Typography
+//
+// Bootstrap 3 had top margins on headings, Bootstrap 4 does not.
+h1, .h1, h2, .h2, h3, .h3 {
+  margin-top: $paragraph-margin-bottom * 2;
+}
+
+h4, .h4, h5, .h5, h6, .h6 {
+  margin-top: $paragraph-margin-bottom;
+}
+
+ul, ol, dl {
+  margin-bottom: $paragraph-margin-bottom;
+}
+
+dd {
+  margin-bottom: 0;
+}
+
+// Horizontal description lists were removed in Bootstrap 4.
+// The layout itself is defined in `cdedb.css`, this is the clearfix.
+.dl-horizontal dd {
+  @include clearfix();
+}
+
+// Bootstrap 3 labels were bold, except for those of checkboxes and radios.
+label {
+  font-weight: $font-weight-bold;
+}
+
+.form-check-label,
+.form-check-inline {
+  font-weight: $font-weight-normal;
+}
+
+// Inline code and preformatted text had a background in Bootstrap 3.
+code {
+  padding: 2px 4px;
+  background-color: #f9f2f4;
+  border-radius: $border-radius;
+}
+
+pre {
+  padding: 8.5px;
+  margin-bottom: $paragraph-margin-bottom;
+  color: $body-color;
+  word-break: break-all;
+  word-wrap: break-word;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: $border-radius;
+
+  code {
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+// Buttons
+//
+// Bootstrap 3's `.btn-default` was white with a gray border,
+// whereas Bootstrap 4's `.btn-light` is light gray without a visible border.
+.btn-light {
+  @include button-variant(#fff, #ccc, #e6e6e6, #adadad, #e6e6e6, #adadad);
 }
 
 // Extra small buttons (`.btn-xs` was removed in Bootstrap 4).
@@ -30,11 +109,17 @@ $card-margin-bottom: $spacer !default;
   margin-bottom: $card-margin-bottom;
 }
 
+// The body of a panel had more padding than its heading.
+$card-body-padding: 15px !default;
+.card-body {
+  padding: $card-body-padding;
+}
+
 // Panels had a dedicated heading style for the title inside the header.
 .card-header > .card-title {
   margin-top: 0;
   margin-bottom: 0;
-  font-size: $font-size-base * 1.125;
+  font-size: 1rem;
   color: inherit;
 }
 
@@ -60,11 +145,15 @@ $card-margin-bottom: $spacer !default;
                         color-yiq(theme-color("primary")));
 }
 
-@each $color in (secondary, success, info, warning, danger) {
-  .card-#{$color} {
-    @include card-variant(theme-color-level($color, $alert-bg-level),
-                          theme-color-level($color, $alert-border-level),
-                          theme-color-level($color, $alert-color-level));
+.card-secondary {
+  @include card-variant(theme-color-level(secondary, $alert-bg-level),
+                        theme-color-level(secondary, $alert-border-level),
+                        theme-color-level(secondary, $alert-color-level));
+}
+
+@each $state, $colors in $bs3-states {
+  .card-#{$state} {
+    @include card-variant(map-get($colors, bg), map-get($colors, border), map-get($colors, text));
   }
 }
 
@@ -87,12 +176,12 @@ $list-group-margin-bottom: 20px !default;
 // Those have no warning state
 // and require the feedback to be a sibling of the control,
 // so we keep the Bootstrap 3 classes and port their styling.
-$state-success-text: #3c763d !default;
-$state-success-bg: #dff0d8 !default;
-$state-warning-text: #8a6d3b !default;
-$state-warning-bg: #fcf8e3 !default;
-$state-danger-text: #a94442 !default;
-$state-danger-bg: #f2dede !default;
+$state-success-text: map-get(map-get($bs3-states, success), text) !default;
+$state-success-bg: map-get(map-get($bs3-states, success), bg) !default;
+$state-warning-text: map-get(map-get($bs3-states, warning), text) !default;
+$state-warning-bg: map-get(map-get($bs3-states, warning), bg) !default;
+$state-danger-text: map-get(map-get($bs3-states, danger), text) !default;
+$state-danger-bg: map-get(map-get($bs3-states, danger), bg) !default;
 
 @mixin form-group-validation($text-color, $border-color, $background-color) {
   .form-text,
