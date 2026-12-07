@@ -986,7 +986,7 @@
         {{ util.href(
             cdedblink("event/show_free_texts", {'edit': key}), label=label, icon="pen", anid=key + '-edit',
             aclass="btn btn-warning" + (" btn-xs" if small else " btn-sm") + (" float-end" if pull_right else ""),
-            attributes=('style="color: #fff;' + ('' if display else 'display: none;') + '"')|s) }}
+            attributes=('' if display else 'style="display: none;"')|s) }}
     {% endif %}
 {% endmacro %}
 
