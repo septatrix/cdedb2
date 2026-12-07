@@ -1207,12 +1207,12 @@ mailto:
         {% if prev %}
             {{ util.href(cdedblink(page_name, {entity_id: prev["id"]}),
                          '<span aria-hidden="true">&larr;</span> '|s + gettext("Previous"), title=prev[title_attr],
-                         aclass="btn btn-link border rounded-pill bg-white") }}
+                         aclass="btn btn-link border rounded-pill bg-body") }}
         {% endif %}
         {% if next %}
             {{ util.href(cdedblink(page_name, {entity_id: next["id"]}),
                          gettext("Next") + ' <span aria-hidden="true">&rarr;</span>'|s, title=next[title_attr],
-                         aclass="btn btn-link border rounded-pill bg-white ms-auto") }}
+                         aclass="btn btn-link border rounded-pill bg-body ms-auto") }}
         {% endif %}
     </nav>
 {% endmacro %}

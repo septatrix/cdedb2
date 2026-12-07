@@ -1,5 +1,19 @@
 // Additional components and compatibility styles which are not part of Bootstrap 5.
 
+// Color modes
+//
+// Colors of Bootstrap 3 without a counterpart in Bootstrap's color modes.
+:root,
+[data-bs-theme=light] {
+  --cdedb-border-color-strong: #ccc;
+  --cdedb-code-bg: #f9f2f4;
+}
+
+[data-bs-theme=dark] {
+  --cdedb-border-color-strong: #{$gray-600};
+  --cdedb-code-bg: var(--#{$prefix}tertiary-bg);
+}
+
 // Typography
 //
 // Bootstrap 3 had top margins on headings, Bootstrap 5 does not.
@@ -16,7 +30,7 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   small, .small {
     font-weight: $font-weight-normal;
     line-height: 1;
-    color: $gray-600;
+    color: var(--#{$prefix}secondary-color);
   }
 }
 
@@ -63,18 +77,18 @@ label {
 // Inline code and preformatted text had a background in Bootstrap 3.
 code {
   padding: 2px 4px;
-  background-color: #f9f2f4;
+  background-color: var(--cdedb-code-bg);
   border-radius: $border-radius;
 }
 
 pre {
   padding: 8.5px;
   margin-bottom: $paragraph-margin-bottom;
-  color: $body-color;
+  color: var(--#{$prefix}body-color);
   word-break: break-all;
   word-wrap: break-word;
-  background-color: #f5f5f5;
-  border: 1px solid #ccc;
+  background-color: var(--#{$prefix}tertiary-bg);
+  border: 1px solid var(--cdedb-border-color-strong);
   border-radius: $border-radius;
 
   code {
@@ -122,6 +136,20 @@ $form-group-margin-bottom: .375rem !default;  // 6px
     $active-background: #e6e6e6,
     $active-border: #adadad,
     $active-color: $body-color
+  );
+}
+
+[data-bs-theme=dark] .btn-light {
+  @include button-variant(
+    $background: $gray-800,
+    $border: $gray-600,
+    $color: $body-color-dark,
+    $hover-background: $gray-700,
+    $hover-border: $gray-500,
+    $hover-color: $body-color-dark,
+    $active-background: $gray-700,
+    $active-border: $gray-500,
+    $active-color: $body-color-dark
   );
 }
 
@@ -200,6 +228,18 @@ $list-group-margin-bottom: 20px !default;
   margin-bottom: 0;
 }
 
+// In the dark mode, Bootstrap inverts the colors of active contextual items,
+// which makes them glaringly bright.
+[data-bs-theme=dark] {
+  @each $state in (primary, secondary, success, info, warning, danger) {
+    .list-group-item-#{$state}.active {
+      --#{$prefix}list-group-active-color: var(--#{$prefix}emphasis-color);
+      --#{$prefix}list-group-active-bg: var(--#{$prefix}#{$state}-border-subtle);
+      --#{$prefix}list-group-active-border-color: var(--#{$prefix}#{$state}-border-subtle);
+    }
+  }
+}
+
 // Validation states
 //
 // Bootstrap 4 replaced `.has-success`, `.has-warning` and `.has-error`
@@ -207,42 +247,47 @@ $list-group-margin-bottom: 20px !default;
 // Those have no warning state
 // and require the feedback to be a sibling of the control,
 // so we keep the Bootstrap 3 classes and port their styling.
-@mixin form-group-validation($text-color, $border-color, $background-color) {
+@mixin form-group-validation($state, $text-color) {
   .form-text,
   .col-form-label,
   .form-check,
   label {
-    color: $text-color;
+    color: var(--#{$prefix}#{$state}-text-emphasis);
   }
 
   .form-control,
   .form-select {
-    border-color: $border-color;
+    border-color: var(--#{$prefix}#{$state}-text-emphasis);
     box-shadow: inset 0 1px 1px rgba($black, .075);
 
     &:focus {
-      border-color: darken($border-color, 10%);
-      box-shadow: inset 0 1px 1px rgba($black, .075), 0 0 6px lighten($border-color, 20%);
+      border-color: darken($text-color, 10%);
+      box-shadow: inset 0 1px 1px rgba($black, .075), 0 0 6px lighten($text-color, 20%);
+
+      [data-bs-theme=dark] & {
+        border-color: var(--#{$prefix}#{$state}-text-emphasis);
+        box-shadow: 0 0 6px var(--#{$prefix}#{$state}-border-subtle);
+      }
     }
   }
 
   .input-group-text {
-    color: $text-color;
-    background-color: $background-color;
-    border-color: $border-color;
+    color: var(--#{$prefix}#{$state}-text-emphasis);
+    background-color: var(--#{$prefix}#{$state}-bg-subtle);
+    border-color: var(--#{$prefix}#{$state}-text-emphasis);
   }
 }
 
 .has-success {
-  @include form-group-validation($success-text-emphasis, $success-text-emphasis, $success-bg-subtle);
+  @include form-group-validation(success, $success-text-emphasis);
 }
 
 .has-warning {
-  @include form-group-validation($warning-text-emphasis, $warning-text-emphasis, $warning-bg-subtle);
+  @include form-group-validation(warning, $warning-text-emphasis);
 }
 
 .has-error {
-  @include form-group-validation($danger-text-emphasis, $danger-text-emphasis, $danger-bg-subtle);
+  @include form-group-validation(danger, $danger-text-emphasis);
 }
 
 // Contextual alert classes are also used on their own,

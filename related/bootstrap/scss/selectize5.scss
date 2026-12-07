@@ -1,5 +1,10 @@
 // Selectize theme for Bootstrap 5, compiled with our Bootstrap variables.
 @import "variables5";
+
+// Use the colors of the current color mode, see `_components5.scss`.
+// Most colors of the dark mode are set below,
+// as selectize computes other colors from them.
+$select-color-dropdown-border-top: var(--bs-border-color);
 @import "@selectize/selectize/dist/scss/selectize.bootstrap5";
 
 // Bootstrap's reboot does not hide the cancel button of search inputs,
@@ -7,4 +12,45 @@
 // Within selectize it reserves room and clips the auto-sized placeholder.
 .selectize-input > input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
+}
+
+[data-bs-theme=dark] {
+  .selectize-input,
+  .selectize-input.full,
+  .selectize-control.single .selectize-input.input-active,
+  .selectize-control .selectize-input.disabled,
+  .selectize-dropdown,
+  .selectize-dropdown.form-control,
+  .selectize-dropdown .optgroup-header {
+    background-color: var(--bs-body-bg);
+  }
+
+  .selectize-dropdown,
+  .selectize-dropdown-header {
+    border-color: var(--bs-border-color);
+  }
+
+  .selectize-dropdown-header {
+    background-color: var(--bs-tertiary-bg);
+  }
+
+  .selectize-control,
+  .selectize-input,
+  .selectize-input input,
+  .selectize-dropdown {
+    color: var(--bs-body-color);
+  }
+
+  .selectize-control.multi .selectize-input > div {
+    color: var(--bs-body-color);
+    background: var(--bs-secondary-bg);
+  }
+
+  .selectize-control.single .selectize-input::after {
+    border-top-color: var(--bs-body-color);
+  }
+
+  .selectize-control.single .selectize-input.dropdown-active::after {
+    border-bottom-color: var(--bs-body-color);
+  }
 }
