@@ -14,8 +14,7 @@
 {% endblock %}
 {% block content %}
     {% if ballots %}
-        <form action="{{ cdedblink("assembly/reschedule_ballots") }}" method="POST" id="rescheduleballotsform"
-              class="form-horizontal">
+        <form action="{{ cdedblink("assembly/reschedule_ballots") }}" method="POST" id="rescheduleballotsform">
             {{ util.anti_csrf_token('assembly/reschedule_ballots') }}
 
             <h4 class="heading-underline">{{ gettext("Ballot Selection") }}</h4>

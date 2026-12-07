@@ -48,7 +48,7 @@
     {% if 'fee' in ambience %}
 
         <form action="{{ cdedblink('event/personalized_fee_multiset') }}" method="POST"
-              id="personalizedfeemultisetform" class="form-horizontal protect">
+              id="personalizedfeemultisetform" class="protect">
             <p class="text-info">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}
@@ -88,7 +88,7 @@
         </script>
     {% else %}
         <form action="{{ cdedblink('event/personalized_fee_multiset_form') }}" method="GET"
-              id="selectpersonalizedfeeform" class="form-horizontal">
+              id="selectpersonalizedfeeform">
             <p class="text-info">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}

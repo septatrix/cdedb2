@@ -52,7 +52,7 @@
         {% endtrans %}
     </p>
     {% if ordered %}
-        <form action="{{ cdedblink('event/field_multiset') }}" method="POST" id="fieldform" class="form-horizontal protect">
+        <form action="{{ cdedblink('event/field_multiset') }}" method="POST" id="fieldform" class="protect">
             <p class="multiset-explanation text-info" style="display: none;">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}

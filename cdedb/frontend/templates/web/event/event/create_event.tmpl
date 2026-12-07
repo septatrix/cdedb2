@@ -14,7 +14,7 @@
 {{ util.breadcrumb_link(cdedblink("event/create_event"), gettext("Create Event"), active=True) }}
 {% endblock %}
 {% block content %}
-    <form action="{{ cdedblink('event/create_event') }}" method="POST" id="createeventform" class="form-horizontal protect">
+    <form action="{{ cdedblink('event/create_event') }}" method="POST" id="createeventform" class="protect">
         {{ util.anti_csrf_token('event/create_event') }}
 
         <h4 class="heading-underline">{% trans %}Event Meta Data{% endtrans %}</h4>

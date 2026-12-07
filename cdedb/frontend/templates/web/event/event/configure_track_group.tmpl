@@ -45,7 +45,7 @@
     {% else %}
         {% set action = 'event/add_track_group' %}
     {% endif %}
-    <form action="{{ cdedblink(action) }}" method="POST" id="configuretrackgroupform" class="form-horizontal">
+    <form action="{{ cdedblink(action) }}" method="POST" id="configuretrackgroupform">
         {{ util.anti_csrf_token(action) }}
         {{ util.form_input_text(name="title", label=gettext("Title"), info=gettext("For course choice sync groups, this will be shown during registration.")) }}
         {{ util.form_input_text(name="shortname", label=gettext("Shortname"),

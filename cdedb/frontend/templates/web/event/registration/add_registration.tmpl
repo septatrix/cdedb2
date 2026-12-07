@@ -35,7 +35,7 @@
 {% endblock %}
 {% block content %}
     <form action="{{ cdedblink('event/add_registration') }}" method="POST" id="addregistrationform"
-          class="form-horizontal protect">
+          class="protect">
         {{ util.anti_csrf_token('event/add_registration') }}
         <h3 class="heading-underline">{% trans %}Personal Information{% endtrans %}</h3>
         {{ util.form_input_text(type="search", name="persona.persona_id", label=gettext("CdEDB-ID"), anid="input-persona-persona_id",

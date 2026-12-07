@@ -16,7 +16,7 @@
         Direct Debit is only available for Accounts within the Single Euro Payments Area (SEPA).
     {% endtrans %}
     <form action="{{ cdedblink('cde/lastschrift_subscription_form') }}" method="GET"
-          id="filllastschriftform" class="form-horizontal">
+          id="filllastschriftform">
 
         <h4 class="heading-underline">{% trans %}Personal Information{% endtrans %}</h4>
         {{ util.form_input_static(name="full_name", label=gettext("Member"),

@@ -4,7 +4,7 @@
 
 {% macro create_user(realm) %}
     <form action="{{ cdedblink('{}/create_user'.format(realm)) }}" method="POST" id="newuserform"
-      class="form-horizontal protect">
+      class="protect">
         {{ util.anti_csrf_token('{}/create_user'.format(realm)) }}
         <h4 class="heading-underline">{{ gettext("Personal Information") }}</h4>
         {{ util.form_input_text(name="title", label=gettext("Title_[[of a persona]]")) }}
@@ -296,7 +296,7 @@
                     <div class="col-sm-6">
                         <h4 class="filter-title">
                             {{ util.make_icon('search') }} {% trans %}Search{% endtrans %}</h4>
-                        <div class="">
+                        <div>
                             {{ util.input_submit(label=gettext("Search"), icon="search") }}
                             <div class="btn-group">
                                 {{ util.input_submit(label=gettext("CSV file"), value="csv", name="download", icon="download",

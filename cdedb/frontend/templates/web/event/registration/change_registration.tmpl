@@ -36,7 +36,7 @@
 
 {% block content %}
     <form action="{{ cdedblink('event/change_registration') }}" method="POST" id="changeregistrationform" autocomplete="off"
-          class="form-horizontal protect">
+          class="protect">
         {{ util.anti_csrf_token('event/change_registration') }}
 
         <h3 class="heading-underline">{% trans %}Personal Information{% endtrans %}</h3>

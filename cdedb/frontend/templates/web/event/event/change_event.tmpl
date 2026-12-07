@@ -30,7 +30,7 @@
         {% endif %}
     </div>
 
-    <form action="{{ cdedblink('event/change_event') }}" method="POST" id="changeeventform" class="form-horizontal protect">
+    <form action="{{ cdedblink('event/change_event') }}" method="POST" id="changeeventform" class="protect">
         {{ util.anti_csrf_token('event/change_event') }}
 
         <h4 class="heading-underline">{% trans %}Event Meta Data{% endtrans %}</h4>

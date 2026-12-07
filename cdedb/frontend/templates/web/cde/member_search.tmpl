@@ -73,7 +73,7 @@
         {% endif %}
     {% endif %}
 
-    <form action="{{ cdedblink('cde/member_search') }}" method="GET" id="membersearchform" class="form-horizontal">
+    <form action="{{ cdedblink('cde/member_search') }}" method="GET" id="membersearchform">
         {{ util.input_hidden(name="is_search", value=True) }}
         <div class="card card-primary mosp">
             <div class="card-header">

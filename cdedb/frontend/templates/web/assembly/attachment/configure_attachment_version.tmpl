@@ -50,7 +50,7 @@
 
 {% block content %}
     <form action="{{ cdedblink(submit_endpoint) }}" method="POST" enctype="multipart/form-data"
-            id="configureattachmentversionform" class="form-horizontal">
+            id="configureattachmentversionform">
         {{ util.anti_csrf_token(submit_endpoint) }}
         {{ util.form_input_text(name="title", label=gettext("Label")) }}
         {{ util.form_input_text(name="authors", label=gettext("Authors")) }}

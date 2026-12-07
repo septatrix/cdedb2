@@ -27,7 +27,7 @@
             button=generic.edit_free_text_button(key, display=(edit != key))) %}
         {# Form is hidden unless edit matches. #}
         <form action="{{ cdedblink('event/change_free_text') }}" method="POST"
-                id="changefreetextform-{{ key }}" class="form-horizontal freetextform protect"
+                id="changefreetextform-{{ key }}" class="freetextform protect"
                 {% if edit != key %}style="display: none;"{% endif %}>
             {{ util.input_hidden('free_text_key', key) }}
             {{ util.anti_csrf_token('event/change_free_text') }}

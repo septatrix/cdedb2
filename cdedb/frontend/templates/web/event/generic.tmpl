@@ -225,7 +225,7 @@
                     readonly=row.readonly or is_locked, defaultvalue=row.default_value if not (row.readonly or is_locked) else ""
                 ) }}
         {% else %}
-            <dl class="">
+            <dl>
                 <dt title="{{ row.label }}">{{ row.label }}</dt>
                 <dd>
                     {{ display_field(row.field, (registration['fields'] or {}).get(row.field.field_name)) }}
@@ -994,7 +994,7 @@
 {% macro filter_violations(endpoint, resultsid, filter_severity=True, filter_event=True, event_options=[]) %}
 
     {% call util.bootstrap_panel(gettext("Filter"), aclass="card-primary", icon="filter") %}
-        <form action="{{ cdedblink(endpoint) }}" method="GET" id="filterconstraintsform" class="form-horizontal">
+        <form action="{{ cdedblink(endpoint) }}" method="GET" id="filterconstraintsform">
             {% if filter_severity %}
                 {{ util.form_input_select(name="min_severity", label=gettext("Minimum Inconsistency Severity"),
                                           anid="filter-min-severity", defaultvalue=min_severity,

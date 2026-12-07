@@ -35,8 +35,7 @@
                     They will gain access to the respective Sites and they may gain additional User-Attributes.
                 {% endtrans %}
             </p>
-            <form action="{{ cdedblink('core/promote_user_form') }}" method="GET" id="realmselectionform"
-                    class="form-horizontal">
+            <form action="{{ cdedblink('core/promote_user_form') }}" method="GET" id="realmselectionform">
                 {{ util.form_input_static(gettext("User"), value=persona|persona_name, small=True) }}
                 {{ util.form_input_checkboxes(
                         name="target_realm", entries=missing_realms|enum_entries(processing=gettext),
@@ -46,8 +45,7 @@
 
         {% else %}
 
-            <form action="{{ cdedblink('core/promote_user') }}" method="POST" id="promotionform"
-                    class="form-horizontal">
+            <form action="{{ cdedblink('core/promote_user') }}" method="POST" id="promotionform">
                 {{ util.anti_csrf_token('core/promote_user') }}
                 {{ util.form_input_static(gettext("User"), value=persona|persona_name) }}
                 {{ util.form_input_static(gettext("New Realm"), value=gettext(target_realm|string)) }}

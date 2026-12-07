@@ -56,7 +56,7 @@
 {% block content %}
     {% if preview %}
         {{ button_par() }}
-        <div class="form-horizontal" id="questionnaireform">
+        <div id="questionnaireform">
     {% else %}
         {% if is_privileged_for("event/configure_questionnaire") %}
             <div class="p button-par">
@@ -65,8 +65,7 @@
                         aclass="btn btn-info btn-sm", icon=kind.get_preview_icon()) }}
             </div>
         {% endif %}
-        <form action="{{ cdedblink('event/additional_questionnaire') }}" method="POST" id="questionnaireform"
-              class="form-horizontal">
+        <form action="{{ cdedblink('event/additional_questionnaire') }}" method="POST" id="questionnaireform">
             {{ util.anti_csrf_token('event/additional_questionnaire') }}
     {% endif %}
     {% for entry in questionnaire %}

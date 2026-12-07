@@ -101,7 +101,7 @@
         {% endif %}
     {% endif %}
 
-    <form action="{{ cdedblink('core/complaint_index') }}" method="GET" id="complaintsearchform" class="form-horizontal">
+    <form action="{{ cdedblink('core/complaint_index') }}" method="GET" id="complaintsearchform">
         {{ util.input_hidden(name="is_search", value=True) }}
         <div class="card card-primary mosp">
             <div class="card-header">

@@ -19,8 +19,7 @@
         <div class="col-md-6" id="member-quick-search">
             {% call util.bootstrap_panel(title=gettext("CdE-Member Quick-Search"), icon='search', aclass="card-primary") %}
                 {% if "searchable" in user.roles %}
-                    <form action="{{ cdedblink('cde/member_search') }}" method="GET" id="membersearchform"
-                            class="form-horizontal">
+                    <form action="{{ cdedblink('cde/member_search') }}" method="GET" id="membersearchform">
                         {{ util.input_hidden(name="is_search", value=True) }}
                         <p>
                             {{ util.input_text(type="search", name="qval_fulltext", arialabel=gettext("Search item")) }}

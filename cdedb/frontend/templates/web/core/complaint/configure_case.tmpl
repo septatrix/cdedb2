@@ -33,7 +33,7 @@
     {% endif %}
 {% endblock %}
 {% block content %}
-    <form action="{{ cdedblink(action_target) }}" method="POST" id="configurecaseform" class="form-horizontal protect">
+    <form action="{{ cdedblink(action_target) }}" method="POST" id="configurecaseform" class="protect">
         {{ util.anti_csrf_token(action_target) }}
 
         <h3 class="heading-underline">{% trans %}Metadata{% endtrans %}</h3>

@@ -27,7 +27,7 @@
 
 {% block content %}
     <form action="{{ cdedblink('event/amend_registration') }}" method="POST" id="amendregistrationform"
-          class="form-horizontal protect">
+          class="protect">
         {{ util.anti_csrf_token('event/amend_registration') }}
 
         <div id="registrationquestionnaire">

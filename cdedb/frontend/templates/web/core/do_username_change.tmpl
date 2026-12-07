@@ -13,8 +13,7 @@
         {% endtrans %}
     </p>
 
-    <form action="{{ cdedblink('core/do_username_change') }}" method="POST" id="usernamechangeform"
-          class="form-horizontal">
+    <form action="{{ cdedblink('core/do_username_change') }}" method="POST" id="usernamechangeform">
         {{ util.anti_csrf_token('core/do_username_change') }}
         {{ util.input_hidden(name="new_username") }}
         {{ util.form_input_text(name="password", type="password", label=gettext("Password"),

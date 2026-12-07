@@ -19,8 +19,7 @@
         {% endtrans %}
     </p>
 
-    <form action="{{ cdedblink('core/send_username_change_link') }}" method="GET" id="usernamechangeform"
-            class="form-horizontal">
+    <form action="{{ cdedblink('core/send_username_change_link') }}" method="GET" id="usernamechangeform">
         {{ util.form_input_text(name="new_username", label=gettext("New Email Address"), type="email",
                                 autocomplete="email") }}
         {{ util.form_input_submit(label=gettext("Send verification mail")) }}

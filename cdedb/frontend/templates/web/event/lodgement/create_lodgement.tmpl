@@ -24,7 +24,7 @@
 {% endblock %}
 {% block content %}
     <form action="{{ cdedblink('event/create_lodgement') }}" method="POST" id="createlodgementform"
-          class="form-horizontal protect">
+          class="protect">
         {{ util.anti_csrf_token('event/create_lodgement') }}
         <h3 class="heading-underline">{% trans %}Lodgement{% endtrans %}</h3>
         {{ util.form_input_text(name="title", label=gettext("Title_[[name of an entity]]")) }}

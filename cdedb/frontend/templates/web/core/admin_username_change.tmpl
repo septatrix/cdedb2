@@ -16,8 +16,7 @@
 {% endblock %}
 
 {% block content %}
-    <form action="{{ cdedblink('core/admin_username_change') }}" method="POST" id="usernamechangeform"
-            class="form-horizontal">
+    <form action="{{ cdedblink('core/admin_username_change') }}" method="POST" id="usernamechangeform">
         {{ util.anti_csrf_token('core/admin_username_change') }}
         {{ util.form_input_static(label=gettext("User"), value=data|persona_name) }}
         {{ util.form_input_static(label=gettext("Old Email Address"), value=data['username']) }}

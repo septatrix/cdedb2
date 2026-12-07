@@ -45,7 +45,7 @@
     {% else %}
         {% set action = 'event/add_part_group' %}
     {% endif %}
-    <form action="{{ cdedblink(action) }}" method="POST" id="configurepartgroupform" class="form-horizontal">
+    <form action="{{ cdedblink(action) }}" method="POST" id="configurepartgroupform">
         {{ util.anti_csrf_token(action) }}
         {{ util.form_input_text(name="title", label=gettext("Title")) }}
         {{ util.form_input_text(name="shortname", label=gettext("Shortname")) }}

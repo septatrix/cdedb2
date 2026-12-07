@@ -77,7 +77,7 @@
         {% endtrans %}
     </p>
 
-    <form action="{{ cdedblink('event/lodgement_wishes_graph') }}" method="GET" id="settingsform" class="form-horizontal">
+    <form action="{{ cdedblink('event/lodgement_wishes_graph') }}" method="GET" id="settingsform">
         {% if ambience['event']['parts']|length > 1 %}
             {{ util.form_input_select('part_id', ambience['event']['parts']|entries('id', 'title'),
                                       gettext("Event Parts"), nulloption=gettext("— All Parts —"))}}

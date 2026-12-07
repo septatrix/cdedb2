@@ -53,7 +53,7 @@
             <dd>{{ reference_text }}</dd>
         </dl>
     </div>
-    <form action="{{ cdedblink("event/event_payment") }}" class="form-horizontal d-print-none">
+    <form action="{{ cdedblink("event/event_payment") }}" class="d-print-none">
         {{ util.form_input_text("reference", gettext("Reference"), small=True) }}
         {{ util.form_input_text("amount", gettext("Amount"), small=True, addon="€", type="number",
                 attributes='min="0" step="0.01"'|s, placeholder="",

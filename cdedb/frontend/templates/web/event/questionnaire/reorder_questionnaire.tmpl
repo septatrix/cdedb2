@@ -269,7 +269,7 @@
     {% endfor %}
 
     <form action="{{ cdedblink('event/reorder_questionnaire') }}" method="POST"
-          id="reorderquestionnaireform" class="form-horizontal protect">
+          id="reorderquestionnaireform" class="protect">
         {{ util.anti_csrf_token('event/reorder_questionnaire') }}
         {% call generic.tabs("usages", nav_tabs.values()) %}
             {{ util.input_hidden("nav_tab_active", aclass="no-protect") }}

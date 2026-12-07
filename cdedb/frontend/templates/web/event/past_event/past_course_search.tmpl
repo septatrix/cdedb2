@@ -50,7 +50,7 @@
         {% endif %}
     {% endif %}
 
-    <form action="{{ cdedblink('event/past_course_search') }}" method="GET" id="coursesearchform" class="form-horizontal">
+    <form action="{{ cdedblink('event/past_course_search') }}" method="GET" id="coursesearchform">
         {{ util.input_hidden(name="is_search", value=True) }}
         <div class="card card-primary mosp">
             <div class="card-header">

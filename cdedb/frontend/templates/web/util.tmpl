@@ -382,9 +382,9 @@
    * date etc.: input_text(..., type="date")
    * radio: input_checkbox(..., radio=True)
 
-   The form_input_* wraps the specific input macro and adds some divs, label and error output. These macros are meant to
-   be used inside an form.form-horizontal. (If you want to use it in a non-horizontal form, you may pass the
-   horizontal=False parameter.)
+   The form_input_* wraps the specific input macro and adds some divs, label and error output. By default, these
+   macros render a horizontal layout, with the label and the input next to each other in a grid row. (If you want to
+   use them in a non-horizontal form, you may pass the horizontal=False parameter.)
 
    Note that the readonly parameter of these macros sets the disabled flag. The HTML readonly attribute should only be
    used for purely cosmetical changes, admin views in particular. Furthermore, it is not supported for all input types,

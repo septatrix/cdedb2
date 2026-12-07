@@ -41,7 +41,7 @@
 
 {% block content %}
     {% set target = 'event/change_course' if 'course' in ambience else 'event/create_course' %}
-    <form action="{{ cdedblink(target) }}" method="POST" id="configurecourseform" class="form-horizontal protect">
+    <form action="{{ cdedblink(target) }}" method="POST" id="configurecourseform" class="protect">
         {{ util.anti_csrf_token(target) }}
         {{ util.h(n_("Meta"), level=3, underline=True) }}
         {{ util.form_input_text(name="nr", label=gettext("Coursenumber")) }}

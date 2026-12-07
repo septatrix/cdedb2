@@ -40,7 +40,7 @@
 {% endblock %}
 {% block content %}
 
-    <form action="{{ cdedblink(action_target) }}" method="POST" id="configureassemblyform" class="form-horizontal protect">
+    <form action="{{ cdedblink(action_target) }}" method="POST" id="configureassemblyform" class="protect">
         {{ util.anti_csrf_token(action_target) }}
 
         {# Data field definitions. #}

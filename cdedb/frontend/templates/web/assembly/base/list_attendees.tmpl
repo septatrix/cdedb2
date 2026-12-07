@@ -77,7 +77,7 @@
                     A download TeX-Snipped to generate a participant list in the protocol.
                 {% endtrans %}
             </p>
-            <form action="{{ cdedblink('assembly/download_list_attendees') }}" method="GET" id="downloadattendeesform" class="form-horizontal">
+            <form action="{{ cdedblink('assembly/download_list_attendees') }}" method="GET" id="downloadattendeesform">
                 {{ util.form_input_text(name='cutoff', label=gettext("Cutoff"), type='datetime-local', small=False) }}
                 {{ util.form_input_submit(label=gettext("TeX-List"), icon="download", aclass="btn btn-light btn-sm", small=False) }}
             </form>

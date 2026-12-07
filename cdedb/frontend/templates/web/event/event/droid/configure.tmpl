@@ -51,7 +51,7 @@
             {% endtrans %}
         </p>
     {% endif %}
-    <form action="{{ cdedblink(action) }}" method="POST" id="configureorgatokenform" class="form-horizontal">
+    <form action="{{ cdedblink(action) }}" method="POST" id="configureorgatokenform">
         {{ util.anti_csrf_token(action) }}
         {{ util.form_input_text(name="title", label=gettext("Title")) }}
         {{ util.form_input_textarea(name="notes", label=gettext("Notes")) }}

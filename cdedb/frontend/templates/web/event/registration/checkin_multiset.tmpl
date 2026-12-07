@@ -35,7 +35,7 @@
             <div class="{{ 'col-sm-6' if twocolumn else 'col-sm-12' }}">
                 {{ util.h(gettext("Check out"), underline=True) }}
                 <form action="{{ cdedblink('event/checkin_multiset') }}" method="POST" id="checkoutform"
-                      class="form-horizontal protect">
+                      class="protect">
                     {{ util.anti_csrf_token('event/checkin_multiset') }}
                     <p>
                         {% trans %}
@@ -108,7 +108,7 @@
             <div class="{{ 'col-sm-6' if twocolumn else 'col-sm-12' }}">
                 {{ util.h(gettext("Check in"), underline=True) }}
                 <form action="{{ cdedblink('event/checkin_multiset') }}" method="POST" id="checkinform"
-                      class="form-horizontal protect">
+                      class="protect">
                     {{ util.anti_csrf_token('event/checkin_multiset') }}
                     <p>
                         {% trans %}

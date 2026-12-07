@@ -17,7 +17,7 @@
 {# Classical voting: Voting form #}
 {% macro show_classical_voting() -%}
     {{ util.h(n_("Ballot")) }}
-    <form action="{{ cdedblink('assembly/vote') }}" method="POST" id="voteform" class="form-horizontal protect">
+    <form action="{{ cdedblink('assembly/vote') }}" method="POST" id="voteform" class="protect">
         {{ util.anti_csrf_token('assembly/vote') }}
         {{ util.form_input_checkboxes("vote", label=gettext("Options"),
                                       entries=ambience['ballot']['candidates']|keydictsort(EntitySorter.candidates)|dict_entries('shortname', 'title'),
@@ -40,7 +40,7 @@
         {% endif %}
     </script>
 
-    <div class="form-horizontal">
+    <div>
         <div class="form-group row mosp">
             <div class="col-sm-2 col-form-label text-sm-right">
                 <strong>{% trans %}Additional{% endtrans %}</strong>
@@ -242,7 +242,7 @@
         {# Text based preferential voting form #}
         <div role="tabpanel" class="tab-pane active" id="tab-textform">
             <form action="{{ cdedblink('assembly/vote') }}" method="POST" id="voteform"
-                    class="form-horizontal protect">
+                    class="protect">
                 {{ util.anti_csrf_token('assembly/vote') }}
                 {{ util.form_input_text(name="vote", label=gettext("Preferencelist"), small=True,
                                         anid='input-preferencelist') }}

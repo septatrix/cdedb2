@@ -19,8 +19,7 @@
     {% trans %}
         This restores the archived Account. It will be usable again.
     {% endtrans %}
-    <form action="{{ cdedblink('core/dearchive_persona') }}" method="POST" id="dearchivepersonaform" autocomplete="off"
-            class="form-horizontal">
+    <form action="{{ cdedblink('core/dearchive_persona') }}" method="POST" id="dearchivepersonaform" autocomplete="off">
         {{ util.anti_csrf_token('core/dearchive_persona') }}
         {{ util.form_input_static(label=gettext("Account"), value=data|persona_name) }}
         {{ util.form_input_text(name="new_username", label=gettext("Email Address"), type="email") }}

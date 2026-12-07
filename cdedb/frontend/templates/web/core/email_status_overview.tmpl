@@ -18,7 +18,7 @@
     <div class="col-md-9">
     {% call util.bootstrap_panel(title=gettext("Add defect email address"), icon='at',
                                  anid="adminshowuser-box") %}
-        <form action="{{ cdedblink('core/set_email_status') }}" method="POST" class="form-horizontal"
+        <form action="{{ cdedblink('core/set_email_status') }}" method="POST"
                 id="setemailstatusform">
             {{ util.anti_csrf_token('core/set_email_status') }}
             {{ util.form_input_text('address', gettext('Email address')) }}

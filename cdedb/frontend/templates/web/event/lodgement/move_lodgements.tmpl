@@ -22,7 +22,7 @@
                             ambience['event']['title'], 'chalkboard-teacher', gettext("Event")) }}
 {% endblock %}
 {% block content %}
-    <form action="{{ cdedblink('event/move_lodgements') }}" method="POST" id="movelodgementsform" class="form-horizontal">
+    <form action="{{ cdedblink('event/move_lodgements') }}" method="POST" id="movelodgementsform">
         {{ util.anti_csrf_token('event/move_lodgements') }}
         {{ util.form_input_static(gettext("Source Group"), value=ambience['group']['title'],
                                   info=gettext("There are {count} lodgements in this group.")|format(count=lodgements_in_group|length)) }}

@@ -23,7 +23,7 @@
 
 {% block content %}
     {% set entry_type = ambience['entry'].entry_type %}
-    <form action="{{ cdedblink("core/remove_entry") }}" method="POST" id="removeentryform" class="form-horizontal protect">
+    <form action="{{ cdedblink("core/remove_entry") }}" method="POST" id="removeentryform" class="protect">
         {% if 'entry' in ambience %}
             {{ util.input_hidden(name="id", value=ambience['entry'].id) }}
         {% endif %}

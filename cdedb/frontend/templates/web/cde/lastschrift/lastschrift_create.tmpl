@@ -38,8 +38,7 @@
 {% endblock %}
 
 {% block content %}
-    <form action="{{ cdedblink('cde/lastschrift_create') }}" method="POST" id="createlastschriftform"
-            class="form-horizontal">
+    <form action="{{ cdedblink('cde/lastschrift_create') }}" method="POST" id="createlastschriftform">
         {{ util.anti_csrf_token('cde/lastschrift_create') }}
         {% if 'persona' not in ambience %}
             {{ util.form_input_text(type="search", name="persona_id", label=gettext("CdEDB-ID"), anid="input-persona_id",

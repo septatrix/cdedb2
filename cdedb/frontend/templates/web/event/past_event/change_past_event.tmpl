@@ -18,7 +18,7 @@
 {% endblock %}
 {% block content %}
     <form action="{{ cdedblink('event/change_past_event') }}" method="POST" id="changeeventform"
-            class="form-horizontal protect">
+            class="protect">
         {{ util.anti_csrf_token('event/change_past_event') }}
         {{ util.form_input_text(name="title", label=gettext("Title_[[name of an entity]]")) }}
         {{ util.form_input_text(name="shortname", label=gettext("Shortname")) }}
