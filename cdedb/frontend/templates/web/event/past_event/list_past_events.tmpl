@@ -46,7 +46,7 @@
                     {% if user.admin_views.has(AdminViews.past_event) %}[{{ pevent.shortname }}]{% endif %}
                     {% if not values.get('institution') %}({{ pevent.institution.shortname }}){% endif %}
                     {% if user.admin_views.has(AdminViews.past_event) %}
-                        <small class="text-muted nowrap">
+                        <small class="text-muted text-nowrap">
                             {% trans count=stats[pevent.id]['courses'] %}
                                 {{ count }} Course
                             {%- pluralize count -%}

@@ -135,7 +135,7 @@
     {% if data.hasattr("foto") or show_vcard %}
         {# prevent floating of the above buttons beside the photo, which looks ugly (esp. on mobile) #}
         <div style="clear: both"></div>
-        <div class="pull-right-responsive text-right-responsive">
+        <div class="pull-right-responsive text-center text-md-end">
             {# Profile photo/avatar #}
             {% if data.hasattr("foto") %}
                 <div id="profile-foto">

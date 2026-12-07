@@ -2,7 +2,7 @@
 
 {# Print collection of status flags for a case #}
 {% macro case_status_flags(case) %}
-    <span class="nowrap text-muted" style="margin-left: .1em;">
+    <span class="text-nowrap text-muted" style="margin-left: .1em;">
         {% if case.is_confirmed %}
             {{ util.make_icon(
                 enums["ComplaintEntryType"].statement_signed.get_icon(),

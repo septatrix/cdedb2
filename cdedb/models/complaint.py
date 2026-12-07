@@ -46,9 +46,9 @@ class ComplaintEntryStatus(enum.Enum):
             self.expired_measure,
             self.revoked,
         }:
-            ret.append("strikethrough")
+            ret.append("text-decoration-line-through")
         if self == self.pending_measure:
-            ret.extend(["text-muted", "text-italic"])
+            ret.extend(["text-muted", "fst-italic"])
         return " ".join(ret)
 
     def label_styles(self) -> str:
@@ -66,7 +66,7 @@ class ComplaintEntryStatus(enum.Enum):
     def timespan_styles(self) -> str:
         ret = []
         if self == self.pending_measure:
-            ret.extend(["text-info-emphasis", "text-italic"])
+            ret.extend(["text-info-emphasis", "fst-italic"])
         return " ".join(ret)
 
     def list_group_item_styles(self) -> str:

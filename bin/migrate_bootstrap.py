@@ -23,6 +23,7 @@ Usage:
 
     bin/migrate_bootstrap.py --to 4 [--category CATEGORY ...] [--dry-run]
     bin/migrate_bootstrap.py --to 4 --report
+    bin/migrate_bootstrap.py --to 5-cleanup
 
 With `--report`, all class names found in class contexts are listed together
 with the information whether they are known to the target Bootstrap version
@@ -221,7 +222,24 @@ BS4_TO_BS5: dict[str, Mapping] = {
     },
 }
 
-MAPPINGS = {"4": BS3_TO_BS4, "5": BS4_TO_BS5}
+###########################
+# Project classes -> BS5  #
+###########################
+
+# Our own helper classes which have an equivalent utility in Bootstrap 5.
+# Use `--to 5-cleanup` after the migration to Bootstrap 5.
+BS5_CLEANUP: dict[str, Mapping] = {
+    "utilities": {
+        "nowrap": "text-nowrap",
+        "text-italic": "fst-italic",
+        "strikethrough": "text-decoration-line-through",
+        "dummy": "invisible",
+        "table-slim": "w-auto",
+        "text-right-responsive": "text-center text-md-end",
+    },
+}
+
+MAPPINGS = {"4": BS3_TO_BS4, "5": BS4_TO_BS5, "5-cleanup": BS5_CLEANUP}
 
 #: Tokens which are too generic to be replaced outside of explicit class contexts.
 AMBIGUOUS = {
@@ -522,9 +540,9 @@ def known_classes(target: str) -> set[str]:
     """Class names defined by our stylesheets (and the target Bootstrap)."""
     classes: set[str] = set()
     for css in [
-        REPO / "static" / f"bootstrap-{target}" / "css" / "bootstrap.min.css",
+        REPO / "static" / f"bootstrap-{target[0]}" / "css" / "bootstrap.min.css",
         *REPO.glob("static/*.css"),
-        REPO / "static" / "selectize" / f"selectize.bootstrap{target}.css",
+        REPO / "static" / "selectize" / f"selectize.bootstrap{target[0]}.css",
         REPO / "static" / "fontawesome" / "css" / "all.min.css",
     ]:
         if css.exists():
@@ -538,7 +556,7 @@ def main() -> int:
         "--to",
         required=True,
         choices=sorted(MAPPINGS),
-        help="target Bootstrap major version",
+        help="target Bootstrap major version, or 5-cleanup for our own helper classes",
     )
     parser.add_argument(
         "--category",

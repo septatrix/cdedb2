@@ -563,7 +563,7 @@
                                     {% set format_spec = query.get_field_format_spec(field) %}
                                     {% set text = query.spec[field].choices.get(row.get(field), row.get(field, "UNDEFINED")) %}
                                     {% if format_spec == ResultFormat.persona %}
-                                        <span class="nowrap">
+                                        <span class="text-nowrap">
                                             {{ util.href(show_user_link(user, row[field]), row[field]|cdedbid) }}
                                         </span>
                                     {% elif format_spec == ResultFormat.username %}

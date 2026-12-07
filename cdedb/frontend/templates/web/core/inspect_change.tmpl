@@ -27,7 +27,7 @@
         {% elif key == 'gender' %}
             {{- gettext(enums['Genders'](persona['gender'])|string) -}}
         {% elif key == 'id' %}
-            {{- util.href(show_user_link(user, persona['id']), persona['id']|cdedbid, aclass='nowrap') -}}
+            {{- util.href(show_user_link(user, persona['id']), persona['id']|cdedbid, aclass='text-nowrap') -}}
         {% elif key in ('is_member', 'pronouns_nametag', 'pronouns_profile', 'show_address', 'show_address2', 'show_legal_given_names') %}
             {{- util.deko_checkbox(persona[key]) -}}
         {% elif key in ('balance', 'donation') %}

@@ -90,7 +90,7 @@
         {% endif %}
 
         {% if saldos %}
-            <table class="table table-slim" id="saldo-table">
+            <table class="table w-auto" id="saldo-table">
                 <tbody>
                     {% for event_id, saldo in saldos|dictsort %}
                         <tr id="saldo-row-{{ event_id }}">
@@ -111,7 +111,7 @@
                                     </div>
                                 {% endif %}
                             </td>
-                            <td class="text-right-responsive {% if saldo > 0 %}text-success-emphasis{% else %}text-danger-emphasis{% endif %}">
+                            <td class="text-center text-md-end {% if saldo > 0 %}text-success-emphasis{% else %}text-danger-emphasis{% endif %}">
                                 <strong>
                                     {{ saldo|money(lang=lang) }}
                                 </strong>

@@ -67,7 +67,7 @@
    arialabel  A screenreader-only text to append to the icon.
               Please make sure, to provide one (or a title) for every semantically important icon in support of a11y. #}
 {% macro make_icon(icon, fixed_width=True, aclass=none, title=none, arialabel=none) -%}
-    <span class="nowrap">{#- remove whitespace -#}
+    <span class="text-nowrap">{#- remove whitespace -#}
         <span{{ dict(
             class=" ".join([
                 aclass or '',
@@ -1337,7 +1337,7 @@ mailto:
     <table class="table nosp {{ table_class }}">
         {%- for header, value in headers.items() if value %}
             <tr>
-                <th class="nowrap">
+                <th class="text-nowrap">
                     {{ header }}
                 </th>
                 <td>

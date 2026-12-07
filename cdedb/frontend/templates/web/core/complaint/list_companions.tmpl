@@ -65,6 +65,6 @@
         cdedblink("core/show_case", {'case_id': case.id}),
         gettext("Case {}")|s|format(case.id),
         readonly=not case.is_visible_for(user),
-        aclass="strikethrough" if companion_id in case.get_companions(is_active=False) else ""
+        aclass="text-decoration-line-through" if companion_id in case.get_companions(is_active=False) else ""
     ) }}
 {% endmacro %}

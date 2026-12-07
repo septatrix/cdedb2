@@ -354,7 +354,7 @@
         <tbody>
             {% for _, entry in entries|xdictsort('generation')|reverse %}
                 <tr id="generation{{ entry['generation'] }}">
-                    <td class="nowrap">{% trans %}Gen{% endtrans %} {{ entry['generation'] }}</td>
+                    <td class="text-nowrap">{% trans %}Gen{% endtrans %} {{ entry['generation'] }}</td>
                     <td>{{ entry['ctime']|datetime(lang=lang) }}</td>
                     <td>{{ gettext(entry['code']|enum(enums['PersonaChangeStati'])) }}</td>
                     <td>{{ util.persona_anchor(personas[entry['submitted_by']]) }}</td>

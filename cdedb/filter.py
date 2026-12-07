@@ -584,7 +584,7 @@ class BootstrapTableProcessor(markdown.extensions.tables.TableProcessor):
         super().run(parent, blocks)
         for table in parent.findall("table"):
             # Add bootstrap classes to markdown tables.
-            table.set("class", "table table-slim")
+            table.set("class", "table w-auto")
 
 
 class BootstrapTableExtension(markdown.extensions.tables.TableExtension):

@@ -84,9 +84,6 @@ body{
         font-weight: bold;
     }
 }
-.table-slim {
-    width: auto;
-}
 .table-layout-fixed {
     table-layout: fixed;
 }
@@ -240,9 +237,6 @@ h4.card-title, h5.card-title, h6.card-title {
     h1 small, h2 small {
         display: inline-block;
     }
-}
-.fw-bold {
-    font-weight: bold;
 }
 
 .card-condensed>.card-header {
@@ -531,23 +525,11 @@ h1.title {
     display: block;
     overflow: hidden;
 }
-.text-right-responsive {
-    text-align: center;
-}
 @media (min-width: 768px) {
     .pull-right-responsive {
         float: right;
         margin-left: 20px;
     }
-    .text-right-responsive {
-        text-align: right;
-    }
-}
-.float-end {
-    float: right;
-}
-.align-top {
-    vertical-align: top;
 }
 
 .row:has(> .float-bottomright) {
@@ -561,9 +543,6 @@ h1.title {
     bottom: 0;
 }
 
-.text-italic {
-    font-style: italic;
-}
 
 /* Hide Arrows in number fields. (https://www.w3schools.com/howto/howto_css_hide_arrow_number.asp) */
 /* Chrome, Safari, Edge, Opera */
@@ -1393,12 +1372,6 @@ tr.eventfee .eventfee-personalized {
     /* Subheading without to much space above */
     margin-top: -9px;
 }
-.nowrap {
-    white-space: nowrap;
-}
-.strikethrough {
-    text-decoration: line-through;
-}
 .link-disabled:not(.text-muted,.text-info-emphasis,.text-warning-emphasis,.text-danger-emphasis) {
     /* Make text look like a disabled link */
     color: #777;
@@ -1436,9 +1409,6 @@ tr.eventfee .eventfee-personalized {
 }
 .clickable {
     cursor: pointer;
-}
-.dummy {
-    visibility: hidden;
 }
 ul.styleless {
     list-style: none;

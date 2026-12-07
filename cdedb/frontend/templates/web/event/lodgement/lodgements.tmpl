@@ -157,7 +157,7 @@
                         <td class="text-end" id="lodge_camping_mat_capacity{{ lodgement_id }}">+ {{ lodgement['camping_mat_capacity'] }}</td>
 
                         {% if ambience['event']['parts']|length < 6 %}
-                            <td class="nowrap b-left">
+                            <td class="text-nowrap b-left">
                                 {{ util.href(cdedblink("event/change_lodgement_form", {'lodgement_id': lodgement_id}),
                                              label=none, readonly=not is_privileged_for('change_lodgement'),
                                              aclass='btn btn-xs btn-warning', icon='pen', title=gettext("Edit")) }}
