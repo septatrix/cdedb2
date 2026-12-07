@@ -421,6 +421,9 @@ ul.spaced li:last-child {
     color: #888;
     border-color: #ddd;
 }
+.navbar-toggler:hover, .navbar-toggler:focus {
+    background-color: #ddd;
+}
 .navbar-nav .btn.navbar-button {
     margin: 8px 5px;
 }
@@ -433,6 +436,7 @@ ul.spaced li:last-child {
 @media (max-width: 767px) {
     .navbar-light .navbar-nav .nav-link {
         padding: 10px 15px;
+        line-height: 18px;
     }
     .navbar-collapse {
         border-top: solid 1px #e7e7e7;
@@ -441,7 +445,15 @@ ul.spaced li:last-child {
         margin: 8px 15px;
     }
     #logoutform {
-        padding: 0 0 8px;
+        padding: 10px 0;
+        border-bottom: solid 1px #e7e7e7;
+    }
+    #logoutform .btn.navbar-button {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    .navbar-collapse > .navbar-nav + .navbar-nav {
+        margin: 8px 0;
     }
 }
 .navbar-collapse-header {
