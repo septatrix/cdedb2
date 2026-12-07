@@ -302,3 +302,23 @@ table th[class*="col-"] {
     border-color: var(--bs-alert-border-color);
   }
 }
+
+// Toggle buttons with the `.btn-check` input nested in its `.btn` label
+// (see `util.input_button_group`), instead of preceding it as a sibling,
+// which would require an explicit `for` attribute.
+.btn:has(> .btn-check:checked) {
+  color: var(--bs-btn-active-color);
+  background-color: var(--bs-btn-active-bg);
+  border-color: var(--bs-btn-active-border-color);
+}
+
+.btn:has(> .btn-check:focus-visible) {
+  border-color: var(--bs-btn-hover-border-color);
+  outline: 0;
+  box-shadow: var(--bs-btn-focus-box-shadow);
+}
+
+.btn:has(> .btn-check:disabled) {
+  pointer-events: none;
+  opacity: var(--bs-btn-disabled-opacity);
+}

@@ -581,11 +581,14 @@
 
 {# list as default value is not supported yet #}
 {% macro input_checkbox(name, label='', value=True, defaultvalue='', readonly=False, actualreadonly=False, anid=none,
-        aclass=none, inline=False, radio=False, arialabel=none, attributes='', title='', formid=none, formcheck=False) -%}
-    {#- Set formcheck if the checkbox is wrapped in a .form-check container, inline implies it. #}
+        aclass=none, inline=False, radio=False, arialabel=none, attributes='', title='', formid=none, formcheck=False,
+        labelclass=none) -%}
+    {#- Set formcheck if the checkbox is wrapped in a .form-check container, inline implies it.
+        labelclass replaces the classes of the label, e.g. to style it as a button. #}
     {% set selected = value|stringIn(values.getlist(name)) or (not name in values and value|string == defaultvalue|string) %}
     <label {{ dict(title=title)|xmlattr }}
-            {%- if inline %} class="form-check form-check-inline form-check-label"
+            {%- if labelclass %} class="{{ labelclass }}"
+            {%- elif inline %} class="form-check form-check-inline form-check-label"
             {%- elif formcheck %} class="form-check-label"{% endif %}>
         <input{{ dict(
             type="radio" if radio else "checkbox",
@@ -631,6 +634,23 @@
                     {%- if not inline %}</div>{% endif %}
                 {%- endfor %}
             </div>
+        {%- endfor %}
+    </div>
+{%- endmacro %}
+
+{% macro input_button_group(name, entries, defaultvalue='', radio=True, btnclass='btn-primary', arialabeledby=none,
+        anid=none) %}
+    {#- Checkboxes or radio buttons styled as a group of toggle buttons.
+        Each input is nested in its label, which is styled as a button. #}
+    <div{{ dict(
+        class="btn-group",
+        role="radiogroup" if radio else "group",
+        **{'aria-labelledby': arialabeledby}
+    )|xmlattr }}>
+        {%- for entry_value, entry_label in entries %}
+            {{ input_checkbox(name, entry_label, entry_value, defaultvalue, radio=radio, aclass="btn-check",
+                              labelclass="btn " + btnclass,
+                              anid=(anid + "-" + loop.index|string) if anid else none) }}
         {%- endfor %}
     </div>
 {%- endmacro %}

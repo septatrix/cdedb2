@@ -8,25 +8,6 @@
             violation_severity_to_int={},
             violation_kind_to_int={},
     ) {
-        // Turn radio groups into buttongroups.
-        // Each radio button is placed in front of its label, which is styled as a button.
-        $(this).find('.row[role=radiogroup]')
-            .addClass('btn-group')
-            .removeClass('row')
-            .each(function () {
-                let $group = $(this);
-                $group.find('label').each(function (index) {
-                    let $label = $(this);
-                    let $input = $label.find(':input');
-                    let id = $input.attr('id') || $input.attr('name') + '-btn-' + index;
-                    $input.attr('id', id).removeClass('form-check-input').addClass('btn-check');
-                    $label.attr('for', id).removeClass('form-check-label').addClass('btn btn-primary');
-                    $group.append($input, $label);
-                });
-                // Remove the now empty columns.
-                $group.children('div').remove();
-            });
-
         // Find severity filter inputs.
         let min_severity_input = $(this).find(':input[name="min_severity"]');
         let violation_kind_input = $(this).find(':input[name="violation_kind"]');

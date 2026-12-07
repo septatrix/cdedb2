@@ -1012,16 +1012,19 @@
                 <div class="row">
                     <div class="col-sm-1"></div>
                     <div class="{{ col_class }}">
-                        <label>{% trans %}Is Archived{% endtrans %}</label>
-                        {{ util.input_checkboxes("is_archived", tristate_entries, radio=true, defaultvalue="-1") }}
+                        <div class="fw-bold mb-1" id="filter-is-archived-label">{% trans %}Is Archived{% endtrans %}</div>
+                        {{ util.input_button_group("is_archived", tristate_entries, defaultvalue="-1",
+                                                   arialabeledby="filter-is-archived-label") }}
                     </div>
                     <div class="{{ col_class }}">
-                        <label>{% trans %}Is Balanced{% endtrans %}</label>
-                        {{ util.input_checkboxes("is_balanced", tristate_entries, radio=true, defaultvalue="-1") }}
+                        <div class="fw-bold mb-1" id="filter-is-balanced-label">{% trans %}Is Balanced{% endtrans %}</div>
+                        {{ util.input_button_group("is_balanced", tristate_entries, defaultvalue="-1",
+                                                   arialabeledby="filter-is-balanced-label") }}
                     </div>
                     <div class="{{ col_class }}">
-                        <label>{% trans %}Is Concluded{% endtrans %}</label>
-                        {{ util.input_checkboxes("is_concluded", tristate_entries, radio=true, defaultvalue="-1") }}
+                        <div class="fw-bold mb-1" id="filter-is-concluded-label">{% trans %}Is Concluded{% endtrans %}</div>
+                        {{ util.input_button_group("is_concluded", tristate_entries, defaultvalue="-1",
+                                                   arialabeledby="filter-is-concluded-label") }}
                     </div>
                     {{ util.input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-bottomright") }}
                 </div>
