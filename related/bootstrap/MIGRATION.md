@@ -51,7 +51,7 @@ Legend:
 | New breakpoints (`xs` < 576px, `sm` ≥ 576px, `md` ≥ 768px, `lg` ≥ 992px, `xl` ≥ 1200px) | ✅ | `$grid-breakpoints` keeps the BS3 breakpoints (`sm` ≥ 768px, `md` ≥ 992px, `lg` ≥ 1200px), so all responsive classes keep their names and meaning. Adopting the new breakpoints is left to a follow-up. |
 | Container widths | ✅ | `$container-max-widths` keeps the BS3 widths (750px, 970px, 1170px) at the BS3 breakpoints. |
 | Flex grid: every child of `.row` is a column | ✅ | Fixed the few templates that had other children. |
-| Flex grid: columns of different height no longer "pack" like floats | ❌ | E.g. on the event overview, the *Lock Event* card now always starts a new line. The previous layout depended on the height of the cards and was rather accidental. |
+| Flex grid: columns of different height no longer "pack" like floats | ✅ | The cards on the event overview use CSS columns (`.card-columns-sm` in `cdedb.css`) instead of the grid, so a card moves up into the shorter column like before. |
 | Grid column classes no longer size table cells | ✅ | Ported to `_components4.scss`. |
 | `hidden-*`/`visible-*` were removed | ✅ | Replaced by `d-*` utilities. As these use `!important`, elements toggled by jQuery's `.show()`/`.hide()` got a wrapper. |
 | `.pull-left`/`.pull-right` | ✅ | Replaced by `.float-left`/`.float-right`. |

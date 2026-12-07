@@ -187,12 +187,12 @@
         {% endif %}
     {% endif %}
 
-    <div class="row">
+    <div class="card-columns-sm">
         {% if orga_view %}
             {% set min_severity = enums['ViolationSeverity'].INFO %}
             {% set violations = constraint_violations['violations'] if constraint_violations else None %}
             {% if violations and violations.max_severity >= min_severity %}
-                <div class="col-md-6" id="constraint-violations">
+                <div id="constraint-violations">
                     {% call generic.constraint_violations_panel(violations.max_severity, link_title=True) %}
                         <ul class="slim">
                             {% for class_name, violations_ in violations.by_class.items() if violations_.max_severity >= min_severity %}
@@ -208,7 +208,7 @@
                 </div>
             {% endif %}
 
-            <div class="col-md-6" id="minor-form">
+            <div id="minor-form">
                 {% call util.bootstrap_panel(title=gettext("Minor Form"), icon='file', aclass='card-warning') %}
                     <div class="p">
                         {% if minor_form_present %}
@@ -246,7 +246,7 @@
                 {% endcall %}
             </div>
 
-            <div class="col-md-6" id="lock-event">
+            <div id="lock-event">
                 {% call util.bootstrap_panel(
                         title=gettext("Unlock Event") if ambience['event'].is_locked else gettext("Lock Event"),
                         icon='lock', aclass='card-danger') %}

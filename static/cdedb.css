@@ -515,6 +515,18 @@ h1.title {
 
 
 /* Helper classes */
+/* Cards in two columns, packed like the floating grid columns of Bootstrap 3.
+   Unlike a .row, a card moves up into the shorter column. */
+@media (min-width: 768px) {
+    .card-columns-sm {
+        column-count: 2;
+        column-gap: 30px;
+    }
+}
+.card-columns-sm > * {
+    break-inside: avoid;
+}
+
 .float-along {
     display: block;
     overflow: hidden;
