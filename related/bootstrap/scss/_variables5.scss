@@ -103,25 +103,11 @@ $form-text-margin-top: .3125rem;    // 5px
 $form-text-font-size: 1em;          // Bootstrap 3 help blocks used the base font size
 $form-check-input-width: .93em;     // 13px, the size of the native controls
 
-// Our Content-Security-Policy does not allow `data:` images,
-// which Bootstrap 5 uses for several icons.
-// We fall back to native controls instead, see `_components5.scss`.
+// We use `.has-error` et al. instead of `.is-invalid`, see `_components5.scss`.
 $enable-validation-icons: false;
-$form-select-indicator: none;
-$form-check-input-checked-bg-image: none;
-$form-check-radio-checked-bg-image: none;
-$form-check-input-indeterminate-bg-image: none;
-$form-switch-bg-image: none;
-$form-switch-focus-bg-image: none;
-$form-switch-checked-bg-image: none;
-$btn-close-bg: none;
-$navbar-light-toggler-icon-bg: none;
-$navbar-dark-toggler-icon-bg: none;
+
+$navbar-toggler-font-size: 1rem;
 $navbar-toggler-focus-width: 0;        // Highlighted with a background in cdedb.css, as in Bootstrap 3.
-$accordion-button-icon: none;
-$accordion-button-active-icon: none;
-$carousel-control-prev-icon-bg: none;
-$carousel-control-next-icon-bg: none;
 
 // Tables
 $table-cell-padding-y: .375rem;     // 6px

@@ -989,10 +989,11 @@ class AbstractFrontend(BaseApp, metaclass=abc.ABCMeta):
         response.headers.add('X-Generation-Time', str(now() - rs.begin))
 
         # Add CSP header to disallow scripts, styles, images and objects from
-        # other domains. This is part of XSS mitigation
+        # other domains. This is part of XSS mitigation.
+        # `data:` images are used by Bootstrap for icons in its stylesheet.
         csp_header_template = (
             "default-src 'self'; script-src 'unsafe-inline' 'self' https: 'nonce-{}';"
-            " style-src 'self' 'unsafe-inline'; img-src *"
+            " style-src 'self' 'unsafe-inline'; img-src * data:"
         )
         response.headers.add(
             'Content-Security-Policy', csp_header_template.format(csp_nonce)

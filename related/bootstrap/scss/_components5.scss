@@ -96,11 +96,10 @@ $form-group-margin-bottom: .375rem !default;  // 6px
   margin-bottom: $form-group-margin-bottom;
 }
 
-// Native controls
+// Check boxes and radio buttons
 //
-// Bootstrap 5 draws checkboxes, radio buttons, select arrows and close buttons
-// with SVG `data:` images, which our Content-Security-Policy blocks.
-// Therefore the native controls are used instead, like in Bootstrap 3 and 4.
+// Bootstrap 5 draws them itself, we keep the native controls of Bootstrap 3 and 4,
+// as most of our check boxes are not `.form-check-input`.
 .form-check-input {
   appearance: auto;
   background: none;
@@ -109,25 +108,6 @@ $form-group-margin-bottom: .375rem !default;  // 6px
 
   &:focus {
     box-shadow: none;
-  }
-}
-
-.form-select {
-  appearance: auto;
-  padding-right: $input-padding-x;
-}
-
-.btn-close {
-  width: auto;
-  height: auto;
-  padding: 0 .25em;
-  font-size: $font-size-base * 1.5;
-  font-weight: $font-weight-bold;
-  line-height: 1;
-  color: $black;
-
-  &::before {
-    content: "\00d7";  // ×
   }
 }
 

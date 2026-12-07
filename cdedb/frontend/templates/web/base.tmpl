@@ -121,8 +121,7 @@
                         data-bs-target="#navbar-collapse-1" aria-controls="navbar-collapse-1" aria-expanded="false"
                         id="button-navbar-toggle">
                     <span class="visually-hidden">{% trans %}Display Main Menu{% endtrans %}</span>
-                    {# Bootstrap's .navbar-toggler-icon is a data URI, which is forbidden by our CSP. #}
-                    {{ util.make_icon("bars") }}
+                    <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse show" id="navbar-collapse-1">

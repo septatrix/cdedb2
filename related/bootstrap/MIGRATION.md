@@ -120,21 +120,18 @@ The legend is the same as above.
 | Read-only inputs are no longer gray | ✅ | `.form-control[readonly]` gets the background of disabled inputs again, which is the BS3 `#eee` via `$gray-200`. |
 | The reboot does not hide the cancel button of search inputs | ✅ | Hidden within selectize, where it clipped the placeholder. |
 
-### Content Security Policy
+### Icons and the Content Security Policy
 
 Bootstrap 5 draws several icons with SVG `data:` URIs,
-which our Content-Security-Policy (`img-src`) does not allow.
-They are disabled in `_variables5.scss`
-and replaced as follows.
-Alternatively, `data:` could be allowed for `img-src`.
+so our Content-Security-Policy allows `data:` for `img-src` now.
 
 | Change | Status | Notes |
 |---|---|---|
-| Arrow of `.form-select` | ✅ | `.form-select` keeps the native appearance of the browser, as in BS3 and BS4. |
-| Check marks of `.form-check-input` | ✅ | Native appearance with `accent-color`, as in BS3 and BS4. |
+| Arrow of `.form-select` | ➖ | Bootstrap's arrow instead of the native one of the browser. |
+| Check marks of `.form-check-input` | ✅ | Native appearance with `accent-color`, as in BS3 and BS4, like our other check boxes. |
 | Validation icons in inputs | ✅ | Not shown, as in BS3 (we use `.has-error` et al. anyway). |
-| `.btn-close` | ✅ | Shows a `×` glyph like the old `.close`. |
-| Navbar toggler, accordion and carousel icons | ✅ | The navbar toggler already uses a FontAwesome icon, accordion and carousel are not used. |
+| `.btn-close` | ➖ | Bootstrap's icon instead of the `×` glyph of `.close`. |
+| Navbar toggler | ➖ | Bootstrap's icon instead of a FontAwesome icon, at the size of the old one. |
 
 ### Layout and grid
 
