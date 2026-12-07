@@ -377,12 +377,12 @@
         {% call util.bootstrap_panel(title=gettext("Default Queries"), anid="default_queries_container") %}
             {% set grouped_queries = queries if queries is mapping else {"": queries} %}
             {% for title, group_list in grouped_queries.items() %}
+            {% if grouped_queries|length > 1 %}
+                <h5{% if loop.first %} class="mt-0"{% endif %}>
+                    {{ title or gettext("Other") }}
+                </h5>
+            {% endif %}
             <div class="row">
-                {% if grouped_queries|length > 1 %}
-                    <h5 style="padding-left: 15px; {% if loop.first %}margin-top: 0; {% endif %}">
-                        {{ title or gettext("Other") }}
-                    </h5>
-                {% endif %}
                 {% set col_class = {1: "col-sm-12", 2: "col-sm-6", 3: "col-sm-4", 4: "col-sm-3"}[num_columns] %}
                 {% for list in group_list | slice(num_columns) %}
                 <div class="{{ col_class }}">

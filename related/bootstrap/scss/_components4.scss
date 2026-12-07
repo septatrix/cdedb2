@@ -131,3 +131,27 @@ $state-danger-bg: #f2dede !default;
 .has-error {
   @include form-group-validation($state-danger-text, $state-danger-text, $state-danger-bg);
 }
+
+// Table column widths
+//
+// Bootstrap 3 allowed grid column classes on table cells to set their width.
+// The flex based grid of Bootstrap 4 only sets `max-width`,
+// which has no effect on table cells.
+table td[class*="col-"],
+table th[class*="col-"] {
+  position: static;
+  max-width: none;
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+  @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
+    @for $i from 1 through $grid-columns {
+      table td.col#{$infix}-#{$i},
+      table th.col#{$infix}-#{$i} {
+        width: percentage(divide($i, $grid-columns));
+      }
+    }
+  }
+}
