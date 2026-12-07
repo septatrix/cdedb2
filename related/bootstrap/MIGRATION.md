@@ -11,6 +11,10 @@ see its mapping tables for the full list.
 
 ## Bootstrap 3 → 4
 
+The files named here are those of the Bootstrap 4 build,
+their successors are `_variables5.scss` and `_components5.scss`,
+which carry over all compensations which are still needed.
+
 Legend:
 ✅ compensated,
 ➖ partially compensated,
@@ -96,3 +100,67 @@ the reboot of BS4 no longer hides the cancel button of search inputs.
 In Chrome it reserved room inside the auto-sized selectize input
 and clipped placeholders like the one of the registration quick search,
 so it is hidden again in `scss/selectize4.scss`.
+
+## Bootstrap 4 → 5
+
+The build uses Bootstrap 5.3.
+The legend is the same as above.
+
+### Typography and colors
+
+| Change | Status | Notes |
+|---|---|---|
+| `.form-text` is rendered at 87.5% | ✅ | `$form-text-font-size`, BS3 help blocks used the base size. |
+| Check boxes and radios are sized relative to the font | ✅ | `$form-check-input-width` gives the 13px of the native controls. |
+| Contextual colors are now CSS custom properties with color modes | ✅ | `$*-text-emphasis`, `$*-bg-subtle` and `$*-border-subtle` use the BS3 state colors, so alerts, list group items and `.bg-*-subtle` look like before without extra CSS. |
+| `.text-success` et al. use the saturated brand colors | ✅ | The script maps them to `.text-*-emphasis`, which are the BS3 text colors. |
+| Links are underlined | ✅ | `$link-decoration`, only underlined on hover as before. |
+| Custom properties are prefixed with `--bs-` | ✅ | Fixed the one use in `cdedb.css`. |
+
+### Content Security Policy
+
+Bootstrap 5 draws several icons with SVG `data:` URIs,
+which our Content-Security-Policy (`img-src`) does not allow.
+They are disabled in `_variables5.scss`
+and replaced as follows.
+Alternatively, `data:` could be allowed for `img-src`.
+
+| Change | Status | Notes |
+|---|---|---|
+| Arrow of `.form-select` | ✅ | `.form-select` keeps the native appearance of the browser, as in BS3 and BS4. |
+| Check marks of `.form-check-input` | ✅ | Native appearance with `accent-color`, as in BS3 and BS4. |
+| Validation icons in inputs | ✅ | Not shown, as in BS3 (we use `.has-error` et al. anyway). |
+| `.btn-close` | ✅ | Shows a `×` glyph like the old `.close`. |
+| Navbar toggler, accordion and carousel icons | ✅ | The navbar toggler already uses a FontAwesome icon, accordion and carousel are not used. |
+
+### Layout and grid
+
+| Change | Status | Notes |
+|---|---|---|
+| New `xxl` breakpoint (≥ 1400px) | ✅ | Not added, `$grid-breakpoints` keeps the BS3 breakpoints. |
+| Every child of `.row` gets `width: 100%` and gutter padding | ✅ | The absolutely positioned filter button on the violations page needed `width: auto`. |
+| Directional utilities (`ml-*`, `float-right`, `text-left`, …) were renamed to logical ones (`ms-*`, `float-end`, `text-start`, …) | ✅ | Script. |
+| `.form-row`, `.no-gutters` | ✅ | Script, replaced by gutter utilities. |
+| `.media` | ✅ | Script, replaced by flex utilities. |
+
+### Components and JavaScript
+
+| Change | Status | Notes |
+|---|---|---|
+| Data attributes are prefixed with `data-bs-` | ✅ | Changed manually in templates and scripts. |
+| The jQuery plugins are only registered on `DOMContentLoaded` | ✅ | Scripts use the native API (`bootstrap.Tab`, `bootstrap.Modal`) instead. Bootstrap still triggers jQuery events like `shown.bs.tab`. |
+| `.form-group` was removed | ✅ | Kept as a project class with the BS3 margin, our scripts use `.closest('.form-group')`. |
+| `.form-inline` was removed | ✅ | Replaced by flex utilities in the navbar, the only use. |
+| `.custom-select` was merged into `.form-select`, plain `.form-control` no longer styles selects | ✅ | Script for `.custom-*`, the select macros in `util.tmpl` and the selects created by scripts use `.form-select` now. |
+| `.input-group-prepend`/`-append` were removed | ✅ | Their content was unwrapped manually, addons and buttons are direct children of `.input-group`. |
+| `.btn-group-toggle` and its JavaScript were removed | ✅ | The radio button groups of the violations filter now use `.btn-check` inputs in front of `.btn` labels. |
+| `.close` was replaced by `.btn-close` | ✅ | Modals use `.btn-close`, see above for its icon. |
+| `.badge-*` colors were removed | ✅ | Script, replaced by `.text-bg-*`. |
+| `.sr-only` | ✅ | Script, replaced by `.visually-hidden`. |
+| Card colors | ✅ | `.card-primary` et al. are defined in `_components5.scss` with the subtle BS3 colors, using the custom properties of cards. |
+
+### Selectize
+
+The theme is compiled from `selectize.bootstrap5` (`scss/selectize5.scss`).
+The small variants in `cdedb.css` also apply to `.form-select-sm`,
+as selects no longer use `.form-control-sm`.
