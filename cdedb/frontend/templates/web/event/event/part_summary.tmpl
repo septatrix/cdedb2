@@ -53,7 +53,7 @@
                 <div id="part{{ part.id }}_partgroups" class="float-right">
                     {% for part_group in part['part_groups'].values()|sort %}
                         {{ util.href(cdedblink("event/group_summary") + ("#partgroup_" + part_group.id|string)|s,
-                                     part_group['shortname'], aclass="badge", icon=part_group['constraint_type'].get_icon(),
+                                     part_group['shortname'], aclass="badge badge-pill badge-secondary", icon=part_group['constraint_type'].get_icon(),
                                      title=gettext(part_group['constraint_type']|string) + ": " + part_group['title']) }}
                     {% endfor %}
                 </div>
@@ -147,7 +147,7 @@
                                 <td id="track{{ track.id }}_trackgroups">
                                     {% for track_group in track['track_groups'].values()|sort %}
                                         {{ util.href(cdedblink("event/group_summary") + ("#trackgroup_" + track_group.id|string)|s,
-                                                     track_group['shortname'], aclass="badge", icon=track_group['constraint_type'].get_icon(),
+                                                     track_group['shortname'], aclass="badge badge-pill badge-secondary", icon=track_group['constraint_type'].get_icon(),
                                                      title=gettext(track_group['constraint_type']|string) + ": " + track_group['title']) }}
                                     {% endfor %}
                                 </td>
