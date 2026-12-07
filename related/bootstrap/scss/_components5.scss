@@ -291,3 +291,14 @@ table th[class*="col-"] {
     }
   }
 }
+
+// Contextual alert classes are also used on their own,
+// e.g. to color table cells or inputs.
+// Since Bootstrap 5.3 they only set custom properties for `.alert`.
+@each $state in (primary, secondary, success, info, warning, danger, light, dark) {
+  .alert-#{$state}:not(.alert) {
+    color: var(--bs-alert-color);
+    background-color: var(--bs-alert-bg);
+    border-color: var(--bs-alert-border-color);
+  }
+}
