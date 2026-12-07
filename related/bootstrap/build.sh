@@ -8,7 +8,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 STATIC=../../static
-BS_MAJOR=4
+BS_MAJOR=5
 
 if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then
     npm ci --no-audit --no-fund || npm install --no-audit --no-fund

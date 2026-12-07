@@ -24,10 +24,10 @@ so that selectize inputs look like the other form inputs.
 
 ## Files
 
-* `scss/bootstrap4.scss` – entry point of the Bootstrap build.
-* `scss/_variables4.scss` – overrides of Bootstrap's variables.
-* `scss/_components4.scss` – additional components
+* `scss/bootstrap5.scss` – entry point of the Bootstrap build.
+* `scss/_variables5.scss` – overrides of Bootstrap's variables.
+* `scss/_components5.scss` – additional components
   and compatibility classes which are not part of Bootstrap.
-* `scss/selectize4.scss` – entry point of the selectize theme.
+* `scss/selectize5.scss` – entry point of the selectize theme.
 * `MIGRATION.md` – known differences between Bootstrap versions
   and how we compensate for them.

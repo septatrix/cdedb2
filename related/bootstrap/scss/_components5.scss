@@ -1,29 +1,8 @@
-// Additional components which are not part of Bootstrap 4.
-
-// Subtle background colors as in Bootstrap 3 (`.bg-danger` et al.).
-// Named like their Bootstrap 5.3 counterparts, which provide them natively.
-@each $color in (primary, secondary, success, info, warning, danger, light, dark) {
-  .bg-#{$color}-subtle {
-    background-color: if(map-has-key($bs3-states, $color),
-                         map-get(map-get($bs3-states, $color), bg),
-                         theme-color-level($color, $alert-bg-level)) !important;
-  }
-}
-
-// Bootstrap 3 state colors for alerts, list group items and text.
-@each $state, $colors in $bs3-states {
-  .alert-#{$state} {
-    @include alert-variant(map-get($colors, bg), map-get($colors, border), map-get($colors, text));
-  }
-
-  @include list-group-item-variant($state, map-get($colors, bg), map-get($colors, text));
-
-  @include text-emphasis-variant(".text-#{$state}", map-get($colors, text), true);
-}
+// Additional components and compatibility styles which are not part of Bootstrap 5.
 
 // Typography
 //
-// Bootstrap 3 had top margins on headings, Bootstrap 4 does not.
+// Bootstrap 3 had top margins on headings, Bootstrap 5 does not.
 h1, .h1, h2, .h2, h3, .h3 {
   margin-top: $paragraph-margin-bottom * 2;
 }
@@ -71,13 +50,17 @@ dd {
   @include clearfix();
 }
 
-// Bootstrap 3 labels were bold, except for those of checkboxes and radios.
+// Bootstrap 3 labels were bold with a small bottom margin,
+// except for those of checkboxes and radios.
+// Bootstrap 5 only styles labels with `.form-label`.
 label {
-  font-weight: $font-weight-bold;
+  margin-bottom: $form-label-margin-bottom;
+  font-weight: $form-label-font-weight;
 }
 
 .form-check-label,
 .form-check-inline {
+  margin-bottom: 0;
   font-weight: $font-weight-normal;
 }
 
@@ -104,24 +87,77 @@ pre {
   }
 }
 
+// Forms
+//
+// `.form-group` was removed in Bootstrap 5.
+// We keep it, as our scripts use it to find the container of an input.
+$form-group-margin-bottom: .375rem !default;  // 6px
+.form-group {
+  margin-bottom: $form-group-margin-bottom;
+}
+
+// Native controls
+//
+// Bootstrap 5 draws checkboxes, radio buttons, select arrows and close buttons
+// with SVG `data:` images, which our Content-Security-Policy blocks.
+// Therefore the native controls are used instead, like in Bootstrap 3 and 4.
+.form-check-input {
+  appearance: auto;
+  background: none;
+  border: 0;
+  accent-color: $primary;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.form-select {
+  appearance: auto;
+  padding-right: $input-padding-x;
+}
+
+.btn-close {
+  width: auto;
+  height: auto;
+  padding: 0 .25em;
+  font-size: $font-size-base * 1.5;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  color: $black;
+
+  &::before {
+    content: "\00d7";  // ×
+  }
+}
+
 // Buttons
 //
 // Bootstrap 3's `.btn-default` was white with a gray border,
-// whereas Bootstrap 4's `.btn-light` is light gray without a visible border.
+// whereas Bootstrap 5's `.btn-light` is light gray without a visible border.
 .btn-light {
-  @include button-variant(#fff, #ccc, #e6e6e6, #adadad, #e6e6e6, #adadad);
+  @include button-variant(
+    $background: #fff,
+    $border: #ccc,
+    $color: $body-color,
+    $hover-background: #e6e6e6,
+    $hover-border: #adadad,
+    $hover-color: $body-color,
+    $active-background: #e6e6e6,
+    $active-border: #adadad,
+    $active-color: $body-color
+  );
 }
 
 // Extra small buttons (`.btn-xs` was removed in Bootstrap 4).
 $btn-padding-y-xs: 1px !default;
 $btn-padding-x-xs: 5px !default;
 $btn-font-size-xs: $font-size-sm !default;
-$btn-line-height-xs: 1.5 !default;
 
 .btn-xs,
 .btn-group-xs > .btn {
-  @include button-size($btn-padding-y-xs, $btn-padding-x-xs, $btn-font-size-xs,
-                       $btn-line-height-xs, $btn-border-radius-sm);
+  @include button-size($btn-padding-y-xs, $btn-padding-x-xs, $btn-font-size-xs, $btn-border-radius-sm);
+  --#{$prefix}btn-line-height: 1.5;
 }
 
 // Cards
@@ -132,12 +168,6 @@ $btn-line-height-xs: 1.5 !default;
 $card-margin-bottom: $spacer !default;
 .card {
   margin-bottom: $card-margin-bottom;
-}
-
-// The body of a panel had more padding than its heading.
-$card-body-padding: 15px !default;
-.card-body {
-  padding: $card-body-padding;
 }
 
 // Panels had a dedicated heading style for the title inside the header.
@@ -155,13 +185,13 @@ $card-body-padding: 15px !default;
 
 // Contextual variants of cards, similar to the contextual panels.
 // Except for `.card-primary` these use the subtle colors of alerts,
-// instead of the saturated ones of `.bg-*` and `.border-*`.
+// instead of the saturated ones of `.text-bg-*` and `.border-*`.
 @mixin card-variant($background, $border, $color) {
-  border-color: $border;
+  --#{$prefix}card-border-color: #{$border};
+  --#{$prefix}card-cap-bg: #{$background};
+  --#{$prefix}card-cap-color: #{$color};
 
   > .card-header {
-    color: $color;
-    background-color: $background;
     border-color: $border;
   }
 
@@ -171,19 +201,14 @@ $card-body-padding: 15px !default;
 }
 
 .card-primary {
-  @include card-variant(theme-color("primary"), theme-color("primary"),
-                        color-yiq(theme-color("primary")));
+  @include card-variant($primary, $primary, color-contrast($primary));
 }
 
-.card-secondary {
-  @include card-variant(theme-color-level(secondary, $alert-bg-level),
-                        theme-color-level(secondary, $alert-border-level),
-                        theme-color-level(secondary, $alert-color-level));
-}
-
-@each $state, $colors in $bs3-states {
-  .card-#{$state} {
-    @include card-variant(map-get($colors, bg), map-get($colors, border), map-get($colors, text));
+@each $color in (secondary, success, info, warning, danger) {
+  .card-#{$color} {
+    @include card-variant(var(--#{$prefix}#{$color}-bg-subtle),
+                          var(--#{$prefix}#{$color}-border-subtle),
+                          var(--#{$prefix}#{$color}-text-emphasis));
   }
 }
 
@@ -206,13 +231,6 @@ $list-group-margin-bottom: 20px !default;
 // Those have no warning state
 // and require the feedback to be a sibling of the control,
 // so we keep the Bootstrap 3 classes and port their styling.
-$state-success-text: map-get(map-get($bs3-states, success), text) !default;
-$state-success-bg: map-get(map-get($bs3-states, success), bg) !default;
-$state-warning-text: map-get(map-get($bs3-states, warning), text) !default;
-$state-warning-bg: map-get(map-get($bs3-states, warning), bg) !default;
-$state-danger-text: map-get(map-get($bs3-states, danger), text) !default;
-$state-danger-bg: map-get(map-get($bs3-states, danger), bg) !default;
-
 @mixin form-group-validation($text-color, $border-color, $background-color) {
   .form-text,
   .col-form-label,
@@ -222,7 +240,7 @@ $state-danger-bg: map-get(map-get($bs3-states, danger), bg) !default;
   }
 
   .form-control,
-  .custom-select {
+  .form-select {
     border-color: $border-color;
     box-shadow: inset 0 1px 1px rgba($black, .075);
 
@@ -240,22 +258,21 @@ $state-danger-bg: map-get(map-get($bs3-states, danger), bg) !default;
 }
 
 .has-success {
-  @include form-group-validation($state-success-text, $state-success-text, $state-success-bg);
+  @include form-group-validation($success-text-emphasis, $success-text-emphasis, $success-bg-subtle);
 }
 
 .has-warning {
-  @include form-group-validation($state-warning-text, $state-warning-text, $state-warning-bg);
+  @include form-group-validation($warning-text-emphasis, $warning-text-emphasis, $warning-bg-subtle);
 }
 
 .has-error {
-  @include form-group-validation($state-danger-text, $state-danger-text, $state-danger-bg);
+  @include form-group-validation($danger-text-emphasis, $danger-text-emphasis, $danger-bg-subtle);
 }
 
 // Table column widths
 //
 // Bootstrap 3 allowed grid column classes on table cells to set their width.
-// The flex based grid of Bootstrap 4 only sets `max-width`,
-// which has no effect on table cells.
+// The flex based grid of Bootstrap 4 and 5 does not affect table cells.
 table td[class*="col-"],
 table th[class*="col-"] {
   position: static;
