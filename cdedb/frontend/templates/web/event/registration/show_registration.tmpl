@@ -89,7 +89,7 @@
         <dd>{{ util.gettext_country(persona['country']) }}</dd>
     </dl>
     {% if persona['id'] in ambience['event']['orgas'] %}
-    <p class="text-info">
+    <p class="text-info-emphasis">
         {% trans given_names=persona|persona_name(with_family_name=False) %}
         	{{ given_names }} is Orga of this event.
         {% endtrans %}
@@ -471,7 +471,7 @@
     {% if ambience['event']['fields']|length > 0 %}
         <h3 class="heading-underline">{% trans %}Custom Fields{% endtrans %}</h3>
         {% if is_restricted %}
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}{{ nbsp -}}
                 {% trans %}
                     Checkin helpers may only access a subset of custom fields.

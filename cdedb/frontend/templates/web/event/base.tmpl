@@ -18,7 +18,7 @@
     <div class="list-group tear-down {% if mobile %}d-md-none{% else %}d-none d-md-block{% endif %}">
         <form action="{{ cdedblink('event/quick_show_registration') }}" method="GET"
               id="quickregistrationform{% if mobile %}-mobile{% endif %}">
-            <div class="sr-only">{% trans %}Search for registration by ID or name{% endtrans %}</div>
+            <div class="visually-hidden">{% trans %}Search for registration by ID or name{% endtrans %}</div>
             <div class="input-group">
                 <input type="search" name="phrase" class="form-control"
                        placeholder="{% trans %}Registration Quick-Access{% endtrans %}"
@@ -86,7 +86,7 @@ This will result in:
     ">
         {% set form_id = "quickeventform" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink('event/redirect_event') }}" method="GET" id="{{ form_id }}">
-            <div class="sr-only">{% trans %}Quickly navigate to an event by name{% endtrans %}</div>
+            <div class="visually-hidden">{% trans %}Quickly navigate to an event by name{% endtrans %}</div>
             <div class="input-group">
                 {{ util.input_select(name="event_id", entries=all_events|entries('id', 'title')|reverse,
                                      nulloption=gettext("Event Quick-Access"), force_noselect=True) }}

@@ -77,7 +77,7 @@
             title=title,
             **{ "aria-hidden": "true" }
         )|xmlattr }}></span>
-        {%- if arialabel or title %}<span class="sr-only">{{ arialabel or title }}</span>{% endif -%}
+        {%- if arialabel or title %}<span class="visually-hidden">{{ arialabel or title }}</span>{% endif -%}
     </span>
 {%- endmacro %}
 
@@ -170,7 +170,7 @@
         {% set title = titles[2] if titles else none %}
         <span class="far fa-circle" {{ dict(id=anid, title=title)|xmlattr }} aria-hidden="true"></span>
     {% endif %}
-    {%- if title %}<span class="sr-only">{{ title }}</span>{% endif %}{%- endmacro %}
+    {%- if title %}<span class="visually-hidden">{{ title }}</span>{% endif %}{%- endmacro %}
 
 {# macro to visually represent subscription states
 
@@ -270,10 +270,10 @@
 {# Helper macro to create a large, right-floated 'Help' button, linking to the off-page documentation as referenced by
    docurl(). #}
 {% macro doclink_(topic, anchor=none) %}
-    <a href="{{ docurl(topic, anchor) }}" class="btn btn-info float-right" target="_blank">
+    <a href="{{ docurl(topic, anchor) }}" class="btn btn-info float-end" target="_blank">
         {{ make_icon('question-circle') }}
         {% trans %}Help{% endtrans %}
-        <span class="sr-only">{% trans %}for this site{% endtrans %}</span>
+        <span class="visually-hidden">{% trans %}for this site{% endtrans %}</span>
     </a>
 {%- endmacro %}
 
@@ -354,7 +354,7 @@
     {% if CDEDB_TEST %}
         {{ raise(msg) }}
     {% elif CDEDB_DEV %}
-        <div class="text-danger">{{ make_icon('exclamation-triangle') }}{{ nbsp }}{{ msg }}</div>
+        <div class="text-danger-emphasis">{{ make_icon('exclamation-triangle') }}{{ nbsp }}{{ msg }}</div>
     {% endif %}
 {% endmacro %}
 
@@ -420,12 +420,12 @@
             <label{{ dict(
                 id=labelid,
                 for=anid,
-                class=("col-sm-2 col-form-label text-sm-right" if small else "col-sm-4 col-form-label text-sm-right")
+                class=("col-sm-2 col-form-label text-sm-end" if small else "col-sm-4 col-form-label text-sm-end")
                       if horizontal else none,
             )|xmlattr }}>
                 {{ label -}}
                 {%- if name in mandatory_fields -%}
-                    <span class="sr-only"> {% trans %}(mandatory input){% endtrans %}</span>
+                    <span class="visually-hidden"> {% trans %}(mandatory input){% endtrans %}</span>
                     {{ required_marker() }}
                 {% endif -%}
             </label>
@@ -875,7 +875,7 @@
             {{ "offset-sm-2 col-sm-10" if small else "offset-sm-4 col-sm-8" }}
         "{% endif %}>
             {%- if info -%}
-                <p class="text-info">
+                <p class="text-info-emphasis">
                     {{- make_icon('info-circle') }}{{ nbsp  }}
                     {{- info -}}
                 </p>
@@ -896,7 +896,7 @@
 {% macro form_input_from_to(name1, name2, label='', info='', type='number', small=False, displayerrors=True,
         horizontal=True, attributes='', outerclass='') %}
     <div class="form-group {{ "row" if horizontal }} {{ outerclass }} {{ " has-error" if name1 in errors or name2 in errors }}">
-        <label {% if horizontal %}class="{{ "col-sm-2" if small else "col-sm-4" }} col-form-label text-sm-right"{% endif %}>
+        <label {% if horizontal %}class="{{ "col-sm-2" if small else "col-sm-4" }} col-form-label text-sm-end"{% endif %}>
             {{- label -}}
         </label>
         <div{% if horizontal %} class="{{ "col-sm-6" if small else "col-sm-8" }}"{% endif %}>
@@ -1005,7 +1005,7 @@ attribute to each field of a dynamic row. #}
                 title=(gettext("Hide {label}") if active else gettext("Show {label}"))|format(label=label)
             )|xmlattr }}>
                 {{- make_icon('wrench') }} {{ label -}}
-                {% if active %} <span class="sr-only">{% trans %}(enabled){% endtrans %}</span>{% endif -%}
+                {% if active %} <span class="visually-hidden">{% trans %}(enabled){% endtrans %}</span>{% endif -%}
             </button>
         {% endif -%}
     {% endfor -%}
@@ -1192,7 +1192,7 @@ mailto:
         {% if next %}
             {{ util.href(cdedblink(page_name, {entity_id: next["id"]}),
                          gettext("Next") + ' <span aria-hidden="true">&rarr;</span>'|s, title=next[title_attr],
-                         aclass="btn btn-link border rounded-pill bg-white ml-auto") }}
+                         aclass="btn btn-link border rounded-pill bg-white ms-auto") }}
         {% endif %}
     </nav>
 {% endmacro %}
@@ -1202,7 +1202,7 @@ mailto:
         <div class="money-parse-line">
             <ul class="list-unstyled" id="line{{ dataset['lineno'] }}_problems">
                 {% for key, problem in dataset['problems'] %}
-                    <li class="text-danger">
+                    <li class="text-danger-emphasis">
                         {{ make_icon('exclamation-circle', title=gettext("Error")) }}
                         {% if key %}
                             <em class="row-col-key clickable" data-row="{{ dataset['lineno'] }}"
@@ -1216,7 +1216,7 @@ mailto:
             </ul>
             <ul class="list-unstyled" id="line{{ dataset['lineno'] }}_infos">
                 {% for key, info in dataset['infos'] %}
-                    <li class="text-info">
+                    <li class="text-info-emphasis">
                         {{ make_icon('exclamation-circle', title=gettext("Info")) }}
                         {% if key %}
                             <em class="row-col-key clickable" data-row="{{ dataset['lineno'] }}"

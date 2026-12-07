@@ -64,7 +64,7 @@
                     {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                  persona|persona_name) }}
                     {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                 gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
+                                 gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-end") }}
                 </td>
                 <td>
                     <form action="{{ cdedblink('cde/lastschrift_generate_transactions') }}" method="POST"
@@ -154,7 +154,7 @@
                             {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': persona['id']}),
                                          persona|persona_name) }}
                             {% if all_lastschrifts[transaction['lastschrift_id']]['revoked_at'] %}
-                                <b class="text-danger">
+                                <b class="text-danger-emphasis">
                                 {{ util.make_icon('exclamation-triangle') }}
                                 {% trans %}
                                     This transaction needs to be cancelled!
@@ -246,7 +246,7 @@
                             {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                          persona|persona_name) }}
                             {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
+                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-end") }}
                         </li>
                     {% endfor %}
                 </ul>
@@ -271,7 +271,7 @@
                             {{ util.href(cdedblink('cde/lastschrift_show', {'persona_id': lastschrift['persona_id']}),
                                          persona|persona_name) }}
                             {{ util.href(show_user_link(user, lastschrift['persona_id']),
-                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-right") }}
+                                         gettext("Profile"), icon='user', aclass="btn btn-xs btn-light float-end") }}
                         </li>
                     {% endfor %}
                 </ul>

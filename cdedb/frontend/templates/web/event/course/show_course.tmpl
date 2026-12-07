@@ -93,7 +93,7 @@
             <div class="col-md-4">
                 <div class="card card-info card-condensed" id="track{{ track.id }}-attendees">
                     <div class="card-header">
-                        <div class="float-right">{{ involved_attendees.num_learners }}&nbsp;+&nbsp;{{ involved_attendees.num_instructors }}</div>
+                        <div class="float-end">{{ involved_attendees.num_learners }}&nbsp;+&nbsp;{{ involved_attendees.num_instructors }}</div>
                         <h3 class="card-title">
                             {% if ambience['event']['tracks']|length > 1 %}
                                 {{ track['title'] }}
@@ -142,7 +142,7 @@
                                     {%- endfor -%}
                                 </ul>
                             {% else %}
-                                <p class="text-info"><i>{% trans %}Attendees not available.{% endtrans %}</i></p>
+                                <p class="text-info-emphasis"><i>{% trans %}Attendees not available.{% endtrans %}</i></p>
                             {% endif %}
                         {% else %}
                             <p class="text-muted"><i>{% trans %}No attendees.{% endtrans %}</i></p>

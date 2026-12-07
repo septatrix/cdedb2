@@ -120,7 +120,7 @@
                 <ul id="lodgement-wishes-list">
                     {# Already sorted list of wished personas #}
                     {% for persona in lodgement_wishes['wished_personas'] %}
-                        <li class="text-info">
+                        <li class="text-info-emphasis">
                             {{ persona|persona_name(include_nickname=True) }}
                         </li>
                     {% endfor %}
@@ -141,8 +141,8 @@
                     {% trans %}The following problems with your lodgement wishes were detected{% endtrans %}:
                 </div>
                 <ul>
-                    {% with texttypes = {"success": "text-success", "info": "text-info", "warning": "text-warning",
-                                         "error": "text-danger"} %}
+                    {% with texttypes = {"success": "text-success-emphasis", "info": "text-info-emphasis", "warning": "text-warning-emphasis",
+                                         "error": "text-danger-emphasis"} %}
                         {% for ntype, message, params in lodgement_wishes['problems'] %}
                             <li class="{{ texttypes[ntype] }}">{{ gettext(message)|e|format(**params) }}</li>
                         {% endfor %}

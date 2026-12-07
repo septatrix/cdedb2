@@ -109,7 +109,7 @@
             {% if ambience['event']['tracks']|length == 1 %}
                 {% set tracks=util.input_hidden(name="assign_track_ids", value=(ambience['event']['tracks']|list)[0]) %}
             {% else %}
-                {% set tracks='<label class="sr-only" id="input-track_ids-label">{}</label><div class="col-md-3 strip-inner-space">{}{}</div>'|s|format(
+                {% set tracks='<label class="visually-hidden" id="input-track_ids-label">{}</label><div class="col-md-3 strip-inner-space">{}{}</div>'|s|format(
                     gettext("Coursetracks"), gettext("in Tracks"),
                     util.input_checkboxes(name="assign_track_ids", arialabeledby="input-track_ids-label",
                                           entries=ambience['event']['tracks']|entries('id', 'title'))) %}
@@ -144,7 +144,7 @@
             </div>
         {% endcall %}
 
-        <div class="float-right">
+        <div class="float-end">
             {{ util.href(cdedblink('event/registration_query', corresponding_query.serialize_to_url()),
                          gettext("View in Registrations"), icon='list', aclass='btn btn-sm btn-light') }}
         </div>

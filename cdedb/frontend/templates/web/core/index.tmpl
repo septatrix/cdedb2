@@ -28,7 +28,7 @@
             {% call util.bootstrap_panel(title=gettext("Manage Users"), icon='users',
                                          aclass="card-warning", anid="adminshowuser-box") %}
                 <form action="{{ cdedblink('core/admin_show_user') }}" method="GET" id="adminshowuserform">
-                    <div class="sr-only">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
+                    <div class="visually-hidden">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
                     <div class="input-group">
                         {{ util.input_text(type="search", name="phrase", placeholder=gettext("CdEDB-ID, Name or E-Mail")) }}
                         <span class="input-group-append">
@@ -190,7 +190,7 @@
                                          mailinglist['title'], icon='envelope') }}
                             {% if mailinglist['held_mails'] is none %}
                                 <br />
-                                <span class="text-warning">{{ util.make_icon('exclamation-triangle') }}
+                                <span class="text-warning-emphasis">{{ util.make_icon('exclamation-triangle') }}
                                 {% trans %}
                                     Mailman mailinglist unreachable.
                                 {% endtrans %}

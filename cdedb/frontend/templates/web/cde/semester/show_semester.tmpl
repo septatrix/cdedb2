@@ -12,7 +12,7 @@
 {{ util.breadcrumb_link(cdedblink("cde/show_semester"), gettext("Semester Management"), active="True") }}
 {% endblock %}
 {% block content %}
-    <p class="text-danger">
+    <p class="text-danger-emphasis">
         {% trans %}
             The actions on this site affect all Members, therefore they are
             basically irreversible. Only use them, if You are absolutely sure
@@ -23,7 +23,7 @@
     <h2>{% trans %}CdE-Semester{% endtrans %}</h2>
 
     <p id="current-semester">
-        {% trans number="<span class='badge badge-secondary'>{}</span>"|s|format(period['id']) %}
+        {% trans number="<span class='badge text-bg-secondary'>{}</span>"|s|format(period['id']) %}
             We are currently in Semester {{ number }}.
         {% endtrans %}
     </p>
@@ -53,7 +53,7 @@
         <div class="col-md-12">
             <div id="payment-request" class="card {% if in_step_1 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
-                    <span class="float-right">(01.01./01.07.)</span>
+                    <span class="float-end">(01.01./01.07.)</span>
                     <h4 class="card-title">{% trans %}Send Payment Requests & Archival Notification{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
@@ -114,7 +114,7 @@
                                 aclass="btn btn-light" if during_step_1 else "btn btn-primary") }}
                         </form>
                     {% else %}
-                        <span class="text-success">
+                        <span class="text-success-emphasis">
                             {% trans date=period['billing_done']|datetime(lang=lang) %}
                                 Done on the {{ date }}.
                             {% endtrans %}
@@ -136,7 +136,7 @@
         <div class="col-md-12">
             <div id="eject-members" class="card {% if in_step_2 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
-                    <span class="float-right">(01.02./01.08.)</span>
+                    <span class="float-end">(01.02./01.08.)</span>
                     <h4 class="card-title">{% trans %}Remove inactive Members & Perform Automatic Archival{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
@@ -201,7 +201,7 @@
                                     {{ low_count }} members with insufficient balance.
                                 {% endtrans %}
                                 <br />
-                                <span {% if stats['lastschrift_low_balance_members'] > 0 %} class="text-danger" {% endif %}>
+                                <span {% if stats['lastschrift_low_balance_members'] > 0 %} class="text-danger-emphasis" {% endif %}>
                                     {% trans low_last_count=stats['lastschrift_low_balance_members'] %}
                                         {{ low_last_count }} of these with a lastschrift.
                                     {% endtrans %}
@@ -223,7 +223,7 @@
                     {% elif in_step_1 %}
                         <span class="text-muted">{% trans %}To be done later.{% endtrans %}</span>
                     {% else %}
-                        <span class="text-success">
+                        <span class="text-success-emphasis">
                             {% trans date=period['ejection_done']|datetime(lang=lang) %}
                                 Done on the {{ date }}.
                             {% endtrans %}
@@ -245,7 +245,7 @@
         <div class="col-md-12">
             <div id="balance-update" class="card {% if in_step_3 %}card-primary{% else %}{% endif %}">
                 <div class="card-header">
-                    <span class="float-right">(15.02./15.08.)</span>
+                    <span class="float-end">(15.02./15.08.)</span>
                     <h4 class="card-title">{% trans %}Update Balances{% endtrans %}</h4>
                 </div>
                 <div class="row card-body">
@@ -368,7 +368,7 @@
     <h2>{% trans %}exPuls-Semester{% endtrans %}</h2>
 
     <p id="expuls-number">
-        {% trans number="<span class='badge badge-secondary'>{}</span>"|s|format(expuls['id']) %}
+        {% trans number="<span class='badge text-bg-secondary'>{}</span>"|s|format(expuls['id']) %}
             The next exPuls will be number {{ number }}.
         {% endtrans %}
     </p>
@@ -381,7 +381,7 @@
                 </div>
                 <div class="card-body">
                     {% if expuls['addresscheck_done'] %}
-                        <span class="text-success">
+                        <span class="text-success-emphasis">
                             {% trans date=expuls['addresscheck_done']|datetime(lang=lang), count=expuls['addresscheck_count'] %}
                                 Done on the {{ date }}. {{ count }} emails were sent.
                             {% endtrans %}

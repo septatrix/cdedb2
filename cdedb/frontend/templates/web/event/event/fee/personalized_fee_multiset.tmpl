@@ -49,13 +49,13 @@
 
         <form action="{{ cdedblink('event/personalized_fee_multiset') }}" method="POST"
               id="personalizedfeemultisetform" class="protect">
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}
                     This form can be used to set the individual amounts of the chosen personalized fee for multiple registrations at once.
                 {% endtrans %}
             </p>
-            <p class="multiset-explanation text-info" style="display: none;">
+            <p class="multiset-explanation text-info-emphasis" style="display: none;">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}
                     Changed entries are highlighted in yellow.
@@ -89,7 +89,7 @@
     {% else %}
         <form action="{{ cdedblink('event/personalized_fee_multiset_form') }}" method="GET"
               id="selectpersonalizedfeeform">
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}
                     Select a personalized fee to set individual amounts for that fee for the following registrations:

@@ -105,13 +105,13 @@
                                     {% endif %}
                                 </strong>
                                 {% if event_id in events and events[event_id].is_balanced %}
-                                    <div class="text-warning">
+                                    <div class="text-warning-emphasis">
                                         {{ util.make_icon('exclamation-triangle') }}{{ nbsp -}}
                                         {% trans %}This event is balanced. Booking payments will unbalance the event.{% endtrans %}
                                     </div>
                                 {% endif %}
                             </td>
-                            <td class="text-right-responsive {% if saldo > 0 %}text-success{% else %}text-danger{% endif %}">
+                            <td class="text-right-responsive {% if saldo > 0 %}text-success-emphasis{% else %}text-danger-emphasis{% endif %}">
                                 <strong>
                                     {{ saldo|money(lang=lang) }}
                                 </strong>

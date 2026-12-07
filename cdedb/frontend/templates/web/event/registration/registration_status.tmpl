@@ -19,7 +19,7 @@
 {% block heading %}
     {% if is_privileged_for("event/show_registration") %}
         {{ util.href(cdedblink('event/show_registration', {'registration_id': registration['id']}),
-                     gettext("View as Orga"), icon='eye', aclass='btn btn-light float-right') }}
+                     gettext("View as Orga"), icon='eye', aclass='btn btn-light float-end') }}
     {% endif %}
     {{ util.context_heading(gettext("Your Registration"), ambience['event']['title'],
                             'chalkboard-teacher', gettext("Event")) }}
@@ -205,7 +205,7 @@
             </p>
         {% endif %}
         {% if complex_fee.nonmember_surcharge %}
-            <div class="text-info" id="nonmember-surcharge" style="font-weight: bold;">
+            <div class="text-info-emphasis" id="nonmember-surcharge" style="font-weight: bold;">
                 <p>
                     {% trans additional_fee=complex_fee.nonmember_surcharge|money(lang=lang) %}
                         Because you are not a CdE-Member, you will have to pay an additional fee of {{ additional_fee }} (already included in the above figure).
@@ -246,7 +246,7 @@
                 {{ gettext(registration['parts'][part.id]['status']|enum(enums['RegistrationPartStati'])) }}
                 {# TODO: Use Registration.remaining_owed here #}
                 {% if registration['parts'][part.id]['status'].has_to_pay() and registration['amount_owed'] > registration['amount_paid'] %}
-                    <span class="text-danger">({% trans %}payment pending{% endtrans %})</span>
+                    <span class="text-danger-emphasis">({% trans %}payment pending{% endtrans %})</span>
                 {% endif %}
                 {% if registration['parts'][part.id]['status'] == enums['RegistrationPartStati'].waitlist and waitlist_position[part.id] %}
                     ({% trans %}Placement{% endtrans %}{{ nbsp }}{{ waitlist_position[part.id] }})

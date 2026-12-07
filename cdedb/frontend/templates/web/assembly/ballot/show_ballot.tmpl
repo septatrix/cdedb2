@@ -72,7 +72,7 @@
         <h3>
             {% trans %}Result{% endtrans %}
             {{ util.href(cdedblink("assembly/show_ballot_result"), gettext("Detailed Results"),
-                         aclass="btn btn-info btn-sm float-right", icon="book") }}
+                         aclass="btn btn-info btn-sm float-end", icon="book") }}
         </h3>
         {{ ballot_tallied.show_result(ambience['ballot'], result) }}
         {% if ambience['ballot']['comment'] %}
@@ -93,7 +93,7 @@
             {% if is_privileged and edit_mode %}
                 <hr />
                 {{ util.h(gettext("Preview"), level=2) }}
-                <p class="text-info">
+                <p class="text-info-emphasis">
                     {{ util.make_icon('info-circle') }}
                     {% trans %}
                         Voting has not started yet. This is a preview how the voting form will look like.

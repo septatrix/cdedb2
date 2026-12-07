@@ -27,7 +27,7 @@
             <div class="card-header">
                 <h3 class="card-title">{{ util.make_icon("search") }}{{ nbsp }}{{ gettext("Filter") }}</h3>
             </div>
-            <div class="card-footer text-right">
+            <div class="card-footer text-end">
                 <input type="search" id="selector" class="form-control" aria-label="{% trans %}Name to Search{% endtrans %}"
                        placeholder="{{ gettext("Search Name") }}"/>
             </div>
@@ -47,7 +47,7 @@
                     {{ util.input_submit(label=gettext("Go!"), icon="filter") }}
                 </form>
             </div>
-            <div class="card-footer text-right softhide" id="namesearch">
+            <div class="card-footer text-end softhide" id="namesearch">
                 <input type="search" id="selector" class="form-control" aria-label="{% trans %}Name to Search{% endtrans %}",
                 placeholder="{{ gettext("Search Name") }}"/>
             </div>

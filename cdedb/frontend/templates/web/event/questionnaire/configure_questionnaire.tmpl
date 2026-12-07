@@ -44,7 +44,7 @@
     </div>
     {% if ambience['event'].questionnaire_notes %}
         {% call util.bootstrap_panel(title=gettext("Questionnaire Notes") + nbsp + generic_event.edit_free_text_button("questionnaire_notes"),
-                                     icon="tag", aclass="card-condensed", footer_class="text-info", footer_icon="info-circle",
+                                     icon="tag", aclass="card-condensed", footer_class="text-info-emphasis", footer_icon="info-circle",
                                      footer_text=gettext('Shown to orgas on the "Configure Questionnaires" page.')) %}
             <div id="questionnaire-notes">{{ ambience['event'].questionnaire_notes|md }}</div>
         {% endcall %}
@@ -93,7 +93,7 @@
                                 aclass="drow-prototype"
                             ) }}
                         <p>
-                            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton-{{ kind.name }}">
+                            <button type="button" class="btn btn-success softhide float-end" id="drow-addbutton-{{ kind.name }}">
                                 {{ util.make_icon("plus") }} {% trans %}Add Part{% endtrans %}
                             </button>
                         </p>

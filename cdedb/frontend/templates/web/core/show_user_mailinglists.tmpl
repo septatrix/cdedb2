@@ -94,7 +94,7 @@
                         <li class="hide-hover-container clearfix-after{% if not ml['is_active'] or trouble %} text-muted{% endif %}">
                             {{ util.state_checkbox(state) }}
                             {% if trouble %}
-                                {{ util.make_icon('exclamation-triangle', aclass="text-danger",
+                                {{ util.make_icon('exclamation-triangle', aclass="text-danger-emphasis",
                                         title=gettext("Subscribed with defect address, will not receive any mails.")) }}
                             {% endif %}
                             {{ util.href(cdedblink(link, {'mailinglist_id': ml.id}), ml["title"]) }}

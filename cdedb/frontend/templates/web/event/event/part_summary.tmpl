@@ -38,7 +38,7 @@
         {{ util.href(cdedblink('event/group_summary'), gettext("Groups_[[part or track]]"), icon='bullseye',
                      aclass='btn btn-info btn-sm') }}
     </div>
-    <p class="text-warning">{{ util.make_icon('exclamation-triangle') }}
+    <p class="text-warning-emphasis">{{ util.make_icon('exclamation-triangle') }}
         {% trans %}
             Event parts and course tracks can only be created or deleted if no
             registrations are present yet. Course tracks can only be deleted, if
@@ -50,10 +50,10 @@
         <div class="card card-info" id="part{{ part.id }}">
             <div class="card-header">
                 {{ part['title'] }}
-                <div id="part{{ part.id }}_partgroups" class="float-right">
+                <div id="part{{ part.id }}_partgroups" class="float-end">
                     {% for part_group in part['part_groups'].values()|sort %}
                         {{ util.href(cdedblink("event/group_summary") + ("#partgroup_" + part_group.id|string)|s,
-                                     part_group['shortname'], aclass="badge badge-pill badge-secondary", icon=part_group['constraint_type'].get_icon(),
+                                     part_group['shortname'], aclass="badge rounded-pill text-bg-secondary", icon=part_group['constraint_type'].get_icon(),
                                      title=gettext(part_group['constraint_type']|string) + ": " + part_group['title']) }}
                     {% endfor %}
                 </div>
@@ -147,7 +147,7 @@
                                 <td id="track{{ track.id }}_trackgroups">
                                     {% for track_group in track['track_groups'].values()|sort %}
                                         {{ util.href(cdedblink("event/group_summary") + ("#trackgroup_" + track_group.id|string)|s,
-                                                     track_group['shortname'], aclass="badge badge-pill badge-secondary", icon=track_group['constraint_type'].get_icon(),
+                                                     track_group['shortname'], aclass="badge rounded-pill text-bg-secondary", icon=track_group['constraint_type'].get_icon(),
                                                      title=gettext(track_group['constraint_type']|string) + ": " + track_group['title']) }}
                                     {% endfor %}
                                 </td>

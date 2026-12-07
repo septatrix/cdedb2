@@ -238,7 +238,7 @@
                                 </form>
                                 {% if lastschrifts[transaction["lastschrift_id"]]["revoked_at"] %}
                                     <br />
-                                    <b class="text-danger">
+                                    <b class="text-danger-emphasis">
                                         {{ util.make_icon('exclamation-triangle') }}
                                         {% trans %}
                                             This transaction needs to be cancelled!

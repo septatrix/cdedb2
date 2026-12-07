@@ -44,7 +44,7 @@
                 {% for case in cases.values() %}
                     <div id="case{{ case.id }}" class="list-group-item">
                         <div class="row">
-                            <div class="col-md-4 float-right text-right">
+                            <div class="col-md-4 float-end text-end">
                                 {% if case.start_date or case.end_date %}
                                     {{ case.start_date|date(lang=lang) }}–{{ case.end_date|date(lang=lang) }}
                                 {% endif %}
@@ -111,7 +111,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-2 text-sm-right" for="input-case_summary">
+                            <label class="col-form-label col-sm-2 text-sm-end" for="input-case_summary">
                                 {% trans %}Summary{% endtrans %}
                             </label>
                             <div class="col-sm-10">
@@ -121,7 +121,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-2 text-sm-right" for="input-case_kind">
+                            <label class="col-form-label col-sm-2 text-sm-end" for="input-case_kind">
                                 {% trans %}Kind{% endtrans %}
                             </label>
                             <div class="col-sm-10">
@@ -194,7 +194,7 @@
                     </div>
                 </div>
             </div>
-            <div class="card-footer text-right">
+            <div class="card-footer text-end">
                 {{ util.input_submit(gettext("Search"), icon='search') }}
             </div>
         </div>

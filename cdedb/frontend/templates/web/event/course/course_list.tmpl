@@ -89,7 +89,7 @@
             <div class="hide-hover-container" id="course-{{ course.id }}">
                 {{ util.h(course.label, anchor="course-" + course.id|string, translate=False) }}
                 {% if orga_view %}
-                    <div class="float-right heading-supplement">
+                    <div class="float-end heading-supplement">
                         {{ util.href(cdedblink('event/show_course', {'course_id' : course_id}), gettext("Details"),
                                      readonly=not is_privileged_for('show_course'), icon='list',
                                      aclass='btn btn-xs btn-info hide-hover') }}
@@ -100,7 +100,7 @@
                 {% endif %}
                 <p class="heading-supplement">
                     {% if orga_view %}
-                        <span class="badge badge-primary">{{ course.shortname }}</span>
+                        <span class="badge text-bg-primary">{{ course.shortname }}</span>
                     {% endif %}
                     {% if "event" in user.roles and course.instructors %}
                         {% trans instructors=course.instructors %}
@@ -108,7 +108,7 @@
                         {% endtrans %}
                     {% endif %}
                     {% if ambience['event'].tracks|length > 1 %}
-                        – <span class="text-info">
+                        – <span class="text-info-emphasis">
                         {% for track in ambience['event'].tracks.values()|sort if track.id in course.segments -%}
                             {% if not loop.first %}
                                 {%- if loop.last %}
@@ -119,13 +119,13 @@
                             {%- endif %}
                             {%- if track.id not in course.active_segments and show_course_state %}
                                 <i><s>{{ track['title'] }}</s></i>{# -#}
-                                <span class="sr-only"> ({% trans %}cancelled{% endtrans %})</span>
+                                <span class="visually-hidden"> ({% trans %}cancelled{% endtrans %})</span>
                             {%- else %}
                                 <i>{{ track['title'] }}</i>
                             {%- endif %}
                         {%- endfor %}</span>.
                     {% elif not course.active_segments and show_course_state %}
-                        – <span class="text-info">{% trans %}cancelled{% endtrans %}</span>
+                        – <span class="text-info-emphasis">{% trans %}cancelled{% endtrans %}</span>
                     {% endif %}
                 </p>
                 {{ course.description|md }}

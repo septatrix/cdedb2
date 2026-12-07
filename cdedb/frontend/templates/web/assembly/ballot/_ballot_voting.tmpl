@@ -42,7 +42,7 @@
 
     <div>
         <div class="form-group row mosp">
-            <div class="col-sm-2 col-form-label text-sm-right">
+            <div class="col-sm-2 col-form-label text-sm-end">
                 <strong>{% trans %}Additional{% endtrans %}</strong>
             </div>
             <div class="col-sm-10">
@@ -68,7 +68,7 @@
                 {{ candidate['title'] }}
                 {# We show the candidates shortnames on purpose even before the vote starts, so mistakes have a better chance to be noticed #}
                 {% if attends %}
-                    <span class="badge badge-primary"><span class="sr-only">{% trans %}Short: {% endtrans %}</span>
+                    <span class="badge text-bg-primary"><span class="visually-hidden">{% trans %}Short: {% endtrans %}</span>
                         {{ candidate['shortname'] }}
                     </span>
                 {% endif %}
@@ -254,7 +254,7 @@
 
         {# Javascript preferential voting form #}
         <div role="tabpanel" class="tab-pane" id="tab-jsform">
-            <p class="sr-only">
+            <p class="visually-hidden">
                 {% trans %}
                     This is the interactive voting form. It is inconvenient to used with a keyboard only.
                     Use the link above to switch to the text-based form.
@@ -360,7 +360,7 @@
         </table>
 
         <p>
-            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton">
+            <button type="button" class="btn btn-success softhide float-end" id="drow-addbutton">
                 {{ util.make_icon('plus') }} {% trans %}Add Option{% endtrans %}
             </button>
         </p>

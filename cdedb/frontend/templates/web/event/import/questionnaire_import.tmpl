@@ -21,7 +21,7 @@
     {% if errors %}
         {% call util.bootstrap_panel(gettext("Validation errors"), aclass='card-danger',
                                      icon='exclamation-circle') %}
-            <p class="text-danger">
+            <p class="text-danger-emphasis">
                 {% trans %}
                     Your upload contained errors and was not processed.
                     The following is a list of the observed violations.

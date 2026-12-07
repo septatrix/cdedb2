@@ -79,12 +79,12 @@
     {% endif %}
 
     {% if not ambience['mailinglist']['is_active'] %}
-        <p class="text-warning"><strong>{% trans %}This mailinglist is inactive.{% endtrans %}</strong></p>
+        <p class="text-warning-emphasis"><strong>{% trans %}This mailinglist is inactive.{% endtrans %}</strong></p>
     {% else %}
         {% call util.bootstrap_panel(title=gettext("Your Subscription"),
                                      aclass=("card-success" if state and state.is_subscribed() else "")) %}
                 {% if state and state.is_subscribed() %}
-                    <p class="text-success"><strong>
+                    <p class="text-success-emphasis"><strong>
                         {% trans %}You are subscribed to this mailinglist.{% endtrans %}
                     </strong></p>
                     <dl class="dl-horizontal">
@@ -98,7 +98,7 @@
                                 {{ user.username }} {% trans %}(default){% endtrans %}
                             {% endif %}
                             {% if email_report and email_report.status in enums['EmailStatus'].notable_states() %}
-                                <span class="text-danger">({{gettext(email_report.status|string)}})
+                                <span class="text-danger-emphasis">({{gettext(email_report.status|string)}})
                             {% endif %}
                         </dd>
                     </dl>
@@ -132,7 +132,7 @@
                         <form action="{{ cdedblink('ml/change_address') }}" method="POST" id="changeaddressform"
                               {% if 'email' in errors %}class="has-error"{% endif %}>
                             {{ util.anti_csrf_token('ml/change_address') }}
-                            <label for="input-new-adress" class="sr-only">
+                            <label for="input-new-adress" class="visually-hidden">
                                 {% trans %}New Subsciption Address{% endtrans %}
                             </label>
                             <div class="input-group">

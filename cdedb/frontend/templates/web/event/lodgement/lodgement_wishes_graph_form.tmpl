@@ -31,7 +31,7 @@
         {% endtrans %}
     </p>
     {% if not has_lodge_field %}
-        <p class="text-warning">
+        <p class="text-warning-emphasis">
             {% trans link_custom_fields=util.href(cdedblink('event/field_summary'), gettext("Custom Field")),
                      link_config=util.href(cdedblink('event/change_event'), gettext("Event Configuration")) %}
                 The Lodgement Wishes Graph is only available if a <i>Field for Rooming Preferences</i> is configured in
@@ -105,8 +105,8 @@
         <h2>{% trans %}Lodgement Wish Problems{% endtrans %}</h2>
         {% if problems %}
             <ul id="wish-problems">
-                {% with texttypes = {"success": "text-success", "info": "text-info", "warning": "text-warning",
-                                     "error": "text-danger"} %}
+                {% with texttypes = {"success": "text-success-emphasis", "info": "text-info-emphasis", "warning": "text-warning-emphasis",
+                                     "error": "text-danger-emphasis"} %}
                     {% for ntype, message, params in problems %}
                         <li class="{{ texttypes[ntype] }}">{{ gettext(message)|e|format(**params) }}</li>
                     {% endfor %}

@@ -33,7 +33,7 @@
     {% endif %}
 {% endblock %}
 {% block content %}
-    <p class="text-info">
+    <p class="text-info-emphasis">
         {{ util.make_icon('info-circle') }}
         {% trans %}
             Note that every change can take up to 15 minutes to take effect.
@@ -112,7 +112,7 @@
                             <form action="{{ cdedblink('ml/handle_request') }}"
                                   method="POST"
                                   id="handlerequestform{{ request }}"
-                                  class="hide-hover display-inline float-right">
+                                  class="hide-hover display-inline float-end">
                                     {{ util.anti_csrf_token('ml/handle_request') }}
                                     {{ util.input_hidden(name="persona_id", value=request) }}
                                 <div class="btn-group">
@@ -176,7 +176,7 @@
                     {% for subscriber in list %}
                         <li class="hide-hover-container clearfix-after">
                             {% if subscriber in defects %}
-                                {{ util.make_icon('exclamation-triangle', aclass="text-danger",
+                                {{ util.make_icon('exclamation-triangle', aclass="text-danger-emphasis",
                                         title=gettext("Subscribed with defect address, will not receive any mails.")) }}
                                 {{ util.persona_anchor(subscribers[subscriber], ml_id=ambience['mailinglist']['id'],
                                             aclass='text-muted') }}

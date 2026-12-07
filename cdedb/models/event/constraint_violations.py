@@ -72,9 +72,9 @@ class ViolationSeverity(CdEEnum):
 
     def html_class(self) -> str:
         return {
-            ViolationSeverity.CRITICAL: 'text-danger fw-bold',
-            ViolationSeverity.ERROR: 'text-danger',
-            ViolationSeverity.WARNING: 'text-warning',
+            ViolationSeverity.CRITICAL: 'text-danger-emphasis fw-bold',
+            ViolationSeverity.ERROR: 'text-danger-emphasis',
+            ViolationSeverity.WARNING: 'text-warning-emphasis',
             ViolationSeverity.INFO: '',
             ViolationSeverity.DEBUG: 'text-muted',
         }[self]

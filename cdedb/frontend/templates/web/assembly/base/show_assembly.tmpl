@@ -36,7 +36,7 @@
         </dt>
         <dd id="participation-status">
             {% if attends %}
-                <strong class="text-success">{% trans %}You are participating in this assembly.{% endtrans %}</strong>
+                <strong class="text-success-emphasis">{% trans %}You are participating in this assembly.{% endtrans %}</strong>
             {% else %}
                 <p><strong class="text-muted">{% trans %}You are not participating.{% endtrans %}</strong></p>
                 {% if "member" in user.roles and now() < ambience['assembly']['signup_end'] %}

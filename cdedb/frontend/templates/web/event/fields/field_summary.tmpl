@@ -51,7 +51,7 @@
                     <div class="col-md-6">
 
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-field_name', field_id) }}">
+                            <label class="col-sm-4 col-form-label text-sm-end" for="{{ drow_name('input-text-field_name', field_id) }}">
                                 {% trans %}Field Name{% endtrans -%}
                                 {{- util.required_marker() }}
                             </label>
@@ -63,7 +63,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-sort_group', field_id) }}">
+                            <label class="col-sm-4 col-form-label text-sm-end" for="{{ drow_name('input-text-sort_group', field_id) }}">
                                 {% trans %}Group[[EventDatafield]]{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sort_group', field_id)) }}">
@@ -74,7 +74,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-sortkey', field_id) }}">
+                            <label class="col-sm-4 col-form-label text-sm-end" for="{{ drow_name('input-text-sortkey', field_id) }}">
                                 {% trans %}Sortkey{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sortkey', field_id)) }}">
@@ -85,7 +85,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-select-kind', field_id) }}">
+                            <label class="col-sm-4 col-form-label text-sm-end" for="{{ drow_name('input-select-kind', field_id) }}">
                                 {% trans %}Datatype{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('kind', field_id)) }}">
@@ -121,7 +121,7 @@
                             {{ util.form_input_checkbox(label=gettext("Display at Checkin"), name=drow_name('checkin', field_id),
                                                         attributes=util.drow_basename('checkin')|s if newrow else '') }}
                         {% endif %}
-                        <div class="text-right">
+                        <div class="text-end">
                             <span class="drow-buttonspace">
                                 {% if newrow %}
                                     {{ util.form_input_checkbox(drow_create(field_id), label=gettext("Add"),
@@ -210,7 +210,7 @@
             {{ print_field(-values.get(drow_last_index(), 0) - 1, None, False, True, 'drow-prototype', newrow=True) }}
         </div>
         <p>
-            <button type="button" class="btn btn-success softhide float-right" id="drow-addbutton">
+            <button type="button" class="btn btn-success softhide float-end" id="drow-addbutton">
                 {{ util.make_icon('plus') }} {% trans %}Add Field{% endtrans %}
             </button>
             {{ util.input_submit(label=gettext("Save"), readonly=not is_privileged_for('field_summary')) }}
@@ -237,7 +237,7 @@
     </script>
 
     <hr />
-    <p class="text-warning">{{ util.make_icon('exclamation-triangle') }}
+    <p class="text-warning-emphasis">{{ util.make_icon('exclamation-triangle') }}
         {% trans %}
             Deleting a field includes deletion of all data, which is stored
             in this field in any registration/course/lodgement. Changing

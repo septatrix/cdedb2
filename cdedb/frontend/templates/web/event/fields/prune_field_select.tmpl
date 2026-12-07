@@ -29,13 +29,13 @@
 
 {% block content %}
     <form action="{{ cdedblink('event/prune_fields') }}" method="POST" id="prunefieldsform">
-        <p class="text-info">
+        <p class="text-info-emphasis">
             {{ util.make_icon("info-circle") }}
             {% trans %}
                 Select a custom data field to prune data stored for this field from all associated entities (registrations/courses/lodgements).
             {% endtrans %}
         </p>
-        <p class="text-warning">
+        <p class="text-warning-emphasis">
             {{ util.make_icon("exclamation-triangle") }}
             {% trans boolean = gettext(enums["FieldDatatypes"].bool|string), set_field = gettext("Set Field") %}
                 This will preserve the information whether there was some data stored in the field. It will do nothing for boolean ({{ boolean }}) fields.

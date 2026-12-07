@@ -150,10 +150,10 @@
                 {% if own_vote %}
                     {# If there are no > in a preferential vote, you abstained #}
                     {% if own_vote == MAGIC_ABSTAIN or (">" not in own_vote and not ambience['ballot']['votes']) %}
-                        <span class='text-warning'>{% trans %}You have abstained.{% endtrans %}</span>
+                        <span class='text-warning-emphasis'>{% trans %}You have abstained.{% endtrans %}</span>
                         {% trans %}You can make your choice below, during the voting period.{% endtrans %}
                     {% else %}
-                        <span class='text-success'>{% trans %}You already voted.{% endtrans %}</span>
+                        <span class='text-success-emphasis'>{% trans %}You already voted.{% endtrans %}</span>
                         {% trans %}
                             You can check your vote below and change it
                             before the end of the voting period.

@@ -55,7 +55,7 @@
         {# Display a warning and submit buttons.
            For creation additionally allow specifying presiders and creating mailinglists. #}
         {% if "assembly" in ambience %}
-            {{ util.form_input_static(aclass='text-info', icon='info-circle',
+            {{ util.form_input_static(aclass='text-info-emphasis', icon='info-circle',
                                       value=gettext("Warning: All changes will be immediately "
                                                     "visible to all CdE-Members and Assembly-Participants.")) }}
             {{ util.form_input_submit(label=gettext("Save"), cancellink=cdedblink("assembly/show_assembly")) }}
@@ -71,7 +71,7 @@
             {{ util.form_input_checkbox(name="create_attendee_list", label=gettext("Create Attendee Mailinglist")) }}
             {{ util.form_input_checkbox(name="create_presider_list", label=gettext("Create Presider Mailinglist")) }}
 
-            {{ util.form_input_static(aclass='text-info', icon='info-circle',
+            {{ util.form_input_static(aclass='text-info-emphasis', icon='info-circle',
                                       value=gettext("Warning: The Assembly will be immediately "
                                                     "visible to all CdE-Members.")) }}
             {{ util.form_input_submit(label=gettext("Create"), cancellink=cdedblink('assembly/index')) }}

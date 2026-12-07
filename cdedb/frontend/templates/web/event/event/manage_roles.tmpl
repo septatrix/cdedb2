@@ -52,7 +52,7 @@
             );
         </script>
         {% if ambience['event'].id in user.orga %}
-            <p class="form-text no-color text-warning">
+            <p class="form-text no-color text-warning-emphasis">
                 {{- util.make_icon('exclamation-triangle') }}{{ nbsp -}}
                 {% trans %}
                      You should not add/remove orgas for your own event.
@@ -116,7 +116,7 @@
                 </script>
             {% endif %}
 
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}{{ nbsp -}}
                 {% trans %}
                     Caretakers have the same access to a specific event as orgas, allowing them to do anything an orga can do.
@@ -172,7 +172,7 @@
                 </script>
             {% endif %}
 
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}{{ nbsp -}}
                 {% trans %}
                     Checkin helpers have read access to all non-personal data in your event.

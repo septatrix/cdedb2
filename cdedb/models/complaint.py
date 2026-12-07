@@ -60,13 +60,13 @@ class ComplaintEntryStatus(enum.Enum):
         }:
             ret.append("text-unmuted")
         if self == self.pending_measure:
-            ret.append("text-info")
+            ret.append("text-info-emphasis")
         return " ".join(ret)
 
     def timespan_styles(self) -> str:
         ret = []
         if self == self.pending_measure:
-            ret.extend(["text-info", "text-italic"])
+            ret.extend(["text-info-emphasis", "text-italic"])
         return " ".join(ret)
 
     def list_group_item_styles(self) -> str:

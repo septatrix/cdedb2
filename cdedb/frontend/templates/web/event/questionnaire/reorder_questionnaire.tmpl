@@ -34,7 +34,7 @@
             <div class="orderrow-outer {{ entry.entry_get_drow_html_classes()|join(" ") }}" data-id="{{ loop.index0 }}" tabindex="0">
                 <div class="orderrow-inner clearfix" draggable="true">
                     <div class="orderrow-indicator">
-                        <span class="badge badge-primary">
+                        <span class="badge text-bg-primary">
                             {{ loop.index0 }}
                         </span>
                     </div>
@@ -63,7 +63,7 @@
                             {% endif %}
                             {% if FIELD.entries %}
                                 <div class="miniature-text">
-                                    {{ util.make_icon('angle-down', aclass='float-right') }}
+                                    {{ util.make_icon('angle-down', aclass='float-end') }}
                                     {{ save_to(FIELD) }}
                                 </div>
                             {% else %}
@@ -126,7 +126,7 @@
                                     {{ gettext("{}. Choice")|format(i + 1) }}
                                 </div>
                                 <div class="miniature-text">
-                                    {{ util.make_icon('angle-down', aclass='float-right') }}
+                                    {{ util.make_icon('angle-down', aclass='float-end') }}
                                     &lt;{% trans %}Course{% endtrans %}&gt;
                                 </div>
                             {% endfor %}
@@ -134,7 +134,7 @@
                                 {{ gettext("Instructed Course") }}
                             </div>
                             <div class="miniature-text">
-                                {{ util.make_icon('angle-down', aclass='float-right') }}
+                                {{ util.make_icon('angle-down', aclass='float-end') }}
                                 &lt;{% trans %}Course{% endtrans %}&gt;
                             </div>
                         {% endfor %}
@@ -165,7 +165,7 @@
                             {% trans %}Mixed Lodging{% endtrans %}
                         </div>
                         <div class="miniature-text">
-                            {{ util.make_icon('angle-down', aclass='float-right') }}
+                            {{ util.make_icon('angle-down', aclass='float-end') }}
                             {{ save_to(gettext("Mixed Lodging")) }}
                         </div>
                     {% elif entry.name == "FotoNotice" %}

@@ -101,7 +101,7 @@
 
         {% call util.form_input_general(displayerrors=False) %}
             {% if ambience['event'].use_additional_questionnaire %}
-                <p class="text-info nosp">
+                <p class="text-info-emphasis nosp">
                     {{ util.make_icon('info-circle') }}
                     {% trans %}
                         After registration, you will find the ‘Questionnaire’ with further questions of the orga team in
@@ -109,7 +109,7 @@
                     {% endtrans %}
                 </p>
             {% else %}
-                <p class="text-info nosp">
+                <p class="text-info-emphasis nosp">
                     {{ util.make_icon('info-circle') }}
                     {% trans %}
                         The orga team of this event may ask you for further data later, using the ‘Questionaire’.
@@ -131,7 +131,7 @@
         {% if not preview %}
             {% if age_class.with_guardian() %}
                 {{ util.form_input_static(
-                        aclass='text-info', icon='info-circle', anid="minor-with-guardian",
+                        aclass='text-info-emphasis', icon='info-circle', anid="minor-with-guardian",
                         value=gettext("I confirm that I will attend the event only under the supervision of a parent who will attend the same event.")) }}
             {% endif %}
             {{ util.form_input_submit(label=gettext("Register"), cancellink=cdedblink('event/show_event')) }}

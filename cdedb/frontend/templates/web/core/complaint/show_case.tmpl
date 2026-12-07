@@ -241,7 +241,7 @@
             {% for case_id in related_cases.keys()|sort if not related_cases[case_id] %}
                 <li>
                     {{ gettext("Case {}")|s|format(case_id) }}:
-                    <strong class="text-warning">
+                    <strong class="text-warning-emphasis">
                         {{ util.make_icon('exclamation-triangle', title=gettext("Warning")) }}
                         {{ gettext("Not shown due to own involvement or potential bias.") }}
                     </strong>
@@ -305,7 +305,7 @@
         {# Differentiate between dataclass and log entries, where the latter lack the "entry_type" #}
         {% if entry|hasattr("entry_type") %}
             <div id="entry{{ entry.id }}" class="list-group-item {{ entry.status.list_group_item_styles() }}">
-                <div class="float-right text-right">
+                <div class="float-end text-end">
                     {{ generic_complaint.entry_version_timespan(entry.active_version) }}
                     <div class="p button-par">
                         {% if entry.entry_type.possible_children != [enums["ComplaintEntryType"].revocation_explanation]|set %}
@@ -372,7 +372,7 @@
             </div>
         {% elif entry['code'].is_historic %}
             <div id="logentry{{ entry.id }}" class="list-group-item">
-                <div class="float-right text-right">
+                <div class="float-end text-end">
                     {{ entry['ctime']|datetime(lang=lang) }}
                 </div>
                 <strong>

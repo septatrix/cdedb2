@@ -56,13 +56,13 @@
                     <a href={{ cdedblink("core/index") }} class="logo">
                         <img src="{{ staticurl("logo.svg") }}" alt="CdE-Datenbank" />
                     </a>
-                    <div class="float-right text-right">
+                    <div class="float-end text-end">
                         {% if CDEDB_DEV %}
-                            <span class="text-danger text-uppercase small">Development Mode</span>
+                            <span class="text-danger-emphasis text-uppercase small">Development Mode</span>
                             <span class="d-md-none">|</span>
                             <br class="d-none d-md-inline" />
                         {% elif CDEDB_OFFLINE_DEPLOYMENT %}
-                            <span class="text-info text-uppercase small">Offline Deployment</span>
+                            <span class="text-info-emphasis text-uppercase small">Offline Deployment</span>
                             <span class="d-md-none">|</span>
                             <br class="d-none d-md-inline" />
                         {% endif %}
@@ -89,11 +89,11 @@
                             </form>
                             |
                         {% endif %}
-                        <span class="text-info text-uppercase small">
+                        <span class="text-info-emphasis text-uppercase small">
                             {{ util.href(docurl("index"), gettext("Doc"), title=gettext("Documentation"), icon="book") }}
                         </span>
                         |
-                        <span class="text-info text-uppercase small">
+                        <span class="text-info-emphasis text-uppercase small">
                             {{ util.href("https://www.cde-ev.de", "Website", title="Website", icon="external-link-alt")  }}
                         </span>
                     </div>
@@ -101,12 +101,12 @@
                 {% if jshint %}
                     <noscript>
                         {% if jshint == 'strong' %}
-                            <div class="text-right text-danger">
+                            <div class="text-end text-danger-emphasis">
                                 {{ util.make_icon('exclamation-triangle') }}
                                 {% trans %}This site provides additional functionality with JavaScript enabled.{% endtrans %}
                             </div>
                         {% else %}
-                            <div class="text-right text-warning">
+                            <div class="text-end text-warning-emphasis">
                                 {{ util.make_icon('exclamation-triangle') }}
                                 {% trans %}This site can be used more easily with JavaScript enabled.{% endtrans %}
                             </div>
@@ -120,7 +120,7 @@
                 <button type="button" class="navbar-toggler collapsed d-none" data-toggle="collapse"
                         data-target="#navbar-collapse-1" aria-controls="navbar-collapse-1" aria-expanded="false"
                         id="button-navbar-toggle">
-                    <span class="sr-only">{% trans %}Display Main Menu{% endtrans %}</span>
+                    <span class="visually-hidden">{% trans %}Display Main Menu{% endtrans %}</span>
                     {# Bootstrap's .navbar-toggler-icon is a data URI, which is forbidden by our CSP. #}
                     {{ util.make_icon("bars") }}
                 </button>
@@ -132,7 +132,7 @@
                                 <form action="{{ cdedblink("core/logout") }}" method="POST" id="logoutform"
                                   class="form-inline">
                                     <span class="navbar-text">
-                                        <span class="sr-only">{% trans %}Logged-In as{% endtrans %}</span>
+                                        <span class="visually-hidden">{% trans %}Logged-In as{% endtrans %}</span>
                                         <span id="displayname">
                                             {{ util.href(cdedblink("core/mydata"), user.given_names, icon="user") }}
                                         </span>
@@ -153,7 +153,7 @@
                         </li>
                     </ul>
 
-                    <ul class="navbar-nav mr-auto">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
                             {{ util.href(cdedblink("core/index"), gettext("Index"), icon="home",
                                          aclass="nav-link", active=(mainnav_active == 'core')) }}
@@ -201,7 +201,7 @@
                 </nav>
                 <div class="col-md-9">
                     {% if self.breadcrumb() %}
-                        <h6 id="bc-title" class="sr-only">{% trans %}You are here:{% endtrans %}</h6>
+                        <h6 id="bc-title" class="visually-hidden">{% trans %}You are here:{% endtrans %}</h6>
                         <nav id="breadcrumb">
                             <ol class="breadcrumb breadcrumb-hanging" aria-labelledby="bc-title">
                                 {% block breadcrumb %}{% endblock %}

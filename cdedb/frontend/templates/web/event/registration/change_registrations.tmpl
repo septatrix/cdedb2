@@ -35,7 +35,7 @@
 {% macro form_input_optional(name='', label='', anid=none, info='') %}
     <div class="form-group row {% if name in errors %}has-error{% endif %}">
         {% if label %}
-            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-sm-4 col-form-label text-sm-right">
+            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-sm-4 col-form-label text-sm-end">
                 {{ label }}
             </label>
         {% endif %}
@@ -55,7 +55,7 @@
                     <input type="checkbox" name="enable_{{ name }}" value="True" class="form-check-input enable-input"
                            {% if anid %}id="enable_{{ anid }}" data-input="{{ anid }}"{% endif %}
                            {% if values.get("enable_{}".format(name), False) %}checked{% endif %} />
-                    <span class="sr-only">
+                    <span class="visually-hidden">
                         {% if label %}
                             {% trans label=label %}
                                 Overwrite ”{{ label }}”
@@ -104,7 +104,7 @@
 
         <h3 class="heading-underline">{% trans %}Status{% endtrans %}</h3>
 
-        <p class="text-info">
+        <p class="text-info-emphasis">
             {{ util.make_icon('info-circle') }}
             {% trans my_registration=util.href(cdedblink('event/registration_status'), gettext("My Registration")) %}
                 The registered people are able to see their current registration status, the payment status and – for

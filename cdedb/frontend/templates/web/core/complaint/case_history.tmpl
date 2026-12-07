@@ -35,7 +35,7 @@
         {# Differentiate between dataclass and log entries, where the latter lack the "entry_type" #}
         {% if entry|hasattr("entry_type") %}
             <div id="entry{{ entry.id }}" class="list-group-item {{ entry.status.list_group_item_styles() }}">
-                <div class="float-right text-right">
+                <div class="float-end text-end">
                     {% trans count=entry.all_versions|length %}
                         {{ count }} versions
                     {% endtrans %}
@@ -71,7 +71,7 @@
                             {% if not loop.first %}
                                 <hr class="nosp" />
                             {% endif %}
-                            <div class="float-right text-right">
+                            <div class="float-end text-end">
                                 {{ generic_complaint.entry_version_timespan(version) }}
                                 {% if version.dtime %}
                                     <div class="p button-par">
@@ -97,7 +97,7 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <strong {% if version.is_purged %}class="text-danger" style="text-decoration: line-through;"{% endif %}>
+                            <strong {% if version.is_purged %}class="text-danger-emphasis" style="text-decoration: line-through;"{% endif %}>
                                 {{- gettext("Version {}")|format(loop.index) -}}
                             </strong>
                             {% if version.is_purged %}({% trans %}purged{% endtrans %}){% endif %}
@@ -161,7 +161,7 @@
             </div>
         {% elif entry['code'].is_historic %}
             <div id="logentry{{ entry.id }}" class="list-group-item">
-                <div class="float-right text-right">
+                <div class="float-end text-end">
                     {{ entry['ctime']|datetime(lang=lang) }}
                 </div>
                 <strong>

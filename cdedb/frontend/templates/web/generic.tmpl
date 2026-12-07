@@ -509,13 +509,13 @@
                             <th>
                                 {{ query.spec[field].get_title(gettext) }}
                                 {% if values.get("qop_{}".format(field)) %}
-                                    <span class="badge badge-secondary" title="{% trans %}filtered column{% endtrans %}">
+                                    <span class="badge text-bg-secondary" title="{% trans %}filtered column{% endtrans %}">
                                         {{- util.make_icon('filter') -}}
                                     </span>
                                 {% endif %}
                                 {% for i in range(MAX_QUERY_ORDERS) %}
                                     {% if values.get("qord_" + i|string) == field %}
-                                        <span id="queryresult-sorted-column-marker" class="badge badge-secondary" title="{% trans %}sorted column{% endtrans %}">
+                                        <span id="queryresult-sorted-column-marker" class="badge text-bg-secondary" title="{% trans %}sorted column{% endtrans %}">
                                         {%- if values.get("qord_" + i|string + "_ascending") == "False" -%}
                                             {{- util.make_icon('sort-alpha-down') -}}
                                         {%- else -%}
@@ -637,7 +637,7 @@
             </tfoot>
         </table>
         </div>
-        <p class="text-info">
+        <p class="text-info-emphasis">
             {{ util.make_icon('info-circle') }}
             {% trans %}
                 Press <code>Ctrl</code> and click anywhere in a result line to (un)select it additionally to already selected lines.
@@ -700,7 +700,7 @@
             {{ label }}
             <span class="nav-tab-error">
                 &emsp;
-                <span class="text-danger">
+                <span class="text-danger-emphasis">
                     {{ util.make_icon("exclamation-triangle") }}
                 </span>
             </span>
@@ -730,12 +730,12 @@
         </div>
         {# Show info if event was selected but has no courses. #}
         <div class="pcourse-nocourses-info {{ "softhide" if not (values.get(input_name_prefix + "pevent_id") and not pcourse_entries) }}"">
-            {{ util.form_input_static(aclass='text-info genesis-realm-specific pcourse-info', icon='info-circle', label=gettext("Course"),
+            {{ util.form_input_static(aclass='text-info-emphasis genesis-realm-specific pcourse-info', icon='info-circle', label=gettext("Course"),
                                       value=gettext("No courses available for this event."), small=small) }}
         </div>
         {# Show info if no event was selected. #}
         <div class="pcourse-noevent-info pcourse-nojs-info {{ "softhide" if values.get(input_name_prefix + "pevent_id") }}">
-            {{ util.form_input_static(aclass='text-info genesis-realm-specific pcourse-info', icon='info-circle', label=gettext("Course"),
+            {{ util.form_input_static(aclass='text-info-emphasis genesis-realm-specific pcourse-info', icon='info-circle', label=gettext("Course"),
                                       value=gettext("Course choices will be displayed after selecting an event."), small=small) }}
         </div>
         {% if not jshint %}

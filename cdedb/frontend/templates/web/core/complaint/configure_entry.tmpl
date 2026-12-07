@@ -115,7 +115,7 @@
                                             info=infotext) }}
             {% endif %}
             {% if entry_type.is_measure %}
-                {{ util.form_input_static(aclass='text-warning fw-bold', icon='exclamation-triangle',
+                {{ util.form_input_static(aclass='text-warning-emphasis fw-bold', icon='exclamation-triangle',
                                       value=gettext("Warning: This entry will be visible to all enforcers and the user themselves. Pseudonymize other involved people here, and defer details to other entries.")) }}
             {% endif %}
             {% if entry_type.allows_attachment %}

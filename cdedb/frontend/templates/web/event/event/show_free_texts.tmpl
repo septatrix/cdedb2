@@ -23,7 +23,7 @@
 {% macro render_free_text_panel(key, title, description, icon, markdown=True) %}
     {% call util.bootstrap_panel(
             title=title, icon=icon, anid="panel-" + key,
-            footer_class="text-info", footer_icon="info-circle", footer_text=description,
+            footer_class="text-info-emphasis", footer_icon="info-circle", footer_text=description,
             button=generic.edit_free_text_button(key, display=(edit != key))) %}
         {# Form is hidden unless edit matches. #}
         <form action="{{ cdedblink('event/change_free_text') }}" method="POST"
@@ -57,7 +57,7 @@
                 <i class="text-muted">{% trans %}Not set yet.{% endtrans %}</i>
             {%- endif %}
         </div>
-        <div id="{{ key }}-unsaved-changed" style="display: none;" class="text-warning">
+        <div id="{{ key }}-unsaved-changed" style="display: none;" class="text-warning-emphasis">
             <br />
             {{ util.make_icon('exclamation-triangle') }}{{ nbsp }}
             {%- trans %}Changes to this free text have not been saved.{% endtrans %}

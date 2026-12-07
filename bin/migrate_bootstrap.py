@@ -202,11 +202,20 @@ BS4_TO_BS5: dict[str, Mapping] = {
         "custom-control-label": "form-check-label",
         "custom-switch": "form-switch",
         "form-row": "row g-2",
-        "form-group": "mb-1",
+        # `.form-group` was removed, but we keep it as a project class
+        # (styled in `_components5.scss`), since our scripts rely on it.
+        # `.input-group-prepend`/`-append` were removed as well,
+        # but their content must be unwrapped, which is done manually.
+    },
+    "colors": {
+        # BS5.3 derives the plain text colors from the saturated brand colors,
+        # the emphasis variants correspond to the text colors of BS3.
+        "text-success": "text-success-emphasis",
+        "text-info": "text-info-emphasis",
+        "text-warning": "text-warning-emphasis",
+        "text-danger": "text-danger-emphasis",
     },
     "drop": {
-        "input-group-append": "",
-        "input-group-prepend": "",
         "media": "d-flex",
         "media-body": "flex-grow-1",
     },

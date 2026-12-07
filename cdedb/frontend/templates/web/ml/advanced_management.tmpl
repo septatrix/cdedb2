@@ -37,7 +37,7 @@
     {% endif %}
 {% endblock %}
 {% block content %}
-     <p class="text-info">
+     <p class="text-info-emphasis">
         {{ util.make_icon('info-circle') }}
         {% trans %}
             Note that every change can take up to 15 minutes to take effect.
@@ -79,7 +79,7 @@
                 {% for subscription_override, persona in subscription_overrides.items() %} {# This is already sorted. #}
                     <li class="hide-hover-container clearfix-after">
                         {% if subscription_override in defects %}
-                            {{ util.make_icon('exclamation-triangle', aclass="text-danger",
+                            {{ util.make_icon('exclamation-triangle', aclass="text-danger-emphasis",
                                         title=gettext("Subscribed with defect address, will not receive any mails.")) }}
                             {{ util.persona_anchor(persona, ml_id=ambience['mailinglist']['id'],
                                         aclass='text-muted') }}
@@ -208,7 +208,7 @@
             {% endtrans %}
         </p>
         {% if user.admin_views.has(AdminViews.ml_mgmt) %}
-            <p class="text-danger">
+            <p class="text-danger-emphasis">
                 {{ util.make_icon('exclamation-triangle') }}
                 {% trans %}
                     This should only be used as a cleanup for specific tools like the account merger.

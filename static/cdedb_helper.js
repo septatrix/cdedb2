@@ -297,7 +297,7 @@
         const loading_spinner = `
 <div class="text-center">
     <span class="fas fa-sync fa-spin" aria-hidden="true"></span>
-    <span class="sr-only">${translations["loading"]}</span>
+    <span class="visually-hidden">${translations["loading"]}</span>
 </div>
         `;
         const modal = `

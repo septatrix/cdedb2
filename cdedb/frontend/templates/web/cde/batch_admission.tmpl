@@ -109,7 +109,7 @@
                     {% if dataset['problems'] or dataset['warnings'] %}
                         <ul class="list-unstyled" id="problems{{ dataset['lineno'] }}">
                             {% for key, problem in dataset['problems'] %}
-                                <li class="text-danger">
+                                <li class="text-danger-emphasis">
                                     {{ util.make_icon('exclamation-circle', title=gettext("Error")) }}
                                     {% if key %}
                                         <em class="row-col-key" data-row="{{ dataset['lineno'] }}"
@@ -121,7 +121,7 @@
                                 </li>
                             {% endfor %}
                             {% for key, warning in dataset['warnings'] %}
-                                <li class="text-warning">
+                                <li class="text-warning-emphasis">
                                     {{ util.make_icon('exclamation-triangle', title=gettext("Warning")) }}
                                     {% if key %}
                                         <em class="row-col-key" data-row="{{ dataset['lineno'] }}"

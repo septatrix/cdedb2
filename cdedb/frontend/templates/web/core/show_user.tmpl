@@ -85,7 +85,7 @@
                                              title=gettext("Logout Everywhere"), icon="power-off",
                                              aclass="btn btn-danger btn-sm") }}
                     </form>
-                    {{ util.href(docurl('Realm_Core_Privacy'), gettext("Who can see my data?"),aclass="btn btn-info btn-sm float-right", icon="question-circle") }}
+                    {{ util.href(docurl('Realm_Core_Privacy'), gettext("Who can see my data?"),aclass="btn btn-info btn-sm float-end", icon="question-circle") }}
                 {% endif %}
             {% elif not ambience['persona']['is_purged'] %}
                 {{ util.href(cdedblink('core/dearchive_persona_form'), gettext("Restore Account"),
@@ -473,7 +473,7 @@
                     {% endif %}
                     {%- if user.admin_views.has_any(AdminViews.core_user, AdminViews.ml_user) or data['id'] == user.persona_id %}
                         {% if email_report and email_report.status in enums['EmailStatus'].notable_states() %}
-                            <span class="text-danger">({{gettext(email_report.status|string)}})
+                            <span class="text-danger-emphasis">({{gettext(email_report.status|string)}})
                         {% endif %}
                     {% endif %}
                     {%- if user.admin_views.has_any(AdminViews.core_user, AdminViews.ml_user) %}

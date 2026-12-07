@@ -45,7 +45,7 @@
 {% endblock %}
 
 {% block content %}
-    <p class="text-info">
+    <p class="text-info-emphasis">
         {{ util.make_icon("info-circle") }}
         {% trans %}
             This form can be used to set the individual value of the chosen custom data field for multiple registrations at once.
@@ -53,7 +53,7 @@
     </p>
     {% if ordered %}
         <form action="{{ cdedblink('event/field_multiset') }}" method="POST" id="fieldform" class="protect">
-            <p class="multiset-explanation text-info" style="display: none;">
+            <p class="multiset-explanation text-info-emphasis" style="display: none;">
                 {{ util.make_icon("info-circle") }}
                 {% trans %}
                     Changed entries are highlighted in yellow.

@@ -77,7 +77,7 @@
 
         {% if multitrack %}
             {{ util.h(n_("Course Tracks"), level=3, underline=True) }}
-            {{ util.output_info(cancel_info, aclass="text-info") }}
+            {{ util.output_info(cancel_info, aclass="text-info-emphasis") }}
         {% endif %}
 
         {% for track in ambience['event'].tracks.values() %}

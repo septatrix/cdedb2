@@ -95,7 +95,7 @@
                 </ul>
                 <ul id="transaction{{ t_id }}_errors" class="list-unstyled">
                         {% for key, problem in data["errors{}".format(t_id)] %}
-                            <li class="text-danger">
+                            <li class="text-danger-emphasis">
                                 {{ util.make_icon('exclamation-circle', title=gettext("Error")) }}
                                 <em>{{ key }}</em>:
                                 {{ util.format_error(problem) }}
@@ -104,7 +104,7 @@
                 </ul>
                 <ul id="transaction{{ t_id }}_warnings" class="list-unstyled">
                         {% for key, problem in data["warnings{}".format(t_id)] %}
-                            <li class="text-warning">
+                            <li class="text-warning-emphasis">
                                 {{ util.make_icon('exclamation-triangle', title=gettext("Warning")) }}
                                 <em>{{ key }}</em>:
                                 {{ util.format_error(problem) }}
@@ -193,12 +193,12 @@
             {{ util.input_hidden(name="date") }}
             <div class="p">
             {% if params["has_error"] %}
-                <div id="has_error_summary" class="text-danger">
+                <div id="has_error_summary" class="text-danger-emphasis">
                     {% trans count=params["has_error"]|length %}{{ count }} Transactions with Errors{% endtrans %}
                 </div>
             {% endif %}
             {% if params["has_warning"] %}
-                <div id="has_warning_summary" class="text-warning">
+                <div id="has_warning_summary" class="text-warning-emphasis">
                     {% trans count=params["has_warning"]|length %}{{ count }} Transactions with Warnings{% endtrans %}
                 </div>
             {% endif %}

@@ -192,7 +192,7 @@
             var f = fieldList[number];
 
             var $button = $('<button></button>', {
-                'class': "btn btn-sm btn-danger float-right",
+                'class': "btn btn-sm btn-danger float-end",
                 'type': "button",
                 'title': settings.labels['del_filter'] || ''
             })
@@ -475,7 +475,7 @@
             }[f.type] ?? ['0→9','9→0'];
 
             var $button = $('<button></button>', {
-                'class': "btn btn-sm btn-danger float-right",
+                'class': "btn btn-sm btn-danger float-end",
                 'type': "button",
                 'title': settings.labels['del_sort'] || ''
             })
@@ -499,7 +499,7 @@
                           {'class': "list-group-item queryform-filterbox",
                            'data-id': number,
                            'id': 'qf-sort-row-' + unique_counter})
-                    .append($('<span></span>',{'class': 'num badge badge-secondary'})).append('&ensp;')
+                    .append($('<span></span>',{'class': 'num badge text-bg-secondary'})).append('&ensp;')
                     .append(f.name).append('&ensp;')
                     .append($sortselector).append('&ensp;')
                     .append($button);

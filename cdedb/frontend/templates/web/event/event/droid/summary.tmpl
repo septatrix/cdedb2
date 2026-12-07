@@ -21,7 +21,7 @@
 {% block content %}
     {% if new_token %}
         {% call util.bootstrap_panel(title=gettext("Your New Orga Token"), icon="robot", aclass="card-success") %}
-            <p class="text-danger">
+            <p class="text-danger-emphasis">
                 {{ util.make_icon("exclamation-triangle") }}
                 {% trans %}The token cannot be shown again later. Write it down somewhere safe now!{% endtrans %}
             </p>
@@ -32,7 +32,7 @@
         {{ util.href(cdedblink('event/create_orga_token_form'), gettext("Create Orga Token"),
                                icon='plus', aclass='btn btn-success btn-sm', readonly=not is_privileged_for('create_orga_token')) }}
     </p>
-    <p class="text-warning">
+    <p class="text-warning-emphasis">
         {% trans %}
             Orga Tokens allow for automated access to event data. With such a token a programm may create and download
             a partial export, containing all information about courses, lodgements and registrations including personal

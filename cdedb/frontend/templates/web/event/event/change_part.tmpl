@@ -29,7 +29,7 @@
 {% endblock %}
 
 {% block content %}
-    <p class="text-warning">{{ util.make_icon('exclamation-triangle') }}
+    <p class="text-warning-emphasis">{{ util.make_icon('exclamation-triangle') }}
         {% trans %}
             Event parts and course tracks can only be created or deleted if no
             registrations are present yet. Course tracks can only be deleted, if
@@ -162,7 +162,7 @@
 
         {% if not has_registrations %}
             <p>
-                <button type="button" class="btn btn-success softhide float-right" id="track-drow-addbutton">
+                <button type="button" class="btn btn-success softhide float-end" id="track-drow-addbutton">
                     {{ util.make_icon('plus') }} {% trans %}Add Coursetrack{% endtrans %}
                 </button>
             </p>

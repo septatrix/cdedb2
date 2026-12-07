@@ -174,7 +174,7 @@
     {% if ambience['event'].grouped_fields[association]|length > 0 %}
         <h3 class="heading-underline">{% trans %}Custom Fields{% endtrans %}</h3>
         {% if is_restricted %}
-            <p class="text-info">
+            <p class="text-info-emphasis">
                 {{ util.make_icon("info-circle") }}{{ nbsp -}}
                 {% trans %}
                     Checkin helpers may only access a subset of custom fields.
@@ -409,7 +409,7 @@
     <div class="card {{ aclass }} {{ entry.entry_get_drow_html_classes()|join(" ") if entry }}"
          data-drow-id="{{ part_id }}">
         <div class="card-header">
-            <div class="float-right">
+            <div class="float-end">
                 <span class="drow-hide">
                     {% if not entry %}
                         {{ util.input_checkbox(
@@ -554,7 +554,7 @@
         {% set footer_texts = entry.get_footer_texts(ambience["event"]) if entry else [] %}
         {% if footer_texts %}
             <div class="card-footer">
-                <div class="text-info">
+                <div class="text-info-emphasis">
                     {% for text, params in footer_texts %}
                         {{ util.output_info(gettext(text)|format(**params), aclass="form-text") }}
                     {% endfor %}
@@ -615,8 +615,8 @@
         {{ util.make_icon('campground', aclass='fag', title=gettext("May sleep on a camping mat.")) }}
     {%- elif is_camping_mat %}
         <span title="{{ gettext("Assigned to, but may not sleep on a camping mat.") }}">
-            {{- util.make_icon('campground', aclass='text-warning') -}}
-            {{- util.make_icon('exclamation', aclass='text-warning') -}}
+            {{- util.make_icon('campground', aclass='text-warning-emphasis') -}}
+            {{- util.make_icon('exclamation', aclass='text-warning-emphasis') -}}
         </span>
     {%- endif %}
 {%- endmacro %}
@@ -630,7 +630,7 @@
 {%- endmacro %}
 
 {% macro _fee_amount_td(amount, fee_id) %}
-    <td class="text-right" id="eventfee_amount_{{ fee_id }}">
+    <td class="text-end" id="eventfee_amount_{{ fee_id }}">
         {{ _print_fee_amount(amount) }}
     </td>
 {% endmacro %}
@@ -646,7 +646,7 @@
 {%- endmacro %}
 
 {% macro _fee_amount_range_td(fee) %}
-    <td class="text-right" id="eventfee_amount_{{ fee.id }}">
+    <td class="text-end" id="eventfee_amount_{{ fee.id }}">
         <strong>
             {{ _print_fee_amount_range(fee) }}
         </strong>
@@ -671,7 +671,7 @@
         {{- nbsp -}}
         {{- gettext(kind|string) -}}
     {%- endif -%}
-    <small class="nowrap text-muted float-right" style="margin-left: 1em;">
+    <small class="nowrap text-muted float-end" style="margin-left: 1em;">
         {{- util.make_icon(kind.category.get_icon(), title=gettext("Category_[[EventFee]]") + ": " + gettext(kind.category|string)) -}}
             {{- nbsp -}}
         {{- util.make_icon(kind.budget.get_icon(), title=gettext("Budget_[[EventFee]]") + ": " + gettext(kind.budget|string)) -}}
@@ -698,7 +698,7 @@
             <tr>
                 <th>{% trans %}Type{% endtrans %}</th>
                 <th>{% trans %}Title{% endtrans %}</th>
-                <th class="text-right">{% trans %}Amount{% endtrans %}</th>
+                <th class="text-end">{% trans %}Amount{% endtrans %}</th>
                 {% if not js_preview and complex_fee %}
                     <th></th>
                 {% endif %}
@@ -746,7 +746,7 @@
                     {% else %}
                         {{ fee.title }}
                         {%- if fee.notes %}{{ nbsp -}}
-                            <span class="float-right">
+                            <span class="float-end">
                                 {{- util.make_icon("tag") -}}
                             </span>
                         {%- endif %}
@@ -784,10 +784,10 @@
                         <form action="{{ cdedblink("event/add_personalized_fee", {'fee_id': fee.id}) }}"
                               method="POST" id="addpersonalizedfeeform{{ fee.id }}">
                             {{ util.anti_csrf_token("event/add_personalized_fee") }}
-                            <td class="text-right">
+                            <td class="text-end">
                                 {% call util.output_errors("amount" + fee.id|string, wrapper=True) %}
                                     {{ util.input_text("amount" + fee.id|string, type="number", placeholder="",
-                                                       aclass="form-control float-right no-number-arrows",
+                                                       aclass="form-control float-end no-number-arrows",
                                                        attributes='style="width:5em" step="0.01"'|safe) }}
                                 {% endcall %}
                             </td>
@@ -817,11 +817,11 @@
                                     anid="eventfee_paid_" + fee.id|string) }}:
                     </td>
                     <td class="nowrap" style="padding-left: 0">
-                        <span class="float-right" id="eventfee_total_owed_{{ fee.id }}">
+                        <span class="float-end" id="eventfee_total_owed_{{ fee.id }}">
                             {{ _print_fee_amount(fee_stats[fee.kind][fee.id].total_owed) }}
                         </span>
                         <br />
-                        <span class="float-right" id="eventfee_total_paid_{{ fee.id }}">
+                        <span class="float-end" id="eventfee_total_paid_{{ fee.id }}">
                             {{ _print_fee_amount(fee_stats[fee.kind][fee.id].total_paid) }}
                         </span>
                     </td>
@@ -844,7 +844,7 @@
                             {{ util.href(
                                     cdedblink("event/personalized_fee_multiset", {'fee_id': fee.id}),
                                     anid="personalized_fee{}_multiset".format(fee.id),
-                                    label=None, icon="calculator", aclass="btn btn-sm btn-warning float-right",
+                                    label=None, icon="calculator", aclass="btn btn-sm btn-warning float-end",
                                     readonly=not is_privileged_for('personalized_fee_multiset') or ambience['event'].is_balanced,
                                     title=(
                                         gettext("Event is balanced. May not change fee configuration.")
@@ -942,7 +942,7 @@
                     <td style="padding-right: 1em">
                         {{ gettext(kind|string) }}
                     </td>
-                    <td class="text-right">
+                    <td class="text-end">
                         {{ amount|money(lang=lang) }}
                     </td>
                 </tr>
@@ -953,7 +953,7 @@
                 <td>
                     {% trans %}Total{% endtrans %}
                 </td>
-                <td class="text-right">
+                <td class="text-end">
                     {{ complex_fee.amount|money(lang=lang) }}
                 </td>
             </tr>
@@ -969,7 +969,7 @@
         {% do params.update(registration_id=registration_id) %}
     {% endif %}
     {{ util.href(cdedblink('event/registration_fee_qr', params), label=gettext("QR"),
-                 icon='qrcode', aclass="btn btn-xs btn-light float-right", anid="show-registration-fee-qr",
+                 icon='qrcode', aclass="btn btn-xs btn-light float-end", anid="show-registration-fee-qr",
                  title=gettext("Bank transfer data as QR code")) }}
     <script nonce="{{ csp_nonce }}">
         $("#show-registration-fee-qr").cdedbQRCodeModal(
@@ -985,7 +985,7 @@
     {% if is_privileged_for("change_free_text") %}
         {{ util.href(
             cdedblink("event/show_free_texts", {'edit': key}), label=label, icon="pen", anid=key + '-edit',
-            aclass="btn btn-warning" + (" btn-xs" if small else " btn-sm") + (" float-right" if pull_right else ""),
+            aclass="btn btn-warning" + (" btn-xs" if small else " btn-sm") + (" float-end" if pull_right else ""),
             attributes=('style="color: #fff;' + ('' if display else 'display: none;') + '"')|s) }}
     {% endif %}
 {% endmacro %}
@@ -1026,7 +1026,7 @@
                     {{ util.input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-bottomright") }}
                 </div>
             {% else %}
-                {{ util.form_input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-right") }}
+                {{ util.form_input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-end") }}
             {% endif %}
         </form>
 

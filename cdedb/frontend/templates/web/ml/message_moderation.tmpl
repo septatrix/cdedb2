@@ -59,7 +59,7 @@
             {% endtrans %}
         </p>
     {% else %}
-        <p class="text-info" id="help-text-box">
+        <p class="text-info-emphasis" id="help-text-box">
          {{ util.make_icon('info-circle') }}
          {% trans %}
              If you reject a message, its author will receive a notification message. If you discard a message, no
@@ -133,14 +133,14 @@
                                                 {{- msg.message.body_html -}}
                                             </pre>
                                             {% if not msg.message.body and ambience["mailinglist"].convert_html %}
-                                                <div class="text-info mosp">
+                                                <div class="text-info-emphasis mosp">
                                                     {{ util.make_icon("info-circle") }}
                                                     {% trans %}
                                                         This message will be converted before being sent to the list.
                                                     {% endtrans %}
                                                 </div>
                                             {% elif ambience["mailinglist"].convert_html %}
-                                                <div class="text-info mosp">
+                                                <div class="text-info-emphasis mosp">
                                                     {{ util.make_icon("info-circle") }}
                                                     {% trans %}
                                                         Only the plaintext version above will be sent to the list.

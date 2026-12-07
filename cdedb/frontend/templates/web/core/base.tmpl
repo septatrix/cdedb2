@@ -17,7 +17,7 @@
     ">
         {% set form_id = "quickpersonasearch" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink("core/admin_show_user") }}" method="GET" id="{{ form_id }}">
-            <div class="sr-only">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
+            <div class="visually-hidden">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
             <div class="input-group">
                 {{ util.input_text(type="search", name="phrase", placeholder=gettext("CdEDB-ID, Name or E-Mail")) }}
                 <span class="input-group-append">

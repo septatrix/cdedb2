@@ -26,7 +26,7 @@
                                info=gettext('Enter one Course per line in the format: “{number}”;“{title}”;“{desc}”.')|
                                     format(number=gettext("Number"), title=gettext("Title_[[name of an entity]]"), desc=gettext("Description"))) }}
 
-        {{ util.form_input_static(aclass='text-info', icon='info-circle',
+        {{ util.form_input_static(aclass='text-info-emphasis', icon='info-circle',
                           value=gettext("Warning: The new Event will be immediately visible to all CdE-Members "
                                         "viewing the list of past Events.")) }}
         {{ util.form_input_submit(label=gettext("Create"), cancellink=cdedblink("event/list_past_events")) }}

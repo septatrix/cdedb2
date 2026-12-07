@@ -77,7 +77,7 @@
             <div class="col-md-4" id="inhabitants-{{ part.id }}">
                 <div class="card card-info card-condensed">
                     <div class="card-header">
-                        <div class="float-right">{{ involved_inhabitants[part.id].regular|length }}&nbsp;+&nbsp;{{ involved_inhabitants[part.id].camping_mat|length }}</div>
+                        <div class="float-end">{{ involved_inhabitants[part.id].regular|length }}&nbsp;+&nbsp;{{ involved_inhabitants[part.id].camping_mat|length }}</div>
                         <h3 class="card-title">
                             {% if ambience['event']['parts']|length > 1 %}
                                 {{ part['title'] }}
@@ -128,7 +128,7 @@
                                 </ul>
 
                             {% else %}
-                                <p class="text-info"><i>{% trans %}Inhabitants not available.{% endtrans %}</i></p>
+                                <p class="text-info-emphasis"><i>{% trans %}Inhabitants not available.{% endtrans %}</i></p>
                             {% endif %}
                         {% else %}
                             <p class="text-muted"><i>{% trans %}No inhabitants.{% endtrans %}</i></p>
