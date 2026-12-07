@@ -130,7 +130,7 @@
                         <li class="nav-item">
                             {% if "persona" in user.roles %}
                                 <form action="{{ cdedblink("core/logout") }}" method="POST" id="logoutform"
-                                  class="form-inline">
+                                  class="d-flex align-items-center">
                                     <span class="navbar-text">
                                         <span class="visually-hidden">{% trans %}Logged-In as{% endtrans %}</span>
                                         <span id="displayname">

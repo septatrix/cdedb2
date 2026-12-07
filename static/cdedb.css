@@ -415,7 +415,7 @@ ul.spaced li:last-child {
     padding: 0;
 }
 .navbar-light .navbar-text a, .navbar-light .navbar-text a:hover, .navbar-light .navbar-text a:focus {
-    color: var(--primary);
+    color: var(--bs-link-color);
 }
 .navbar-toggler {
     color: #888;
