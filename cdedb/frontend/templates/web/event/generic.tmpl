@@ -1026,7 +1026,9 @@
                         {{ util.input_button_group("is_concluded", tristate_entries, defaultvalue="-1",
                                                    arialabeledby="filter-is-concluded-label") }}
                     </div>
-                    {{ util.input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-bottomright") }}
+                    <div class="col-md-2 d-flex align-items-end justify-content-end mt-2 mt-md-0">
+                        {{ util.input_submit(label=gettext("Filter"), icon="search") }}
+                    </div>
                 </div>
             {% else %}
                 {{ util.form_input_submit(label=gettext("Filter"), icon="search", aclass="btn btn-primary float-end") }}
