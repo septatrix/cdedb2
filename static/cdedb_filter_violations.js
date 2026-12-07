@@ -9,15 +9,22 @@
             violation_kind_to_int={},
     ) {
         // Turn radio groups into buttongroups.
+        // Each radio button is placed in front of its label, which is styled as a button.
         $(this).find('.row[role=radiogroup]')
-            .attr('data-toggle', 'buttons')
-            .addClass('btn-group btn-group-toggle')
+            .addClass('btn-group')
             .removeClass('row')
-            .children().each(function () {
-                $(this).find('label:has(:input:checked)').addClass('active');
-                $(this).find(':input').removeClass('form-check-input');
-                $(this).replaceWith(
-                    $(this).find('label').removeClass('form-check-label').addClass('btn btn-primary'));
+            .each(function () {
+                let $group = $(this);
+                $group.find('label').each(function (index) {
+                    let $label = $(this);
+                    let $input = $label.find(':input');
+                    let id = $input.attr('id') || $input.attr('name') + '-btn-' + index;
+                    $input.attr('id', id).removeClass('form-check-input').addClass('btn-check');
+                    $label.attr('for', id).removeClass('form-check-label').addClass('btn btn-primary');
+                    $group.append($input, $label);
+                });
+                // Remove the now empty columns.
+                $group.children('div').remove();
             });
 
         // Find severity filter inputs.
