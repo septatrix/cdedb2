@@ -2,7 +2,7 @@
 //
 // Most values are taken from our customized Bootstrap 3 build
 // (its `config.json`), to keep the compact look of the CdEDB.
-// See `docs/bootstrap_migration.md` for the reasoning behind each change.
+// See `MIGRATION.md` for the reasoning behind each change.
 
 // Colors
 //
@@ -36,6 +36,8 @@ $bs3-states: (
 // Typography
 //
 // BS3 used 14px with a line height of 1.3, BS4 uses 16px and 1.5.
+// BS4 also switched to the native font stack of the operating system.
+$font-family-sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
 $font-size-base: .875rem;   // 14px
 $font-size-sm: .8125rem;    // 13px
 $font-size-lg: 1.125rem;    // 18px
