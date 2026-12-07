@@ -92,7 +92,7 @@
                 {{ util.anti_csrf_token('assembly/add_presiders') }}
                 {% call util.output_errors('presider_ids', wrapper=True) %}
                     <div class="input-group has-success">
-                        <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus', title=gettext("Add Presiders")) }}</span></div>
+                        <span class="input-group-text">{{ util.make_icon('plus', title=gettext("Add Presiders")) }}</span>
                         {{ util.input_text(type="search", name="presider_ids", placeholder="DB-XXXX-X, DB-XXXX-X, …",
                                            anid='input-add-presiders', arialabel=gettext("IDs of the new Presiders.")) }}
                         <script nonce="{{ csp_nonce }}">
@@ -102,9 +102,7 @@
                                 "{{ gettext("ID, name, email") }}"
                             );
                         </script>
-                        <div class="input-group-append">
-                            {{ util.input_submit(label=gettext("Add"), aclass='btn btn-success') }}
-                        </div>
+                        {{ util.input_submit(label=gettext("Add"), aclass='btn btn-success') }}
                     </div>
                 {% endcall %}
             </form>

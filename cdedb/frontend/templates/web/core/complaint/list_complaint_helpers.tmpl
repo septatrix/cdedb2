@@ -29,7 +29,7 @@
               id="addenforcerform" class="p">
             {{ util.anti_csrf_token('core/add_enforcer') }}
             <div class="input-group has-success">
-                <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
+                <span class="input-group-text">{{ util.make_icon('plus') }}</span>
                 {{ util.input_text(type="search", name="persona_id", placeholder="DB-XXXX-X", anid="input-add-enforcer",
                                    arialabel=gettext("ID of the new enforcer")) }}
                 <script nonce="{{ csp_nonce }}">
@@ -40,9 +40,7 @@
                         false, false, '{{ gettext("CdEDB-ID, Name or E-Mail") }}'
                     );
                 </script>
-                <div class="input-group-append">
-                    {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
-                </div>
+                {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
             </div>
             {{ util.output_errors('persona_id', wrapper=True) }}
         </form>

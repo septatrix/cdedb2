@@ -261,7 +261,7 @@
                         <h4 class="filter-title nosp">{{ util.make_icon('filter') }} {% trans %}Filter{% endtrans %}</h4>
                         <ul class="list-group list-group-condensed list-group-hover filterfield-list"></ul>
                         <div class="input-group has-success queryform-add">
-                            <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus', title=gettext("add filter")) }}</span></div>
+                            <span class="input-group-text">{{ util.make_icon('plus', title=gettext("add filter")) }}</span>
                             <select id="addfilter" class="form-select form-select-sm addfilter"
                                     aria-label="{% trans %}field to filter on{% endtrans %}"></select>
                         </div>
@@ -271,9 +271,9 @@
                                     {{ util.make_icon('eye') }} {% trans %}Displayed Fields{% endtrans %}</h4>
                                 <p class="viewfield-list"></p>
                                 <div class="input-group has-success queryform-fields">
-                                    <div class="input-group-prepend"><span class="input-group-text">
+                                    <span class="input-group-text">
                                         {{ util.make_icon('plus', title=gettext("add displayed field")) }}
-                                    </span></div>
+                                    </span>
                                     <select id="addviewfield" class="form-select form-select-sm addviewfield"
                                             aria-label="{% trans %}field to add{% endtrans %}"></select>
                                 </div>
@@ -283,9 +283,9 @@
                                     {{ util.make_icon('sort-alpha-down') }} {% trans %}Sorting{% endtrans %}</h4>
                                 <ul class="list-group list-group-condensed list-group-hover sortfield-list"></ul>
                                 <div class="input-group has-success queryform-add">
-                                    <div class="input-group-prepend"><span class="input-group-text">
+                                    <span class="input-group-text">
                                         {{ util.make_icon('plus', title=gettext("add sort key")) }}
-                                    </span></div>
+                                    </span>
                                     <select id="addsortfield" class="form-select form-select-sm addsortfield"
                                             aria-label="{% trans %}sort key to add{% endtrans %}"></select>
                                 </div>
@@ -318,13 +318,11 @@
                             <div class="input-group">
                                 {{ util.input_text("query_name", placeholder=gettext("query name"), anid="query_name_input") }}
                                 {{ util.input_hidden("query_scope", scope) }}
-                                <div class="input-group-append">
-                                    {{ util.input_submit(gettext("Save"), name="store_query", formmethod="POST",
-                                        value=encode_anti_csrf("event/store_event_query", "store_query",
-                                                               persona_id=user.persona_id),
-                                        formaction=cdedblink("event/store_event_query"),
-                                        icon="far fa-bookmark", aclass="btn btn-primary") }}
-                                </div>
+                                {{ util.input_submit(gettext("Save"), name="store_query", formmethod="POST",
+                                    value=encode_anti_csrf("event/store_event_query", "store_query",
+                                                           persona_id=user.persona_id),
+                                    formaction=cdedblink("event/store_event_query"),
+                                    icon="far fa-bookmark", aclass="btn btn-primary") }}
                             </div>
                         {% endif %}
                     </div>

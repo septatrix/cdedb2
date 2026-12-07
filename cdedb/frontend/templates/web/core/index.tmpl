@@ -31,9 +31,7 @@
                     <div class="visually-hidden">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
                     <div class="input-group">
                         {{ util.input_text(type="search", name="phrase", placeholder=gettext("CdEDB-ID, Name or E-Mail")) }}
-                        <span class="input-group-append">
-                            {{ util.input_submit("", icon='search', title=gettext("Search")) }}
-                        </span>
+                        {{ util.input_submit("", icon='search', title=gettext("Search")) }}
                     </div>
                     <div class="form-check">
                         {{ util.input_checkbox('include_archived', gettext("Include Archived Users"),

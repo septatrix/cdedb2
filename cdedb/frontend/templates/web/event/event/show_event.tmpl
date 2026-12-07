@@ -237,9 +237,7 @@
                         <div class="input-group">
                             {{ util.input_file(name="minor_form", accept="application/pdf",
                                                arialabel=gettext("PDF of the new Minor Form")) }}
-                            <div class="input-group-append">
-                                {{ util.input_submit(label=gettext("Upload"), readonly=not is_privileged_for("change_minor_form"), icon='arrow-circle-up') }}
-                            </div>
+                            {{ util.input_submit(label=gettext("Upload"), readonly=not is_privileged_for("change_minor_form"), icon='arrow-circle-up') }}
                         </div>
                         {{ util.output_errors('minor_form') }}
                     </form>

@@ -31,12 +31,10 @@
             {{ util.anti_csrf_token('event/add_orgas') }}
             {% call util.output_errors('orga_ids', wrapper=True) %}
                 <div class="input-group has-success">
-                    <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
+                    <span class="input-group-text">{{ util.make_icon('plus') }}</span>
                     {{ util.input_text(type="search", name="orga_ids", placeholder="DB-XXXX-X",
                                        anid="input-add-orgas", arialabel=gettext("IDs of the new orgas")) }}
-                    <div class="input-group-append">
-                        {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
-                    </div>
+                    {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
                 </div>
             {% endcall %}
 
@@ -95,12 +93,10 @@
                 <form action="{{ cdedblink("event/add_caretakers") }}" method="POST" id="addcaretakersform" class="p">
                     {{ util.anti_csrf_token("event/add_caretakers") }}
                     <div class="input-group has-success">
-                        <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
+                        <span class="input-group-text">{{ util.make_icon('plus') }}</span>
                         {{ util.input_text(type="search", name="caretaker_ids", placeholder="DB-XXXX-X",
                                            anid="input-add-caretakers", arialabel=gettext("IDs of the new caretakers")) }}
-                        <div class="input-group-append">
-                            {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
-                        </div>
+                        {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
                     </div>
                     {{ util.output_errors('caretaker_ids', wrapper=True) }}
                 </form>
@@ -151,12 +147,10 @@
                 <form action="{{ cdedblink("event/add_checkin_helpers") }}" method="POST" id="addcheckinhelpersform" class="p">
                     {{ util.anti_csrf_token("event/add_checkin_helpers") }}
                     <div class="input-group has-success">
-                        <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
+                        <span class="input-group-text">{{ util.make_icon('plus') }}</span>
                         {{ util.input_text(type="search", name="checkin_helper_ids", placeholder="DB-XXXX-X",
                                            anid="input-add-checkin-helpers", arialabel=gettext("IDs of the new checkin helpers")) }}
-                        <div class="input-group-append">
-                            {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
-                        </div>
+                        {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
                     </div>
                     {{ util.output_errors('checkin_helper_ids', wrapper=True) }}
                 </form>

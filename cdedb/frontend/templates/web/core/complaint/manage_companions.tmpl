@@ -37,7 +37,7 @@
     <form action="{{ cdedblink('core/add_companions') }}" method="POST" id="addcompanionform" class="p">
         {{ util.anti_csrf_token('core/add_companions') }}
         <div class="input-group has-success">
-            <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
+            <span class="input-group-text">{{ util.make_icon('plus') }}</span>
             {{ util.input_text(type="search", name="companion_ids", anid="input-companion_ids",
                                placeholder="DB-XXXX-X,DB-XXXX-X,…",
                                arialabel=gettext("IDs of the new companions")) }}
@@ -50,9 +50,7 @@
                     false, true, "{{ gettext("CdEDB-ID, Name or E-Mail") }}"
                 );
             </script>
-            <div class="input-group-append">
-                {{ util.input_submit(label=gettext("Add"), icon="user-plus", aclass="btn btn-success ") }}
-            </div>
+            {{ util.input_submit(label=gettext("Add"), icon="user-plus", aclass="btn btn-success ") }}
         </div>
         {{ util.output_errors('companion_ids', wrapper=True) }}
     </form>

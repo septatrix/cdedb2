@@ -138,9 +138,7 @@
                             <div class="input-group">
                                 {{ util.input_text(name="email", type="email", placeholder="new-address@example.com",
                                         anid="input-new-adress", arialabel=gettext("New Email Address"), attributes="required") }}
-                                <div class="input-group-append">
-                                    {{ util.input_submit(label=gettext("Change E-Mail")) }}
-                                </div>
+                                {{ util.input_submit(label=gettext("Change E-Mail")) }}
                             </div>
                             {{ util.output_errors('email') }}
                         </form>
