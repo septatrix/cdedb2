@@ -116,6 +116,9 @@ The legend is the same as above.
 | `.text-success` et al. use the saturated brand colors | ✅ | The script maps them to `.text-*-emphasis`, which are the BS3 text colors. |
 | Links are underlined | ✅ | `$link-decoration`, only underlined on hover as before. |
 | Custom properties are prefixed with `--bs-` | ✅ | Fixed the one use in `cdedb.css`. |
+| Contextual alert classes only set custom properties for `.alert` | ✅ | `.alert-*` without `.alert` (e.g. on table cells) is colored again in `_components5.scss`. |
+| Read-only inputs are no longer gray | ✅ | `.form-control[readonly]` gets the background of disabled inputs again, which is the BS3 `#eee` via `$gray-200`. |
+| The reboot does not hide the cancel button of search inputs | ✅ | Hidden within selectize, where it clipped the placeholder. |
 
 ### Content Security Policy
 
@@ -139,6 +142,7 @@ Alternatively, `data:` could be allowed for `img-src`.
 |---|---|---|
 | New `xxl` breakpoint (≥ 1400px) | ✅ | Not added, `$grid-breakpoints` keeps the BS3 breakpoints. |
 | Every child of `.row` gets `width: 100%` and gutter padding | ✅ | The absolutely positioned filter button on the violations page needed `width: auto`. |
+| `.tab-content > .active` is `display: block` | ✅ | It overrides the flex layout of a `.row` on the same element, so the row of the static query form is nested inside its tab pane. |
 | Directional utilities (`ml-*`, `float-right`, `text-left`, …) were renamed to logical ones (`ms-*`, `float-end`, `text-start`, …) | ✅ | Script. |
 | `.form-row`, `.no-gutters` | ✅ | Script, replaced by gutter utilities. |
 | `.media` | ✅ | Script, replaced by flex utilities. |
@@ -153,7 +157,8 @@ Alternatively, `data:` could be allowed for `img-src`.
 | `.form-inline` was removed | ✅ | Replaced by flex utilities in the navbar, the only use. |
 | `.custom-select` was merged into `.form-select`, plain `.form-control` no longer styles selects | ✅ | Script for `.custom-*`, the select macros in `util.tmpl` and the selects created by scripts use `.form-select` now. |
 | `.input-group-prepend`/`-append` were removed | ✅ | Their content was unwrapped manually, addons and buttons are direct children of `.input-group`. |
-| `.btn-group-toggle` and its JavaScript were removed | ✅ | The radio button groups of the violations filter now use `.btn-check` inputs in front of `.btn` labels. |
+| `.btn-group-toggle` and its JavaScript were removed | ✅ | The radio button groups of the violations filter are rendered by `util.input_button_group` with `.btn-check` inputs nested in their `.btn` labels (styled via `:has()` in `_components5.scss`), so they work without JavaScript and need no `for`/`id` pairs. |
+| The navbar toggler has a focus ring | ✅ | Disabled via `$navbar-toggler-focus-width`, it is highlighted with a background as in BS3. |
 | `.close` was replaced by `.btn-close` | ✅ | Modals use `.btn-close`, see above for its icon. |
 | `.badge-*` colors were removed | ✅ | Script, replaced by `.text-bg-*`. |
 | `.sr-only` | ✅ | Script, replaced by `.visually-hidden`. |
