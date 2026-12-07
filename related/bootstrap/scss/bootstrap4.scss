@@ -1,0 +1,12 @@
+// Customized Bootstrap 4 build for the CdEDB.
+//
+// Compile with `related/bootstrap/build.sh`.
+
+// 1. Variable overrides (must come before Bootstrap's defaults).
+@import "variables4";
+
+// 2. Bootstrap itself.
+@import "bootstrap/scss/bootstrap";
+
+// 3. Additional components and compatibility classes.
+@import "components4";

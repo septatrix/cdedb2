@@ -1,0 +1,14 @@
+{
+  "name": "cdedb-bootstrap",
+  "private": true,
+  "description": "Build of the customized Bootstrap used by the CdEDB frontend.",
+  "license": "MIT",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "devDependencies": {
+    "@selectize/selectize": "0.15.2",
+    "bootstrap": "4.6.2",
+    "sass": "1.77.8"
+  }
+}

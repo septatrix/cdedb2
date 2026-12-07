@@ -58,3 +58,6 @@ related/release/
 /wiki/
 
 mkosi/
+
+# npm dependencies for building bootstrap
+related/bootstrap/node_modules/
