@@ -41,6 +41,7 @@ Legend:
 | Contextual text colors are derived from the brand colors, e.g. `.text-warning` is barely readable | ✅ | The BS3 state colors are restored for `.text-*`, alerts and list group items. |
 | `.bg-success` et al. are saturated instead of subtle | ✅ | Replaced by custom `.bg-*-subtle` utilities, named like their BS 5.3 counterparts. |
 | `.btn-default` was removed | ✅ | Replaced by `.btn-light`, which is restyled to be white with a gray border like before. |
+| Utilities like `.text-muted` use `!important` | ✅ | Our lighter color for muted links got `!important` as well. |
 | Focus ring on buttons | ❌ | BS4 shows a colored ring around focused buttons. Kept as an accessibility improvement. |
 
 ### Layout and grid
