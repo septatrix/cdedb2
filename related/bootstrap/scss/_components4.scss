@@ -32,8 +32,12 @@ h4, .h4, h5, .h5, h6, .h6 {
   margin-top: $paragraph-margin-bottom;
 }
 
-ul, ol, dl {
+ul, ol {
   margin-bottom: $paragraph-margin-bottom;
+}
+
+dl {
+  margin-bottom: $paragraph-margin-bottom * 2;
 }
 
 dd {
