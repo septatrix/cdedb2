@@ -33,9 +33,9 @@
 {% endblock %}
 
 {% macro form_input_optional(name='', label='', anid=none, info='') %}
-    <div class="form-group {% if name in errors %}has-error{% endif %}">
+    <div class="form-group row {% if name in errors %}has-error{% endif %}">
         {% if label %}
-            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-sm-4 col-form-label">
+            <label{% if anid %} for="{{ anid }}"{% endif %} class="col-sm-4 col-form-label text-sm-right">
                 {{ label }}
             </label>
         {% endif %}

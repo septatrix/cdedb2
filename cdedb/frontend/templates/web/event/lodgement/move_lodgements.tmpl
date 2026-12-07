@@ -32,7 +32,7 @@
         {{ util.form_input_select('target_group_id', (groups.values()|first).entries(groups), label=gettext("Target Group"),
                                   nulloption=gettext("- do not move lodgements -"), sort=True) }}
 
-        <div class="form-group mosp">
+        <div class="form-group row mosp">
             <div class="offset-sm-4 col-sm-8">
                 {{ util.input_submit(gettext("Move Lodgements"), aclass='btn btn-primary', icon='random', name='delete_group', value="False") }}{{ nbsp }}
                 {{ util.input_submit(gettext("Delete Lodgement Group"), aclass='btn btn-danger', icon='trash', name='delete_group', value="True") }}{{ nbsp }}

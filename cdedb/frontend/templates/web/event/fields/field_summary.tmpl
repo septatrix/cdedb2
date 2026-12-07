@@ -50,8 +50,8 @@
                 <div class="row">
                     <div class="col-md-6">
 
-                        <div class="form-group">
-                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-field_name', field_id) }}">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-field_name', field_id) }}">
                                 {% trans %}Field Name{% endtrans -%}
                                 {{- util.required_marker() }}
                             </label>
@@ -62,8 +62,8 @@
                                 {{ util.output_errors(drow_name('field_name', field_id)) }}
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-sort_group', field_id) }}">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-sort_group', field_id) }}">
                                 {% trans %}Group[[EventDatafield]]{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sort_group', field_id)) }}">
@@ -73,8 +73,8 @@
                                 {{ util.output_errors(drow_name('sort_group', field_id)) }}
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-text-sortkey', field_id) }}">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-text-sortkey', field_id) }}">
                                 {% trans %}Sortkey{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('sortkey', field_id)) }}">
@@ -84,8 +84,8 @@
                                 {{ util.output_errors(drow_name('sortkey', field_id)) }}
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="col-sm-4 col-form-label" for="{{ drow_name('input-select-kind', field_id) }}">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label text-sm-right" for="{{ drow_name('input-select-kind', field_id) }}">
                                 {% trans %}Datatype{% endtrans %}
                             </label>
                             <div class="col-sm-8 {{ util.has_errors(drow_name('kind', field_id)) }}">
