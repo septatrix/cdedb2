@@ -146,6 +146,11 @@ $card-body-padding: 15px !default;
   margin-bottom: 0;
   font-size: 1rem;
   color: inherit;
+
+  // Links in the title had the color of the heading.
+  > a {
+    color: inherit;
+  }
 }
 
 // Contextual variants of cards, similar to the contextual panels.
