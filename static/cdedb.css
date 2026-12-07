@@ -164,7 +164,7 @@ ul.slim {
     color: #333;
 }
 .list-group-item-muted a:not(.btn), .text-muted a, a.text-muted {
-    color: #96b4cd;
+    color: #96b4cd !important; /* .text-muted uses !important since Bootstrap 4 */
 }
 .list-group-item table {
     background-color: inherit;
