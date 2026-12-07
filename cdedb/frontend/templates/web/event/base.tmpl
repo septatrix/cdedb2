@@ -15,7 +15,7 @@
 {% import "web/util.tmpl" as util with context %}
 
 {% macro registration_quicksearch(mobile=false) %}
-    <div class="list-group tear-down {% if mobile %}hidden-md hidden-lg{% else %}hidden-xs hidden-sm{% endif %}">
+    <div class="list-group tear-down {% if mobile %}d-md-none{% else %}d-none d-md-block{% endif %}">
         <form action="{{ cdedblink('event/quick_show_registration') }}" method="GET"
               id="quickregistrationform{% if mobile %}-mobile{% endif %}">
             <div class="sr-only">{% trans %}Search for registration by ID or name{% endtrans %}</div>
@@ -79,9 +79,10 @@ This will result in:
 
 #}
 {% macro event_quicksearch(mobile=false, hidden=false) %}
+    {# The display utilities use `!important`, so the hidden form is shown and hidden by toggling them
+       instead of using jQuery's `.show()` and `.hide()`. #}
     <div class="list-group tear-down
-            {% if mobile %}hidden-md hidden-lg{% elif mobile is sameas false %}hidden-xs hidden-sm{% endif %}
-            {% if hidden %}softhide{% endif %}
+            {% if hidden %}d-none{% elif mobile %}d-md-none{% elif mobile is sameas false %}d-none d-md-block{% endif %}
     ">
         {% set form_id = "quickeventform" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink('event/redirect_event') }}" method="GET" id="{{ form_id }}">
@@ -114,35 +115,34 @@ This will result in:
                     }
                 });
             {% if hidden %}
+            {
+                // `form` is global and will be overwritten by further quick searches.
+                const hiddenForm = form;
                 // Adjust sidebar heading styling.
-                {% set heading_selector = ".heading-sidebar .hidden-xs.hidden-sm" %}
-                $("{{ heading_selector }}")
+                const heading = $(".heading-sidebar > .d-md-inline");
+                heading
                     .addClass("selectize-control")
                     .addClass("single")
                     .wrapInner("<span class='selectize-input'></span>");
-                // Replace softhide class with js hide.
-                form.parent().removeClass("softhide").hide();
                 // Show the form and hide the heading when the heading is clicked.
-                $("{{ heading_selector }}")
+                heading
                     .on("click", function() {
-                        $("#{{ form_id }}")
-                            .parent()
-                            .show()
-                            .find("input")
-                            .focus();
-                        $(this).hide();
+                        hiddenForm.parent().addClass("d-md-block");
+                        hiddenForm.find("input").focus();
+                        heading.removeClass("d-md-inline");
                     });
                 // Hide the form and show the heading when the form is blurred.
-                form
+                hiddenForm
                     .find("input")
                     .on("blur", function () {
-                        $("{{ heading_selector }}").show();
-                        $(this).closest("form").parent().hide();
+                        heading.addClass("d-md-inline");
+                        hiddenForm.parent().removeClass("d-md-block");
                     });
+            }
             {% endif %}
             {% if mobile is not sameas false %}
                 // Hide the mobile form if the hidden form is available.
-                form.parent().addClass("hidden-lg").addClass("hidden-md");
+                form.parent().addClass("d-md-none");
             {% endif %}
         </script>
     </div>
@@ -360,10 +360,10 @@ This will result in:
         <h3 class="heading-sidebar">
             {% if user.admin_views.has(AdminViews.event_list) %}
                 {# This looks strange but is useful to add a "click" event only to the heading for big screens. #}
-                <span class="hidden-xs hidden-sm">
+                <span class="d-none d-md-inline">
                     {{ heading }}
                 </span>
-                <span class="hidden-lg hidden-md">
+                <span class="d-md-none">
                     {{ heading }}
                 </span>
             {% else %}
@@ -420,7 +420,7 @@ This will result in:
             {{ event_quicksearch(mobile=True) }}
         {% endif %}
     {% endif %}
-    <hr class="strong visible-xs visible-sm" />
+    <hr class="strong d-md-none" />
 {% endblock %}
 
 {% block adminviews %}

@@ -477,18 +477,18 @@
         <div class="p softhide" id="js-button-group">
             <div class="btn-group">
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}select all{% endtrans %}" id="btn-select-all">
-                    {{ util.make_icon('check-square') }} <span class="hidden-xs">{% trans %}all{% endtrans %}</span>
+                    {{ util.make_icon('check-square') }} <span class="d-none d-sm-inline">{% trans %}all{% endtrans %}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}select none{% endtrans %}" id="btn-select-none">
-                    {{ util.make_icon('square') }} <span class="hidden-xs">{% trans %}none{% endtrans %}</span>
+                    {{ util.make_icon('square') }} <span class="d-none d-sm-inline">{% trans %}none{% endtrans %}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-light" title="{% trans %}invert selection{% endtrans %}" id="btn-select-swap">
-                    {{ util.make_icon('caret-square-right') }} <span class="hidden-xs">{% trans %}invert{% endtrans %}</span>
+                    {{ util.make_icon('caret-square-right') }} <span class="d-none d-sm-inline">{% trans %}invert{% endtrans %}</span>
                 </button>
             </div>
             <button type="button" class="btn btn-sm btn-info" title="{% trans %}filter for selected rows{% endtrans %}"
                     id="btn-select-filter">
-                {{ util.make_icon('share-square') }} <span class="hidden-xs">{% trans %}selected only{% endtrans %}</span>
+                {{ util.make_icon('share-square') }} <span class="d-none d-sm-inline">{% trans %}selected only{% endtrans %}</span>
             </button>
             <button type="button" class="btn btn-sm btn-trigger-wide" title="{% trans %}widen results table{% endtrans %}">
                 {{ util.make_icon('arrows-alt-h', arialabel=gettext("widen results table")) }}

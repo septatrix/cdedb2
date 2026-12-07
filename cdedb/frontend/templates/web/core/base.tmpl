@@ -13,7 +13,7 @@
 
 {% macro persona_quicksearch(mobile=false) %}
     <div class="list-group tear-down
-            {% if mobile %}hidden-md hidden-lg{% elif mobile is sameas false %}hidden-xs hidden-sm{% endif %}
+            {% if mobile %}d-md-none{% elif mobile is sameas false %}d-none d-md-block{% endif %}
     ">
         {% set form_id = "quickpersonasearch" + ("-mobile" if mobile is not sameas false else "") %}
         <form action="{{ cdedblink("core/admin_show_user") }}" method="GET" id="{{ form_id }}">
@@ -133,7 +133,7 @@
             </div>
         {% endif %}
 
-        <hr class="strong visible-xs visible-sm" />
+        <hr class="strong d-md-none" />
     {% endif %}
 {% endblock %}
 
