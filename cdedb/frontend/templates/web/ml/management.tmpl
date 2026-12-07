@@ -53,7 +53,7 @@
                   id="addmoderatorform" class="p">
                 {{ util.anti_csrf_token('ml/add_moderators') }}
                 <div class="input-group has-success">
-                    <span class="input-group-addon">{{ util.make_icon('plus') }}</span>
+                    <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
                     {{ util.input_text(type="search", name="moderators", anid="input-add-moderator",
                                        placeholder="DB-XXXX-X,DB-XXXX-X,…",
                                        arialabel=gettext("IDs of the new moderators")) }}
@@ -64,7 +64,7 @@
                             false, true, "{{ gettext("CdEDB-ID, Name or E-Mail") }}"
                         );
                     </script>
-                    <div class="input-group-btn">
+                    <div class="input-group-append">
                         {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
                     </div>
                 </div>
@@ -150,7 +150,7 @@
           id="addsubscriberform" class="p">
         {{ util.anti_csrf_token('ml/add_subscribers') }}
         <div class="input-group has-success">
-            <span class="input-group-addon">{{ util.make_icon('plus') }}</span>
+            <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
             {{ util.input_text(type="search", name="subscriber_ids", placeholder="DB-XXXX-X,DB-XXXX-X,…", anid="input-add-subscriber",
                                arialabel=gettext("ID of the new subscribers")) }}
             <script nonce="{{ csp_nonce }}">
@@ -161,7 +161,7 @@
                     false, true, '{{ gettext("CdEDB-ID, Name or E-Mail") }}'
                 );
             </script>
-            <div class="input-group-btn">
+            <div class="input-group-append">
                 {{ util.input_submit(label=gettext("Add"), aclass="btn btn-success") }}
             </div>
         </div>

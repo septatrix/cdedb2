@@ -253,11 +253,11 @@
                 {{ util.anti_csrf_token("assembly/show_old_vote") }}
                 {% call util.output_errors('secret', wrapper=True) %}
                     <div class="input-group">
-                        <span class="input-group-addon"><label for="input-secret">
+                        <div class="input-group-prepend"><span class="input-group-text"><label for="input-secret">
                             {% trans %}Secret{% endtrans %}
-                        </label></span>
+                        </label></span></div>
                         {{ util.input_text(name="secret", anid="input-secret") }}
-                        <div class="input-group-btn">
+                        <div class="input-group-append">
                             {{ util.input_submit(label=gettext("Show Vote"), icon="eye") }}
                         </div>
                     </div>

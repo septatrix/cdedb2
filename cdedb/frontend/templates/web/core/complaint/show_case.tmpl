@@ -93,7 +93,7 @@
         {{ util.anti_csrf_token('core/add_involved') }}
 
         <div class="input-group has-success">
-            <span class="input-group-addon">{{ util.make_icon('plus') }}</span>
+            <div class="input-group-prepend"><span class="input-group-text">{{ util.make_icon('plus') }}</span></div>
             {{ util.input_text(type="search", name="persona_ids", anid="input-add-involved",
                                placeholder="DB-XXXX-X,DB-XXXX-X,…",
                                arialabel=gettext("IDs of the new involved people"),
@@ -109,7 +109,7 @@
                 entries=enums['ComplaintInvolvementType']|enum_entries(processing=gettext),
                 attributes='style="width:25%; border-left:0;"'|s
             ) }}
-            <div class="input-group-btn">
+            <div class="input-group-append">
                 {{ util.input_submit(label=gettext("Add"), icon="user-plus", aclass="btn btn-success ") }}
             </div>
         </div>
@@ -278,7 +278,7 @@
             {% call util.output_errors('reason', wrapper=True) %}
                 <div class="input-group">
                     {{ util.input_text(name="reason", placeholder=gettext("Why do you need to unlock this case?")) }}
-                    <div class="input-group-btn">
+                    <div class="input-group-append">
                         {{ util.input_submit(label=gettext("Unlock descriptions"),
                                              aclass="btn btn-primary", icon="unlock")
                         }}

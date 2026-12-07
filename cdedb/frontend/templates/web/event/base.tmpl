@@ -23,7 +23,7 @@
                 <input type="search" name="phrase" class="form-control"
                        placeholder="{% trans %}Registration Quick-Access{% endtrans %}"
                        aria-label="{% trans %}Registration Quick-Access{% endtrans %}"/>
-                <span class="input-group-btn">
+                <span class="input-group-append">
                     {{ util.input_submit("", icon='search', title=gettext("Search")) }}
                 </span>
             </div>
@@ -34,7 +34,7 @@
         <script nonce="{{ csp_nonce }}">
             form = $("#quickregistrationform{% if mobile %}-mobile{% endif %}");
             igroup = form.find('.input-group');
-            igroup.children('.input-group-btn').remove();
+            igroup.children('.input-group-append').remove();
             igroup.replaceWith(igroup.contents());
             form
                 .find("input")
@@ -90,7 +90,7 @@ This will result in:
             <div class="input-group">
                 {{ util.input_select(name="event_id", entries=all_events|entries('id', 'title')|reverse,
                                      nulloption=gettext("Event Quick-Access"), force_noselect=True) }}
-                <span class="input-group-btn">
+                <span class="input-group-append">
                     {{ util.input_submit("", icon='chevron-right', title=gettext("Go!")) }}
                 </span>
             </div>
@@ -101,7 +101,7 @@ This will result in:
             form = $("#{{ form_id }}");
             // Adjust input group styling.
             igroup = form.find(".input-group");
-            igroup.children(".input-group-btn").remove();
+            igroup.children(".input-group-append").remove();
             igroup.replaceWith(igroup.contents());
             // Add selectize.
             form

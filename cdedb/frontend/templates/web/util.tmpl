@@ -438,7 +438,7 @@
         {%- endif %}
         {% if addon %}<div class="input-group">{% endif %}
             {{- caller() }}
-        {% if addon %}<span class="input-group-addon">{{ addon }}</span></div>{% endif %}
+        {% if addon %}<div class="input-group-append"><span class="input-group-text">{{ addon }}</span></div></div>{% endif %}
             {{- output_errors(errorname or name, displayerrors) }}
             {{- output_info(info) }}
         {%- if markdown %}{{ markdown_preview() }}{% endif %}
@@ -901,9 +901,9 @@
         </label>
         <div{% if horizontal %} class="{{ "col-sm-6" if small else "col-sm-8" }}"{% endif %}>
             <div class="input-group">
-                <span class="input-group-addon">{% trans %}from{% endtrans %}</span>
+                <div class="input-group-prepend"><span class="input-group-text">{% trans %}from{% endtrans %}</span></div>
                 {{ input_text(name=name1, type=type, arialabel=gettext('{} from')|format(label), attributes=attributes) }}
-                <span class="input-group-addon">{% trans %}to{% endtrans %}</span>
+                <div class="input-group-prepend"><span class="input-group-text">{% trans %}to{% endtrans %}</span></div>
                 {{ input_text(name=name2, type=type, arialabel=gettext('{} to')|format(label), attributes=attributes) }}
             </div>
             {{- output_errors(name1, displayerrors) }}

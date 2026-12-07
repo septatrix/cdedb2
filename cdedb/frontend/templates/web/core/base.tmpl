@@ -20,7 +20,7 @@
             <div class="sr-only">{% trans %}Search for Users by ID or Name{% endtrans %}</div>
             <div class="input-group">
                 {{ util.input_text(type="search", name="phrase", placeholder=gettext("CdEDB-ID, Name or E-Mail")) }}
-                <span class="input-group-btn">
+                <span class="input-group-append">
                     {{ util.input_submit("", icon='search', title=gettext("Search")) }}
                 </span>
             </div>
@@ -29,7 +29,7 @@
             form = $("#{{ form_id }}");
             // Adjust input group styling.
             igroup = form.find(".input-group");
-            igroup.children(".input-group-btn").remove();
+            igroup.children(".input-group-append").remove();
             igroup.replaceWith(igroup.contents());
             // Add selectize.
             form

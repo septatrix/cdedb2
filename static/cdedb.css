@@ -64,19 +64,11 @@ body{
     /* Prevent creating a Stacking Context (see ), which prevents embedded selectize.js dropdowns from laying on top */
     z-index: auto;
 }
-.input-group-addon {
+.input-group-text {
     font-size: 13px;
 }
-.input-group-addon:last-child .btn {
-    /* dirty workaround. Normally you should choose input-group-btn */
-    margin: -5px -10px;
-    border-radius: 0 3px 3px 0;
-}
-.input-group-addon label {
+.input-group-text label {
     margin-bottom: 0;
-}
-.input-group, .input-group > *, .input-group-btn>.btn {
-    height: 100%;
 }
 .alert-info a {
     text-decoration: underline;
@@ -609,8 +601,17 @@ input[type=number].no-number-arrows {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
-.input-group .selectize-control {
-    line-height: 0;
+/* Let selectize fill the remaining space of a flex input group,
+ * and stretch it to the height of its addons and buttons. */
+.input-group > .selectize-control {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+.input-group > .selectize-control > .selectize-input {
+    flex: 1 1 auto;
 }
 .selectize-dropdown .option .meta {
     font-size: 85%;
@@ -1524,20 +1525,6 @@ span.fag {
 }
 #cdedb-modal-content-note {
     padding-top: 0;
-}
-
-/*
- * the following should be replaced with
- * display: inline-flex; width: auto;
- * in Bootstrap 5
- */
-.input-group-inline {
-    display: inline-table !important;
-    vertical-align: middle !important;
-}
-
-.input-group-inline .form-control, .input-group-inline .input-group-btn {
-    width: auto !important;
 }
 
 .monospace {

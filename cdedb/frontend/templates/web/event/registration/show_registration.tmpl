@@ -253,7 +253,7 @@
                         {{ util.anti_csrf_token('event/add_backdated_checkin_period') }}
                         <div class="input-group {{ util.has_errors('checkin_time') }} {{ util.has_errors('checkout_time') }}">
                             {{ util.input_text(name='checkin_time', type='datetime-local', arialabel=gettext('Checkin time')) }}
-                            <span class="input-group-addon">{% trans %}to{% endtrans %}</span>
+                            <div class="input-group-prepend"><span class="input-group-text">{% trans %}to{% endtrans %}</span></div>
                             {{ util.input_text(name='checkout_time', type='datetime-local', arialabel=gettext('Checkout time')) }}
                         </div>
                         {{ util.output_errors('checkin_time') }}
@@ -282,7 +282,7 @@
                             {{ util.input_hidden(name='period_id', value=period.id) }}
                             {{ util.input_text(name=inputname1, type='datetime-local', arialabel=gettext('Checkin time'),
                                                defaultvalue=period.checkin_time) }}
-                            <span class="input-group-addon">{% trans %}to{% endtrans %}</span>
+                            <div class="input-group-prepend"><span class="input-group-text">{% trans %}to{% endtrans %}</span></div>
                             {{ util.input_text(name=inputname2, type='datetime-local', arialabel=gettext('Checkout time'),
                                                defaultvalue=period.checkout_time) }}
                         </div>
