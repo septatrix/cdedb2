@@ -394,32 +394,40 @@ ul.spaced li:last-child {
 
 /* Main navbar */
 .navbar {
+    border: solid 1px #e7e7e7;
     border-radius: 0;
     margin: 0 -25px 10px -25px;
     padding: 0 10px 0 10px;
+    min-height: 50px;
+    background-color: #f0f0f0;
     box-shadow: 0 0 15px rgba(63,63,63,0.2);
     z-index: 2;
 }
-.navbar-default {
-    background-color: #f0f0f0;
-    border-color: #e7e7e7;
+.navbar-light .navbar-nav .nav-link {
+    padding: 15px;
+    line-height: 20px;
+    color: #777;
 }
-.navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:focus, .navbar-default .navbar-nav>.active>a:hover {
+.navbar-light .navbar-nav .nav-link:hover, .navbar-light .navbar-nav .nav-link:focus {
+    color: #333;
+}
+.navbar-light .navbar-nav .nav-link.active {
     color: #555;
     background-color: #e0e0e0;
 }
-.navbar.navbar-inverse:before {
-    border-bottom-color: #555;
+.navbar .navbar-text {
+    margin: 0 15px;
+    padding: 0;
 }
-.navbar-form .navbar-text {
-    margin: 7px 15px;
+.navbar-light .navbar-text a, .navbar-light .navbar-text a:hover, .navbar-light .navbar-text a:focus {
+    color: var(--primary);
 }
-.navbar-nav>li>a.btn {
-    padding: 5px 10px;
-    margin: 10px 5px;
+.navbar-toggler {
+    color: #888;
+    border-color: #ddd;
 }
-.navbar-collapse.collapse .navbar-form .navbar-text, .navbar-collapse.collapsing .navbar-form .navbar-text {
-    display: inline-block;
+.navbar-nav .btn.navbar-button {
+    margin: 8px 5px;
 }
 @media (max-width: 782px) {
     .navbar {
@@ -428,20 +436,23 @@ ul.spaced li:last-child {
     }
 }
 @media (max-width: 767px) {
-    .navbar-form {
-        margin-right: 0;
-        margin-bottom: 0;
-        margin-top: -8px;
-        border-top: none;
+    .navbar-light .navbar-nav .nav-link {
+        padding: 10px 15px;
+    }
+    .navbar-collapse {
+        border-top: solid 1px #e7e7e7;
+    }
+    .navbar-toggler {
+        margin: 8px 15px;
+    }
+    #logoutform {
+        padding: 0 0 8px;
     }
 }
 .navbar-collapse-header {
-    float: left;
-    height: 50px;
     padding: 15px 15px;
     font-size: 18px;
     line-height: 20px;
-    margin: 0;
 }
 @media (min-width: 768px) {
     .navbar-collapse-header {
