@@ -99,6 +99,8 @@ $input-focus-border-color: #66afe9;
 $input-focus-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 8px rgba(102, 175, 233, .6);
 
 $form-text-margin-top: .3125rem;    // 5px
+$form-text-font-size: 1em;          // Bootstrap 3 help blocks used the base font size
+$form-check-input-width: .93em;     // 13px, the size of the native controls
 
 // Our Content-Security-Policy does not allow `data:` images,
 // which Bootstrap 5 uses for several icons.

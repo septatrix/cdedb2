@@ -263,7 +263,7 @@ h4.card-title, h5.card-title, h6.card-title {
     display: none;
 }
 
-input[type="checkbox"]:not(.btn-check), input[type="radio"]:not(.btn-check) {
+input[type="checkbox"]:not(.btn-check, .form-check-input), input[type="radio"]:not(.btn-check, .form-check-input) {
     vertical-align: middle;
     position: relative;
     bottom: 3.5px;
