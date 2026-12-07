@@ -26,6 +26,8 @@ Legend:
 | Headings have no top margin | ✅ | Ported to `_components4.scss` (18px for `h1`–`h3`, 9px for `h4`–`h6`). |
 | Paragraphs and lists have a bottom margin of 1rem instead of 9px | ✅ | `$paragraph-margin-bottom` and `_components4.scss`. |
 | `small` is 80% instead of 85% | ✅ | `$small-font-size`. |
+| `small` in headings is no longer 65% (h1–h3) or 75% (h4–h6) and muted | ✅ | Restored in `_components4.scss`. |
+| Margin below `dl` is half as large | ✅ | Restored in `_components4.scss`. |
 | Labels are no longer bold | ✅ | `_components4.scss`, except for checkbox and radio labels as before. |
 | `code` has no background, `pre` has no border | ✅ | Ported to `_components4.scss`. |
 | `dd` has a bottom margin | ✅ | Reset in `_components4.scss`. |
