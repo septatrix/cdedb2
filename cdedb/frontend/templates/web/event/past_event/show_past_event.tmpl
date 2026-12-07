@@ -101,11 +101,11 @@
         [{{ total_participant_number }}]
     {% endcall %}
     {% if user.admin_views.has(AdminViews.past_event) %}
-        <div class="panel panel-success panel-condensed">
-            <div class="panel-heading">
-                <h4 class="panel-title">{{util.make_icon('plus') }} {% trans %}Add Participant <u>without</u> Course{% endtrans %}</h4>
+        <div class="card card-success card-condensed">
+            <div class="card-header">
+                <h4 class="card-title">{{util.make_icon('plus') }} {% trans %}Add Participant <u>without</u> Course{% endtrans %}</h4>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <form action="{{ cdedblink('event/set_participants') }}" method="POST" id="addparticipantform">
                     {{ util.anti_csrf_token('event/set_participants') }}
                     <div class="row">
@@ -209,7 +209,7 @@
         </p>
     {% endif %}
     {% if user.admin_views.has(AdminViews.past_event) %}
-        {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="panel-danger mosp") %}
+        {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
             <div class="row">
                 <div class="col-sm-4">
                     <div class="p">

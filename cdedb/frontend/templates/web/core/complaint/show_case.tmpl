@@ -82,7 +82,7 @@
 
 
     {% if ambience['case'].notes %}
-        {% call util.bootstrap_panel(title=gettext("Notes"), icon="tag", aclass="panel-default") %}
+        {% call util.bootstrap_panel(title=gettext("Notes"), icon="tag", aclass="") %}
             <div id="case-notes">{{ ambience['case'].notes|md }}</div>
         {% endcall %}
     {% endif %}
@@ -120,7 +120,7 @@
         {% for involvement_type, involveds in list %}
             <div id="involved_{{ involvement_type.name }}" class="col-sm-6">
                 {% call util.bootstrap_panel(
-                        title=gettext(involvement_type|string), aclass="panel-info",
+                        title=gettext(involvement_type|string), aclass="card-info",
                         icon=involvement_type.get_icon(), level=4) %}
                     {% for involved in involveds %}
                         <div class="hide-hover-container">

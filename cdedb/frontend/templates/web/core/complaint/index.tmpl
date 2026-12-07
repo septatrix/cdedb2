@@ -103,11 +103,11 @@
 
     <form action="{{ cdedblink('core/complaint_index') }}" method="GET" id="complaintsearchform" class="form-horizontal">
         {{ util.input_hidden(name="is_search", value=True) }}
-        <div class="panel panel-primary mosp">
-            <div class="panel-heading">
-                <h2 class="panel-title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h2>
+        <div class="card card-primary mosp">
+            <div class="card-header">
+                <h2 class="card-title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h2>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group">
@@ -157,7 +157,7 @@
                                                 aclass="form-control-sm", type="datetime-local") }}
                     </div>
                 </div>
-                <hr class="panel-primary nosp" style="margin-bottom: 15px;" />
+                <hr class="card-primary nosp" style="margin-bottom: 15px;" />
                 <div class="row">
                     <div class="col-sm-6">
                         {{ util.form_input_text(type="search", name="qval_involved.persona_id", anid="input-involved_id",
@@ -194,7 +194,7 @@
                     </div>
                 </div>
             </div>
-            <div class="panel-footer text-right">
+            <div class="card-footer text-right">
                 {{ util.input_submit(gettext("Search"), icon='search') }}
             </div>
         </div>

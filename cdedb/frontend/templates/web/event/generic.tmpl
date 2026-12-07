@@ -406,9 +406,9 @@
    aclass is used to pass classes to the row, such as drow-row, drow-prototype, drow-new
    newrow rows will have 'create' instead of 'delete' checkbox and have 'data-basename' attributes #}
 {% macro questionnaire_config_entry(part_id, kind, aclass="", entry=None) %}
-    <div class="panel panel-default {{ aclass }} {{ entry.entry_get_drow_html_classes()|join(" ") if entry }}"
+    <div class="card {{ aclass }} {{ entry.entry_get_drow_html_classes()|join(" ") if entry }}"
          data-drow-id="{{ part_id }}">
-        <div class="panel-heading">
+        <div class="card-header">
             <div class="float-right">
                 <span class="drow-hide">
                     {% if not entry %}
@@ -454,7 +454,7 @@
                         ) }}
                 </div>
             {% else %}
-                <h3 class="panel-title">
+                <h3 class="card-title">
                     {% set role = values[drow_name("role", part_id, kind.name)] %}
                     {% if role is string %}
                         {% set role = enums["QuestionnaireRowRole"][role.split(".", 1)[1]] %}
@@ -468,7 +468,7 @@
             {% endif %}
             <div style="clear:both;"></div>
         </div>
-        <div class="panel-body">
+        <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
                     {{ util.form_input_select(
@@ -552,7 +552,7 @@
         </div>
         {% set footer_texts = entry.get_footer_texts(ambience["event"]) if entry else [] %}
         {% if footer_texts %}
-            <div class="panel-footer">
+            <div class="card-footer">
                 <div class="text-info">
                     {% for text, params in footer_texts %}
                         {{ util.output_info(gettext(text)|format(**params), aclass="form-text") }}
@@ -896,8 +896,8 @@
 {% endmacro %}
 
 {% macro fee_preview_panel(show_composition=False, hideable=False) %}
-    <div class="panel panel-primary">
-        <div class="panel-body">
+    <div class="card card-primary">
+        <div class="card-body">
             <noscript>
                 {% trans %}
                     Activate JavaScript for automatic fee preview.
@@ -992,7 +992,7 @@
 
 {% macro filter_violations(endpoint, resultsid, filter_severity=True, filter_event=True, event_options=[]) %}
 
-    {% call util.bootstrap_panel(gettext("Filter"), aclass="panel-primary", icon="filter") %}
+    {% call util.bootstrap_panel(gettext("Filter"), aclass="card-primary", icon="filter") %}
         <form action="{{ cdedblink(endpoint) }}" method="GET" id="filterconstraintsform" class="form-horizontal">
             {% if filter_severity %}
                 {{ util.form_input_select(name="min_severity", label=gettext("Minimum Inconsistency Severity"),

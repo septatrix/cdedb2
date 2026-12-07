@@ -91,13 +91,13 @@
                     {% elif entry.name == "QuestionnaireHeadingRow" %}
                         <div class="miniature-heading">{{ entry.title }}</div>
                     {% elif entry.name == "QuestionnairePanelRow" %}
-                        <div class="panel {{ entry.panel_kind.get_panel_class() }} miniature-panel">
-                            <div class="panel-heading miniature-heading small">
-                                <div class="panel-title">
+                        <div class="card {{ entry.panel_kind.get_panel_class() }} miniature-panel">
+                            <div class="card-header miniature-heading small">
+                                <div class="card-title">
                                     {{ util.make_icon(entry.panel_kind.get_icon()) }}{{ nbsp }}{{ entry.title }}
                                 </div>
                             </div>
-                            <div class="panel-body">
+                            <div class="card-body">
                                 <div class="miniature-md">{{ entry.text|md }}</div>
                             </div>
                         </div>

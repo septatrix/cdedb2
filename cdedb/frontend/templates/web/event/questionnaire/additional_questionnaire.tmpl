@@ -99,7 +99,7 @@
     </script>
     {% if lodgement_wishes %}
         <hr />
-        {% call util.bootstrap_panel(gettext("Lodgement Wishes"), aclass="panel-info", icon="home", anid="lodgement-wishes") %}
+        {% call util.bootstrap_panel(gettext("Lodgement Wishes"), aclass="card-info", icon="home", anid="lodgement-wishes") %}
             <div class="p">
                 {% trans link=util.href("#field.{}".format(lodgement_wishes['field']['field_name']), label=gettext("questionnaire field")) %}
                     You can enter lodgement wishes in the respective {{ link }} in the following formats:

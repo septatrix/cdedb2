@@ -52,11 +52,11 @@
 
     <form action="{{ cdedblink('event/past_course_search') }}" method="GET" id="coursesearchform" class="form-horizontal">
         {{ util.input_hidden(name="is_search", value=True) }}
-        <div class="panel panel-primary mosp">
-            <div class="panel-heading">
-                <h2 class="panel-title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h2>
+        <div class="card card-primary mosp">
+            <div class="card-header">
+                <h2 class="card-title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h2>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <div class="row">
                     <div class="col-sm-6">
                         {{ util.form_input_text(
@@ -72,7 +72,7 @@
                     </div>
                 </div>
             </div>
-            <div class="panel-footer">
+            <div class="card-footer">
                 <div style="float: left;">
                     {{ util.make_icon('info-circle') }}
                     {% trans membersearch=util.href(cdedblink("cde/member_search"), gettext("Member Search")) %}

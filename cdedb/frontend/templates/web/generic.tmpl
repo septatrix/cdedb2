@@ -118,9 +118,9 @@
 {% macro format_query(scope, spec, output_selection=True, selection_blacklist=[], selection_default=[]) %}
     <form action="{{ cdedblink(scope.get_target()) }}" method="GET" id="queryform" aria-labelledby="qf_title">
         {{ util.input_hidden(name="is_search", value=True) }}
-        <div class="panel panel-primary">
-            <div class="panel-heading">
-                <h3 class="panel-title" id="qf_title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h3>
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title" id="qf_title">{{ util.make_icon('search') }} {% trans %}Search Mask{% endtrans %}</h3>
 
                 <!-- Tabs to chose between NonJS- and JS-form -->
                 <ul class="nav nav-tabs softhide" role="tablist" id="qf_tablist">
@@ -136,7 +136,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <div class="tab-content" id="queryform_tabcontent">
 
                     <!-- Non-JS form -->

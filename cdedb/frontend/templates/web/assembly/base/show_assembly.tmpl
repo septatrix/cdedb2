@@ -117,7 +117,7 @@
             user.admin_views.has(AdminViews.assembly_presider)
             or ambience['assembly']['id'] in user.presider
         ) %}
-        {% call util.bootstrap_panel(title=gettext("Admin Notes"), icon="tag", aclass="panel-default panel-condensed") %}
+        {% call util.bootstrap_panel(title=gettext("Admin Notes"), icon="tag", aclass="card-condensed") %}
             <div id="notes">
                 {{ ambience['assembly']['notes']|md }}
             </div>
@@ -151,7 +151,7 @@
         ) %}
         {# This ensures no empty box is shown for presiders. #}
         {% if ambience['assembly']['is_active'] or "ballot_is_locked" not in delete_blockers %}
-            {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="panel-danger mosp") %}
+            {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
                 {% if ambience['assembly']['is_active'] %}
                     {% if not ambience['assembly']['presider_address'] %}
                         <div class="row" id="create-presider-list">

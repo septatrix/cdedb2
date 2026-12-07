@@ -37,8 +37,8 @@
    newrow rows will have 'create' instead of 'delete' checkbox and have 'data-basename' attributes #}
 {% macro print_field(field_id, association, deletable, changeable, aclass="", newrow=False) %}
     <div class="col-md-12 {{ aclass }}" role="group" data-drow-id="{{ field_id }}">
-        <div class="panel panel-default panel-condensed">
-            <div class="panel-heading {{ util.has_errors(drow_name('title', field_id)) }}">
+        <div class="card card-condensed">
+            <div class="card-header {{ util.has_errors(drow_name('title', field_id)) }}">
                 {{ util.input_text(name=drow_name('title', field_id),
                                    placeholder=gettext("Title of the Custom Field"),
                                    aclass='drow-input form-control',
@@ -46,7 +46,7 @@
                                    attributes=util.drow_basename('title')|s if newrow else '') }}
                 {{ util.output_errors(drow_name('title', field_id)) }}
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <div class="row">
                     <div class="col-md-6">
 
@@ -152,7 +152,7 @@
     </div>
     {% if ambience['event']['field_definition_notes'] %}
         {% call util.bootstrap_panel(title=gettext("Custom Fields Notes") + nbsp + generic_event.edit_free_text_button("field_definition_notes"),
-                                     icon="tag", aclass="panel-default panel-condensed") %}
+                                     icon="tag", aclass="card-condensed") %}
             <div id="field-definition-notes">{{ ambience['event']['field_definition_notes']|md }}</div>
         {% endcall %}
     {% endif %}

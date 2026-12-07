@@ -23,21 +23,21 @@
 {% endblock %}
 {% block content %}
     {% if ambience['event']['parts']|length == 1 %}
-        <div class="panel panel-primary panel-condensed softhide" id="namesearch">
-            <div class="panel-heading">
-                <h3 class="panel-title">{{ util.make_icon("search") }}{{ nbsp }}{{ gettext("Filter") }}</h3>
+        <div class="card card-primary card-condensed softhide" id="namesearch">
+            <div class="card-header">
+                <h3 class="card-title">{{ util.make_icon("search") }}{{ nbsp }}{{ gettext("Filter") }}</h3>
             </div>
-            <div class="panel-footer text-right">
+            <div class="card-footer text-right">
                 <input type="search" id="selector" class="form-control" aria-label="{% trans %}Name to Search{% endtrans %}"
                        placeholder="{{ gettext("Search Name") }}"/>
             </div>
         </div>
     {% else %}
-        <div class="panel panel-primary panel-condensed">
-            <div class="panel-heading">
-                <h3 class="panel-title">{{ util.make_icon("search") }}{{ nbsp }}{{ gettext("Filter") }}</h3>
+        <div class="card card-primary card-condensed">
+            <div class="card-header">
+                <h3 class="card-title">{{ util.make_icon("search") }}{{ nbsp }}{{ gettext("Filter") }}</h3>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <form action="{{ cdedblink('event/checkin_form') }}" method="GET" id="checkinfilterform"
                           aria-label="{% trans %}Filter{% endtrans %}">
                     {% trans %}Show only participants in parts:{% endtrans %}
@@ -47,7 +47,7 @@
                     {{ util.input_submit(label=gettext("Go!"), icon="filter") }}
                 </form>
             </div>
-            <div class="panel-footer text-right softhide" id="namesearch">
+            <div class="card-footer text-right softhide" id="namesearch">
                 <input type="search" id="selector" class="form-control" aria-label="{% trans %}Name to Search{% endtrans %}",
                 placeholder="{{ gettext("Search Name") }}"/>
             </div>

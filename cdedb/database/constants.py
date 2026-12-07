@@ -299,10 +299,10 @@ class QuestionnairePanelKind(CdEIntEnum):
 
     def get_panel_class(self) -> str:
         return {
-            self.default: "panel-default",
-            self.info: "panel-info",
-            self.warning: "panel-warning",
-            self.danger: "panel-danger",
+            self.default: "",
+            self.info: "card-info",
+            self.warning: "card-warning",
+            self.danger: "card-danger",
         }[self]
 
     def get_alert_class(self) -> str:

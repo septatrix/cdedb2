@@ -174,7 +174,7 @@
         {% endif %}
 
         {% if is_admin_variant %}
-            {% call util.bootstrap_panel(aclass="panel-primary") %}
+            {% call util.bootstrap_panel(aclass="card-primary") %}
                 {{ util.form_input_textarea(name="change_note", label=gettext("Changenotes")) }}
             {% endcall %}
             {% if code == enums['PersonaChangeStati'].pending %}

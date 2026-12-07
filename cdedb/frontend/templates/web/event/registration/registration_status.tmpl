@@ -102,7 +102,7 @@
             {% set button = generic_event.edit_free_text_button("registration_status_text") %}
         {% endif %}
         {% call util.bootstrap_panel(gettext("Note of the Orga Team"), button=button,
-                                     icon="info-circle", aclass="panel-info") %}
+                                     icon="info-circle", aclass="card-info") %}
             {{ ambience['event']['registration_status_text']|md }}
         {% endcall %}
     {% endif %}

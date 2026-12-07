@@ -104,25 +104,25 @@
  # ############## #}
 
 {% macro bootstrap_panel(
-        title="", aclass="panel-default", icon=none, anid=none, button=none,
+        title="", aclass="", icon=none, anid=none, button=none,
         footer_text=none, footer_class="", footer_icon=none, level=3, heading_class=""
 ) %}
-    <div{{ dict(class="panel " + aclass, id=anid)|xmlattr }}>
+    <div{{ dict(class=("card " + aclass)|trim, id=anid)|xmlattr }}>
         {%- if title or icon or button %}
-            <div class="panel-heading {{ heading_class }}">
+            <div class="card-header {{ heading_class }}">
                 {{- button -}}
-                <h{{ level }} class="panel-title">
+                <h{{ level }} class="card-title">
                     {{- make_icon(icon) + nbsp if icon }}
                     {{- title -}}
                 </h{{ level }}>
                 <div style="clear:both;"></div>
             </div>
         {%- endif %}
-        <div class="panel-body">
+        <div class="card-body">
             {{- caller() -}}
         </div>
         {% if footer_text or footer_icon -%}
-            <div class="panel-footer {{ footer_class }}">
+            <div class="card-footer {{ footer_class }}">
                 {%- if footer_icon -%}
                     {{ make_icon(footer_icon) }}{{ nbsp }}
                 {%- endif -%}
@@ -134,7 +134,7 @@
 
 
 {% macro conditional_bootstrap_panel(
-        title="", aclass="panel-default", icon=none, anid=none, button=none,
+        title="", aclass="", icon=none, anid=none, button=none,
         footer_text=none, footer_class="", footer_icon=none, level=3
 ) %}
     {# caller() can only be called once #}

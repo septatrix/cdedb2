@@ -19,3 +19,51 @@ $btn-line-height-xs: 1.5 !default;
   @include button-size($btn-padding-y-xs, $btn-padding-x-xs, $btn-font-size-xs,
                        $btn-line-height-xs, $btn-border-radius-sm);
 }
+
+// Cards
+//
+// Replacement for the panels of Bootstrap 3.
+
+// Panels had a bottom margin, cards do not.
+$card-margin-bottom: $spacer !default;
+.card {
+  margin-bottom: $card-margin-bottom;
+}
+
+// Panels had a dedicated heading style for the title inside the header.
+.card-header > .card-title {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: $font-size-base * 1.125;
+  color: inherit;
+}
+
+// Contextual variants of cards, similar to the contextual panels.
+// Except for `.card-primary` these use the subtle colors of alerts,
+// instead of the saturated ones of `.bg-*` and `.border-*`.
+@mixin card-variant($background, $border, $color) {
+  border-color: $border;
+
+  > .card-header {
+    color: $color;
+    background-color: $background;
+    border-color: $border;
+  }
+
+  > .card-footer {
+    border-top-color: $border;
+  }
+}
+
+.card-primary {
+  @include card-variant(theme-color("primary"), theme-color("primary"),
+                        color-yiq(theme-color("primary")));
+}
+
+@each $color in (secondary, success, info, warning, danger) {
+  .card-#{$color} {
+    @include card-variant(theme-color-level($color, $alert-bg-level),
+                          theme-color-level($color, $alert-border-level),
+                          theme-color-level($color, $alert-color-level));
+  }
+}

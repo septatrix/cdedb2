@@ -51,12 +51,12 @@
 
     <div class="row">
         <div class="col-md-12">
-            <div id="payment-request" class="panel {% if in_step_1 %}panel-primary{% else %}panel-default{% endif %}">
-                <div class="panel-heading">
+            <div id="payment-request" class="card {% if in_step_1 %}card-primary{% else %}{% endif %}">
+                <div class="card-header">
                     <span class="float-right">(01.01./01.07.)</span>
-                    <h4 class="panel-title">{% trans %}Send Payment Requests & Archival Notification{% endtrans %}</h4>
+                    <h4 class="card-title">{% trans %}Send Payment Requests & Archival Notification{% endtrans %}</h4>
                 </div>
-                <div class="row panel-body">
+                <div class="row card-body">
                     <div class="col-md-8">
                         <p>
                             {% trans lastschriften=util.href(cdedblink('cde/lastschrift_index'), gettext("Direct Debits"),
@@ -134,12 +134,12 @@
         </div>
 
         <div class="col-md-12">
-            <div id="eject-members" class="panel {% if in_step_2 %}panel-primary{% else %}panel-default{% endif %}">
-                <div class="panel-heading">
+            <div id="eject-members" class="card {% if in_step_2 %}card-primary{% else %}{% endif %}">
+                <div class="card-header">
                     <span class="float-right">(01.02./01.08.)</span>
-                    <h4 class="panel-title">{% trans %}Remove inactive Members & Perform Automatic Archival{% endtrans %}</h4>
+                    <h4 class="card-title">{% trans %}Remove inactive Members & Perform Automatic Archival{% endtrans %}</h4>
                 </div>
-                <div class="row panel-body">
+                <div class="row card-body">
                     <div class="col-md-8">
                         <p>
                             {% trans %}
@@ -243,12 +243,12 @@
         </div>
 
         <div class="col-md-12">
-            <div id="balance-update" class="panel {% if in_step_3 %}panel-primary{% else %}panel-default{% endif %}">
-                <div class="panel-heading">
+            <div id="balance-update" class="card {% if in_step_3 %}card-primary{% else %}{% endif %}">
+                <div class="card-header">
                     <span class="float-right">(15.02./15.08.)</span>
-                    <h4 class="panel-title">{% trans %}Update Balances{% endtrans %}</h4>
+                    <h4 class="card-title">{% trans %}Update Balances{% endtrans %}</h4>
                 </div>
-                <div class="row panel-body">
+                <div class="row card-body">
                     <div class="col-md-8">
                         <p>
                             {% trans %}
@@ -375,11 +375,11 @@
 
     <div class="row">
         <div class="col-md-6" id="expuls-address">
-            <div class="panel {% if expuls['addresscheck_done'] %}panel-default{% else %}panel-primary{% endif %}">
-                <div class="panel-heading">
-                    <h4 class="panel-title">{% trans %}Send Address-Checks{% endtrans %}</h4>
+            <div class="card {% if expuls['addresscheck_done'] %}{% else %}card-primary{% endif %}">
+                <div class="card-header">
+                    <h4 class="card-title">{% trans %}Send Address-Checks{% endtrans %}</h4>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     {% if expuls['addresscheck_done'] %}
                         <span class="text-success">
                             {% trans date=expuls['addresscheck_done']|datetime(lang=lang), count=expuls['addresscheck_count'] %}
@@ -418,11 +418,11 @@
             </div>
         </div>
         <div class="col-md-6" id="expuls-next">
-            <div class="panel {% if not expuls['addresscheck_done'] %}panel-default{% else %}panel-primary{% endif %}">
-                <div class="panel-heading">
-                    <h4 class="panel-title">{% trans %}Next exPuls{% endtrans %}</h4>
+            <div class="card {% if not expuls['addresscheck_done'] %}{% else %}card-primary{% endif %}">
+                <div class="card-header">
+                    <h4 class="card-title">{% trans %}Next exPuls{% endtrans %}</h4>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     {% if expuls['addresscheck_done'] %}
                         <form action="{{ cdedblink('cde/expuls_advance') }}" method="POST" id="proceedexpulsform">
                             {{ util.anti_csrf_token('cde/expuls_advance') }}

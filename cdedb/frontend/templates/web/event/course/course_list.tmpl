@@ -51,7 +51,7 @@
     {% endif %}
     {% if courses_exist %}
         {% if ambience['event'].tracks|length > 1 or show_course_state %}
-            {% call util.bootstrap_panel(title=gettext("Filter"), icon="search", aclass='panel-primary pull-right-responsive') %}
+            {% call util.bootstrap_panel(title=gettext("Filter"), icon="search", aclass='card-primary pull-right-responsive') %}
                 <form action="{{ cdedblink('event/course_list') }}" method="GET" id="coursefilterform"
                       aria-label="{% trans %}Filter{% endtrans %}">
                     {% if show_course_state %}

@@ -73,7 +73,7 @@
 {% endmacro %}
 
 {% macro filter(endpoint, enum, kind, filter_name=None) %}
-    {% call util.bootstrap_panel(title=gettext("Filter"), icon="search", aclass="panel-primary") %}
+    {% call util.bootstrap_panel(title=gettext("Filter"), icon="search", aclass="card-primary") %}
         <form action="{{ cdedblink(endpoint) }}" method="GET" id="logshowform" class="form-horizontal">
             {% set entries = enum|enum_entries(processing=gettext) %}
             {% if entries is mapping %}

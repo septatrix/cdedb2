@@ -98,7 +98,7 @@
 
     {% if ambience['registration']['orga_notes'] %}
         {% call util.bootstrap_panel(title=gettext("Orga-Notes"), icon="tag",
-                                     aclass="panel-default panel-condensed") %}
+                                     aclass="card-condensed") %}
             {{ ambience['registration']['orga_notes']|md }}
         {% endcall %}
     {% endif %}
@@ -464,7 +464,7 @@
                 </div>
             {% endfor %}
         {% endif %}
-    {% call util.bootstrap_panel(title=gettext("Notes"), aclass="panel-default panel-condensed") %}
+    {% call util.bootstrap_panel(title=gettext("Notes"), aclass="card-condensed") %}
         {{ ambience['registration']['notes']|md }}
     {% endcall %}
 
@@ -517,7 +517,7 @@ Verwendungszweck:   {{ reference }}
 </pre>
     {% endif %}
 
-    {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="panel-danger mosp") %}
+    {% call util.bootstrap_panel(title=gettext("Actions"), icon="exclamation-triangle", aclass="card-danger mosp") %}
         <div class="row">
             <div class="col-sm-4">
                 <div class="p">
