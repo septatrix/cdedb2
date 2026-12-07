@@ -378,7 +378,18 @@ class Migrator:
             out.append(self.process_class_attr_value(text[m.end() : end]))
             pos = end
         out.append(text[pos:])
-        return "".join(out)
+        text = "".join(out)
+
+        # Unquoted attribute values like `<div class=text-right>`.
+        def unquoted(m: re.Match[str]) -> str:
+            value = self.process_class_attr_value(m.group(2)).strip()
+            if not value:
+                return ""
+            if re.fullmatch(r"[\w-]+", value):
+                return m.group(1) + value
+            return f'{m.group(1)}"{value}"'
+
+        return re.sub(r"(?<=\s)(class=)([\w-]+)(?=[\s>/])", unquoted, text)
 
     def process_jinja_class_kwargs(self, block: str) -> str:
         """Process `aclass="…"`-like keyword arguments and assignments."""
