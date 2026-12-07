@@ -205,7 +205,7 @@
                 });
             var $fieldbox = $('<span></span>');
             var $opselector = $('<select></select>', {
-                'class': "form-control form-control-sm input-slim",
+                'class': "form-select form-select-sm input-slim",
                 'aria-label': settings.labels['filter_op'] || ''
             })
                 .append(f.input_filter_op.children('option').slice(1).clone())
@@ -297,7 +297,7 @@
 
                 if (f.type == 'bool' || f.type == 'list') {
                     var $s = $('<select>',{
-                        'class' : "form-control form-control-sm input-slim",
+                        'class' : "form-select form-select-sm input-slim",
                         'aria-label': settings.labels['filter_val'] || ''
                     });
                     if (f.type == 'list') {
@@ -486,7 +486,7 @@
                     obj.refreshSortFieldSelect();
                 });
             var $sortselector = $('<select></select>', {
-                'class': "form-control form-control-sm input-slim order",
+                'class': "form-select form-select-sm input-slim order",
                 'aria-label': settings.labels['sort_order'] || ''
             })
                 .append(new Option(sort_labels[0], 'True'))

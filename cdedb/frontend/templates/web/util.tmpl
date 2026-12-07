@@ -685,7 +685,7 @@
 
 
 {% macro input_select(name, entries, readonly=False, actualreadonly=False, defaultvalue=none, anid=none,
-        aclass='form-control', nulloption=none, arialabel=none, attributes="", sort=False, enforce_required=True, selectize=False, force_noselect=False) %}
+        aclass='form-select', nulloption=none, arialabel=none, attributes="", sort=False, enforce_required=True, selectize=False, force_noselect=False) %}
     <select{{ dict(
         name=name if not actualreadonly else ("readonly" + name),
         id=anid,
@@ -739,7 +739,7 @@
     {%- set anid = anid or "input-select-{}".format(name) %}
     {%- call form_input_general(name, label, anid, small, info, displayerrors, horizontal, wide=wide, aclass=outerclass) %}
         {{- input_select(name, entries, readonly, actualreadonly, defaultvalue, anid, nulloption=nulloption,
-                aclass="form-control " + aclass, attributes=attributes, sort=sort, enforce_required=enforce_required, selectize=selectize) }}
+                aclass="form-select " + aclass, attributes=attributes, sort=sort, enforce_required=enforce_required, selectize=selectize) }}
     {%- endcall %}
 {%- endmacro%}
 
@@ -752,7 +752,7 @@
 {% endmacro %}
 
 {% macro input_multi_select(name, entries, selectize=False, readonly=False, actualreadonly=False, anid=none,
-        aclass='form-control', nulloption=none, arialabel=none, attributes="", sort=False, enforce_required=True,
+        aclass='form-select', nulloption=none, arialabel=none, attributes="", sort=False, enforce_required=True,
         size=none) %}
     {% set anid = anid or 'inputmultiselect-' + name %}
     <select multiple {{ dict(
@@ -813,7 +813,7 @@
     {%- call form_input_general(name, label, anid, small, info, displayerrors, horizontal, aclass=outerclass) %}
         {{- input_multi_select(
                 name, entries, selectize, readonly, actualreadonly, anid, nulloption=nulloption, size=size,
-                aclass="form-control " + aclass, attributes=attributes, sort=sort, enforce_required=enforce_required
+                aclass="form-select " + aclass, attributes=attributes, sort=sort, enforce_required=enforce_required
             ) }}
     {%- endcall %}
 {%- endmacro%}

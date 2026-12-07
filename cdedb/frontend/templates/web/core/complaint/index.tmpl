@@ -138,7 +138,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         {{ util.form_input_select(name="qval_status.is_confirmed",
-                                                  label=gettext("is confirmed"), aclass="form-control-sm",
+                                                  label=gettext("is confirmed"), aclass="form-select-sm",
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
                                                   nulloption=nbsp) }}
                         {{ util.form_input_text(name="qval_cases.end_date", label=gettext("Occurred after"),
@@ -148,7 +148,7 @@
                     </div>
                     <div class="col-sm-6">
                         {{ util.form_input_select(name="qval_status.is_closed",
-                                                  label=gettext("is closed_[[short]]"), aclass="form-control-sm",
+                                                  label=gettext("is closed_[[short]]"), aclass="form-select-sm",
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
                                                   nulloption=nbsp) }}
                         {{ util.form_input_text(name="last_entry_after", label=gettext("Last entry after"),
@@ -170,11 +170,11 @@
                         </script>
                         {{ util.form_input_multi_select(
                                  name="qval_involved.involvement_type", label=gettext("Involvement"),
-                                 anid="input-involvement_type", aclass="form-control-sm", selectize=true,
+                                 anid="input-involvement_type", aclass="form-select-sm", selectize=true,
                                  entries=enums["ComplaintInvolvementType"]|enum_entries(processing=gettext, intval=True),
                                  nulloption=nbsp, attributes="size=" + (enums["ComplaintInvolvementType"]|length + 1)|string) }}
                         {{ util.form_input_select(name="qval_involved.is_informed",
-                                                  label=gettext("is informed"), aclass="form-control-sm",
+                                                  label=gettext("is informed"), aclass="form-select-sm",
                                                   entries=[(True, gettext("Yes")), (False, gettext("No"))],
                                                   nulloption=nbsp) }}
                     </div>
@@ -188,7 +188,7 @@
                             );
                         </script>
                         {{ util.form_input_select(name="qval_companion.is_withdrawn",
-                                                   label=gettext("is withdrawn"), aclass="form-control-sm",
+                                                   label=gettext("is withdrawn"), aclass="form-select-sm",
                                                    entries=[(True, gettext("Yes")), (False, gettext("No"))],
                                                    nulloption=nbsp) }}
                     </div>

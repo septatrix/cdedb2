@@ -64,7 +64,7 @@
                     {% set select1 = gettext("in Track {}")|e|format(util.input_select(
                         name="track_id", nulloption=gettext("— any —"),
                         entries=ambience['event']['tracks']|entries('id', 'title'),
-                        aclass="form-control input-slim form-control-sm", arialabel=gettext("Filter: Coursetrack"))) %}
+                        aclass="form-select input-slim form-select-sm", arialabel=gettext("Filter: Coursetrack"))) %}
                 {% else %}
                     {% set select1 = "" %}
                     {{ util.input_hidden(name="track_id", value=(ambience['event']['tracks']|list)[0]) }}
@@ -72,10 +72,10 @@
 
                 {% trans select1=select1,
                         select2=util.input_select(name="course_id", entries=course_entries,
-                                nulloption=gettext("— no Course —"), aclass="form-control input-slim form-control-sm",
+                                nulloption=gettext("— no Course —"), aclass="form-select input-slim form-select-sm",
                                 arialabel=gettext("Filter: Course")),
                         select3=util.input_select(name="position", entries=filter_entries,
-                                aclass="form-control input-slim form-control-sm", nulloption=gettext("— no Filter —"),
+                                aclass="form-select input-slim form-select-sm", nulloption=gettext("— no Filter —"),
                                 arialabel=gettext("Filter: Course Operator"), sort=True)
                         -%}
                     Show only participants who {{ select3 }} the course {{ select2 }} {{ select1 }}

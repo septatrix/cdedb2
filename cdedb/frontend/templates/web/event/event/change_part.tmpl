@@ -127,7 +127,7 @@
                         </td>
                         <td class={{ util.has_errors(drow_name("course_room_field_id", id, prefix="track")) }}>
                             {{ util.input_select(drow_name("course_room_field_id", id, prefix="track"),
-                                    aclass='drow-input form-control', entries=fields['course_room_field_id']|entries('id', 'title'),
+                                    aclass='drow-input form-select', entries=fields['course_room_field_id']|entries('id', 'title'),
                                     nulloption=nbsp, attributes=util.drow_basename("course_room_field_id", prefix="track"),
                                     arialabel=gettext("Course Room Field")) }}
                             {{ util.output_errors(drow_name("course_room_field_id", id, prefix="track")) }}

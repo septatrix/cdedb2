@@ -52,7 +52,7 @@ var inputTypes = {
             // Create new input field for data type of selected data field
             if (field_type === FieldDatatypes.bool || num_entries) {
                 $i = $('<select>', {
-                    'class': "form-control input-defaultvalue drow-input",
+                    'class': "form-select input-defaultvalue drow-input",
                     'id': $input_defaultvalue.attr('id'),
                     'name': $input_defaultvalue.attr('name')
                 });

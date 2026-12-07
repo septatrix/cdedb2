@@ -93,14 +93,14 @@
                         {{ util.form_input_text(
                                 type="search", name="qval_weblink,specialisation,affiliation,timeline,interests,free_form",
                                 label=gettext("Interests"), aclass="form-control-sm") }}
-                        {{ generic.past_course_select(small=False, select_class="form-control-sm", input_name_prefix="qval_") }}
+                        {{ generic.past_course_select(small=False, select_class="form-select-sm", input_name_prefix="qval_") }}
                     </div>
                     <div class="col-sm-6">
                         {{ util.form_input_from_to(name1='postal_lower', name2='postal_upper', label=gettext("ZIP"), type='number') }}
                         {{ util.form_input_text(type="search", name="qval_location,location2", label=gettext("City"), aclass="form-control-sm") }}
                         {{ util.form_input_text(type="search", name='near_pc', label=gettext("Near ZIP")) }}
                         {{ util.form_input_select(name='near_radius', label=gettext("Radius"), entries=near_radius.items(),
-                                                  nulloption=nbsp, aclass="form-control-sm") }}
+                                                  nulloption=nbsp, aclass="form-select-sm") }}
                         {{ util.form_input_select(name="qval_country,country2", label=gettext("Country"),
                                                   entries=COUNTRY_CODES, nulloption=nbsp) }}
                     </div>

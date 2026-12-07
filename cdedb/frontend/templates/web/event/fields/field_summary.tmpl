@@ -92,7 +92,7 @@
                                 {{ util.input_select(name=drow_name('kind', field_id),
                                                      entries=enums['FieldDatatypes']|enum_entries(processing=gettext),
                                                      attributes=util.drow_basename('kind')|s if newrow else '',
-                                                     aclass='drow-input form-control', actualreadonly=not changeable,
+                                                     aclass='drow-input form-select', actualreadonly=not changeable,
                                                      anid=drow_name('input-select-kind', field_id)) }}
                                 {{ util.output_errors(drow_name('kind', field_id)) }}
                             </div>
@@ -103,7 +103,7 @@
                                                           entries=enums['FieldAssociations']|enum_entries(processing=gettext, exempt=exempt),
                                                           attributes=util.drow_basename('association')|s if newrow else '',
                                                           actualreadonly=not changeable,
-                                                          aclass='drow-input form-control association-input') }}
+                                                          aclass='drow-input association-input') }}
                             </div>
                         {% else %}
                             {{ util.input_hidden(name=drow_name('association', field_id), value=association) }}

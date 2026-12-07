@@ -599,18 +599,22 @@ input[type=number].no-number-arrows {
 .selectize-control.input-slim .selectize-input {
     min-width: 128px;
 }
-.selectize-control.form-control-sm .selectize-input {
+.selectize-control.form-control-sm .selectize-input,
+.selectize-control.form-select-sm .selectize-input {
     min-height: 28px;
     padding: 3px 12px;
 }
-.selectize-control.form-control-sm .selectize-input.has-items {
+.selectize-control.form-control-sm .selectize-input.has-items,
+.selectize-control.form-select-sm .selectize-input.has-items {
     padding: 2px 9px;
     min-height: 28px;
 }
-.selectize-control.multi.form-control-sm .selectize-input.has-items {
+.selectize-control.multi.form-control-sm .selectize-input.has-items,
+.selectize-control.multi.form-select-sm .selectize-input.has-items {
     padding: 2px 6px 0;
 }
-.selectize-control.multi.form-control-sm .selectize-input > div {
+.selectize-control.multi.form-control-sm .selectize-input > div,
+.selectize-control.multi.form-select-sm .selectize-input > div {
     margin: 0 3px 3px 0;
 }
 .has-success .selectize-input {

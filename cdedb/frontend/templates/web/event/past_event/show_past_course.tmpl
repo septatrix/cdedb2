@@ -61,7 +61,7 @@
                             {% endcall %}
                         </div>
                         <div class="col-sm-2">
-                                {{ util.input_select(name="instructor_status", aclass="form-control select-action form-control-sm",
+                                {{ util.input_select(name="instructor_status", aclass="form-select select-action form-select-sm",
                                                      entries=enums['PastInstructorKind']|enum_entries(processing=gettext)) }}
                         </div>
                         <div class="col-sm-2">
