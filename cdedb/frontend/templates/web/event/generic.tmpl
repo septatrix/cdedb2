@@ -129,9 +129,9 @@
         } %}
         {% set type = to_input_type.get(field.kind, 'text') %}
         {%- if type == 'bool' %}
-            <div class="checkbox{% if readonly %} disabled{% endif %}">
+            <div class="form-check">
                 {{- util.input_checkbox(name=name, actualreadonly=readonly, defaultvalue=defaultvalue,
-                                        anid=anid, label=bool_label) -}}
+                                        anid=anid, label=bool_label, formcheck=True) -}}
             </div>
         {%- elif type == 'textarea' %}
             {{- util.input_textarea(name=name, actualreadonly=readonly, defaultvalue=defaultvalue,
@@ -491,7 +491,7 @@
                                 "data-show_for_role": get_roles_with_field("default_value")|map("string")|list,
                             }|xmlattr
                         ) }}
-                    <div class="checkbox">
+                    <div class="form-check">
                         {{ util.input_checkbox(
                                 drow_name("readonly", part_id, kind.name), label=gettext("read-only"),
                                 aclass="input-readonly drow-input",
@@ -499,7 +499,8 @@
                                     "data-basename": drow_basename("readonly", kind.name),
                                     "data-show_for_role": get_roles_with_field("readonly")|map("string")|list,
                                 }|xmlattr,
-                                readonly=(("readonly_" ~ part_id not in values or not values[drow_name("readonly", part_id, kind.name)]) and (kind and not kind.allow_readonly()))
+                                readonly=(("readonly_" ~ part_id not in values or not values[drow_name("readonly", part_id, kind.name)]) and (kind and not kind.allow_readonly())),
+                                formcheck=True,
                             ) }}
                         {{ util.output_errors(drow_name("readonly", part_id, kind.name), wrapper=True) }}
                     </div>

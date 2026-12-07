@@ -35,9 +35,9 @@
                             {{ util.input_submit("", icon='search', title=gettext("Search")) }}
                         </span>
                     </div>
-                    <div class="checkbox">
+                    <div class="form-check">
                         {{ util.input_checkbox('include_archived', gettext("Include Archived Users"),
-                                               anid='adminshowuser_archived_toggle') }}
+                                               anid='adminshowuser_archived_toggle', formcheck=True) }}
                     </div>
                 </form>
                 <script nonce="{{ csp_nonce }}">

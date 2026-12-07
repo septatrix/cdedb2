@@ -40,7 +40,7 @@
             </label>
         {% endif %}
         <div class="col-sm-1 text-center {% if not label %}offset-sm-4{% endif %}">
-            <div class="checkbox" title="
+            <div class="form-check" title="
                 {%- if label -%}
                     {% trans label=label %}
                         Overwrite “{{ label }}”
@@ -51,8 +51,8 @@
                     {% endtrans %}
                 {%- endif -%}
             ">
-                <label>
-                    <input type="checkbox" name="enable_{{ name }}" value="True" class="enable-input"
+                <label class="form-check-label">
+                    <input type="checkbox" name="enable_{{ name }}" value="True" class="form-check-input enable-input"
                            {% if anid %}id="enable_{{ anid }}" data-input="{{ anid }}"{% endif %}
                            {% if values.get("enable_{}".format(name), False) %}checked{% endif %} />
                     <span class="sr-only">
@@ -113,9 +113,9 @@
         </p>
 
         {% call form_input_optional('reg.parental_agreement', anid="input_reg_parental_agreement") %}
-            <div class="checkbox">
+            <div class="form-check">
                 {{ util.input_checkbox(name="reg.parental_agreement", label=gettext("Parental Consent"),
-                                       anid="input_reg_parental_agreement") }}
+                                       anid="input_reg_parental_agreement", formcheck=True) }}
             </div>
         {% endcall %}
 
@@ -140,9 +140,9 @@
             {% endif %}
             {% call form_input_optional("part{}.is_camping_mat".format(part.id),
                                         anid="part{}_is_camping_mat".format(part.id)) %}
-                <div class="checkbox">
+                <div class="form-check">
                     {{ util.input_checkbox(name="part{}.is_camping_mat".format(part.id), label=gettext("Uses Camping Mat"),
-                                           anid="part{}_is_camping_mat".format(part.id)) }}
+                                           anid="part{}_is_camping_mat".format(part.id), formcheck=True) }}
                 </div>
             {% endcall %}
 
@@ -189,15 +189,15 @@
 
         <h3 class="heading-underline">{% trans %}Registration Data{% endtrans %}</h3>
         {% call form_input_optional("reg.mixed_lodging", anid="input_reg_mixed_lodging") %}
-            <div class="checkbox">
+            <div class="form-check">
                 {{ util.input_checkbox(name="reg.mixed_lodging", label=gettext("Mixed Lodging"),
-                                       anid="input_reg_mixed_lodging") }}
+                                       anid="input_reg_mixed_lodging", formcheck=True) }}
             </div>
         {% endcall %}
         {% call form_input_optional("reg.list_consent", anid="input_reg_list_consent") %}
-            <div class="checkbox">
+            <div class="form-check">
                 {{ util.input_checkbox(name="reg.list_consent", anid="input_reg_list_consent",
-                                       label=gettext("Participant List Consent")) }}
+                                       label=gettext("Participant List Consent"), formcheck=True) }}
             </div>
         {% endcall %}
         {% call form_input_optional("reg.notes", anid="input_reg_notes", label=gettext("Notes")) %}

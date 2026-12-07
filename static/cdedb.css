@@ -249,10 +249,6 @@ h4.card-title, h5.card-title, h6.card-title {
         display: inline-block;
     }
 }
-.checkbox.form-control-sm {
-    padding: 6px 10px;
-    margin: 0;
-}
 .fw-bold {
     font-weight: bold;
 }
@@ -353,10 +349,10 @@ hr.nosp {
 label.nosp {
     margin-bottom: 0;
 }
-.strip-space>.radio:first-child, .strip-space>.checkbox:first-child  {
+.strip-space>.form-check:first-child {
     margin-top: 0;
 }
-.strip-space>.radio:last-child, .strip-space>.checkbox:last-child {
+.strip-space>.form-check:last-child {
     margin-bottom: 0;
 }
 h4.mosp,h5.mosp {

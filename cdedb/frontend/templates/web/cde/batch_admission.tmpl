@@ -180,10 +180,10 @@
                                 <div class="p strip-space">
                                     <div role="radiogroup"
                                          aria-labelledby="doppelgangers-{{ dataset['lineno'] }}-label">
-                                        <div class="radio">
-                                            <label>
+                                        <div class="form-check">
+                                            <label class="form-check-label">
                                                 {% with name = "doppelganger_id{}".format(dataset['lineno']) %}
-                                                    <input type="radio" name="{{ name }}" value=""
+                                                    <input type="radio" class="form-check-input" name="{{ name }}" value=""
                                                         {% if ''|stringIn(values.getlist(name)) or name not in values %}
                                                            checked="checked"
                                                         {% endif %} />
@@ -192,10 +192,10 @@
                                             </label>
                                         </div>
                                         {%- for key, value in dataset['doppelgangers']|keydictsort(EntitySorter.persona) %}
-                                            <div class="radio">
-                                                <label>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
                                                     {% with name = "doppelganger_id{}".format(dataset['lineno']) %}
-                                                        <input type="radio" name="{{ name }}" value="{{ key }}"
+                                                        <input type="radio" class="form-check-input" name="{{ name }}" value="{{ key }}"
                                                             {% if key|stringIn(values.getlist(name)) %}checked="checked"{% endif %} />
                                                     {% endwith %}
                                                     {{ util.print_doppelganger(value) }}

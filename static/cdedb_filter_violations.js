@@ -11,11 +11,13 @@
         // Turn radio groups into buttongroups.
         $(this).find('.row[role=radiogroup]')
             .attr('data-toggle', 'buttons')
-            .addClass('btn-group')
+            .addClass('btn-group btn-group-toggle')
             .removeClass('row')
             .children().each(function () {
                 $(this).find('label:has(:input:checked)').addClass('active');
-                $(this).replaceWith($(this).find('label').addClass('btn btn-primary'));
+                $(this).find(':input').removeClass('form-check-input');
+                $(this).replaceWith(
+                    $(this).find('label').removeClass('form-check-label').addClass('btn btn-primary'));
             });
 
         // Find severity filter inputs.

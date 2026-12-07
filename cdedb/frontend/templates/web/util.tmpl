@@ -581,15 +581,17 @@
 
 {# list as default value is not supported yet #}
 {% macro input_checkbox(name, label='', value=True, defaultvalue='', readonly=False, actualreadonly=False, anid=none,
-        aclass=none, inline=False, radio=False, arialabel=none, attributes='', title='', formid=none) -%}
+        aclass=none, inline=False, radio=False, arialabel=none, attributes='', title='', formid=none, formcheck=False) -%}
+    {#- Set formcheck if the checkbox is wrapped in a .form-check container, inline implies it. #}
     {% set selected = value|stringIn(values.getlist(name)) or (not name in values and value|string == defaultvalue|string) %}
     <label {{ dict(title=title)|xmlattr }}
-            {%- if inline %} class="{{ "radio-inline" if radio else "checkbox-inline" }}"{% endif %}>
+            {%- if inline %} class="form-check form-check-inline form-check-label"
+            {%- elif formcheck %} class="form-check-label"{% endif %}>
         <input{{ dict(
             type="radio" if radio else "checkbox",
             name=name if not actualreadonly else ("readonly" + name),
             id=anid,
-            class=aclass,
+            class=(("form-check-input " + (aclass or "")) if formcheck or inline else aclass)|trim or none,
             value=value,
             checked="checked" if selected,
             disabled="disabled" if readonly or actualreadonly,
@@ -620,12 +622,12 @@
             <div class="{{ col_class }}">
                 {%- for entry_value, entry_label in column %}
                     {% if not inline -%}
-                        <div class="{{ "radio" if radio else "checkbox"}}{{" disabled" if readonly or actualreadonly }}
-                                    {{ " " + checkboxclass if checkboxclass }}">
+                        <div class="form-check {{ checkboxclass }}">
                     {%- endif -%}
                         {{ input_checkbox(name, entry_label, entry_value, defaultvalue, anid=(anid + "-" + loop.index|string) if anid else none,
                                           readonly=(readonly_map or {}).get(entry_value, readonly), actualreadonly=actualreadonly,
-                                          inline=inline, radio=radio, aclass=aclass, title=title_map[entry_value]) }}
+                                          inline=inline, radio=radio, aclass=aclass, title=title_map[entry_value],
+                                          formcheck=True) }}
                     {%- if not inline %}</div>{% endif %}
                 {%- endfor %}
             </div>
@@ -647,9 +649,9 @@
         <div{% if horizontal %} class="
             {{ "col-sm-6 offset-sm-2" if small else "col-sm-8 offset-sm-4" }}
         "{% endif %}>
-            <div class="checkbox{% if readonly or actualreadonly %} disabled{% endif %}">
+            <div class="form-check">
                 {{ input_checkbox(name, label, value, defaultvalue, readonly, actualreadonly, anid,
-                                  attributes=attributes, aclass=aclass, title=title) }}
+                                  attributes=attributes, aclass=aclass, title=title, formcheck=True) }}
             </div>
             {{- output_errors(errorname, displayerrors) }}
             {{- output_info(info) }}

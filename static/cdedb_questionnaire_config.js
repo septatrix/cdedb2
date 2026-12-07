@@ -102,7 +102,7 @@ var inputTypes = {
             var $container = $(this);
             var $input_role = $(this).find('.input-role');
             var $input_field = $(this).find('.input-field');
-            var $input_group_readonly = $(this).find('.input-readonly').closest('.checkbox');
+            var $input_group_readonly = $(this).find('.input-readonly').closest('.form-check');
             var $input_group_defaultvalue = $(this).find('.input-defaultvalue').closest('.form-group');
 
             /* Callback handler for changes to the role input. */
@@ -111,9 +111,9 @@ var inputTypes = {
                 $container.find(".drow-input").each(function() {
                     let show_for_role = $(this).data("show_for_role");
                     if (show_for_role === undefined || show_for_role.includes(val)) {
-                        $(this).closest(".form-group,.checkbox").show();
+                        $(this).closest(".form-group,.form-check").show();
                     } else {
-                        $(this).closest(".form-group,.checkbox").hide();
+                        $(this).closest(".form-group,.form-check").hide();
                     }
                 })
                 $container.removeClass(all_classes);
